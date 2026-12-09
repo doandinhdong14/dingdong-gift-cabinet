@@ -1,0 +1,25 @@
+{
+  "manifestVersion": 1,
+  "id": "christmas-snow-universe",
+  "name": "Card 25",
+  "version": "1.0.0",
+  "configVersion": 1,
+  "sdkApiVersion": 1,
+  "kind": "scene",
+  "renderer": "r3f",
+  "description": "Vũ trụ lời chúc Giáng Sinh 3D trên thung lũng tuyết ánh trăng — hai ngôi nhà gỗ sáng đèn ấm áp, người tuyết đáng yêu, phong bì đỏ con dấu sáp ở trung tâm, rừng thông phủ tuyết cùng hàng trăm câu chúc phát sáng, ảnh kỷ niệm và hoa tuyết rơi bồng bềnh.",
+  "tags": ["Trang trí", "giáng sinh", "card 25", "vũ trụ lời chúc", "tuyết rơi", "3d tương tác"],
+  "status": "review",
+  "thumbnail": "./preview/thumbnail.webp",
+  "fallback": "./preview/fallback.svg",
+  "capabilities": {
+    "composable": true,
+    "interactive": true,
+    "completionEvent": false,
+    "mediaInputs": ["image"],
+    "cameraRig": true,
+    "glow": true
+  },
+  "sharedAssets": ["wrapY", "flipUvVertexShader"],
+  "licenses": ["MIT"]
+}

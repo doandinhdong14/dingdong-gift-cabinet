@@ -1,0 +1,16 @@
+{
+  "taskId": "task-christmas-letter-hold-reveal",
+  "batchId": "batch-001",
+  "slot": "15",
+  "effectId": "christmas-letter-hold-reveal",
+  "branch": "effect/batch-001/15",
+  "port": 5225,
+  "baselineCommit": "main",
+  "sdkApiVersion": 1,
+  "allowedPaths": [
+    "src/effects/christmas-letter-hold-reveal/**",
+    ".local/christmas-letter-hold-reveal/**"
+  ],
+  "kind": "scene",
+  "referenceFiles": []
+}

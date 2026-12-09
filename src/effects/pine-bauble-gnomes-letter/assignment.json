@@ -1,0 +1,16 @@
+{
+  "taskId": "task-pine-bauble-gnomes-letter",
+  "batchId": "batch-001",
+  "slot": "23",
+  "effectId": "pine-bauble-gnomes-letter",
+  "branch": "effect/batch-001/23",
+  "port": 5223,
+  "baselineCommit": "main",
+  "sdkApiVersion": 1,
+  "allowedPaths": [
+    "src/effects/pine-bauble-gnomes-letter/**",
+    ".local/pine-bauble-gnomes-letter/**"
+  ],
+  "kind": "scene",
+  "referenceFiles": []
+}

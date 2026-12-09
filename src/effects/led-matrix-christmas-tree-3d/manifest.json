@@ -1,0 +1,25 @@
+{
+  "manifestVersion": 1,
+  "id": "led-matrix-christmas-tree-3d",
+  "name": "Card 14",
+  "version": "1.0.0",
+  "configVersion": 1,
+  "sdkApiVersion": 1,
+  "kind": "scene",
+  "renderer": "r3f",
+  "description": "Cây thông Noel LED Ma trận 3D dáng cao sắc nét — các tầng điểm ảnh phát sáng, dải lụa ánh sáng trắng xoắn ốc, 4 hộp quà rơi từ bầu trời xuống gốc và xoay ngắm tự do 360°.",
+  "tags": ["Trang trí", "cây thông noel", "led matrix", "giáng sinh", "card 14", "3d tương tác"],
+  "status": "approved",
+  "thumbnail": "./preview/thumbnail.webp",
+  "fallback": "./preview/fallback.svg",
+  "capabilities": {
+    "composable": true,
+    "interactive": true,
+    "completionEvent": true,
+    "mediaInputs": [],
+    "cameraRig": true,
+    "glow": true
+  },
+  "sharedAssets": [],
+  "licenses": ["MIT"]
+}

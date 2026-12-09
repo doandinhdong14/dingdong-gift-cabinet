@@ -1,0 +1,25 @@
+{
+  "manifestVersion": 1,
+  "id": "north-pole-book-tree-letter",
+  "name": "Card 22",
+  "version": "1.0.0",
+  "configVersion": 1,
+  "sdkApiVersion": 1,
+  "kind": "scene",
+  "renderer": "dom",
+  "description": "Thiệp Giáng Sinh bưu thiếp Bắc Cực cây thông sách — giữ vào con dấu tròn North Pole trên bìa để mở ra lá thư lá nhựa ruồi tuyết rơi và chữ hiện ra dịu dàng.",
+  "tags": ["Phong bì", "giáng sinh", "bưu thiếp", "bắc cực", "lá thư", "card 22"],
+  "status": "approved",
+  "thumbnail": "./preview/thumbnail.webp",
+  "fallback": "./preview/fallback.svg",
+  "capabilities": {
+    "composable": true,
+    "interactive": true,
+    "completionEvent": true,
+    "mediaInputs": [],
+    "cameraRig": false,
+    "glow": true
+  },
+  "sharedAssets": [],
+  "licenses": ["MIT"]
+}

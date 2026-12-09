@@ -1,0 +1,16 @@
+{
+  "taskId": "task-christmas-snow-universe",
+  "batchId": "batch-001",
+  "slot": "25",
+  "effectId": "christmas-snow-universe",
+  "branch": "effect/batch-001/25",
+  "port": 5225,
+  "baselineCommit": "main",
+  "sdkApiVersion": 1,
+  "allowedPaths": [
+    "src/effects/christmas-snow-universe/**",
+    ".local/christmas-snow-universe/**"
+  ],
+  "kind": "scene",
+  "referenceFiles": []
+}

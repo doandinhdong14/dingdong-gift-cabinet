@@ -1,0 +1,25 @@
+{
+  "manifestVersion": 1,
+  "id": "evergreen-airmail-clockwork-letter",
+  "name": "Card 24",
+  "version": "1.0.0",
+  "configVersion": 1,
+  "sdkApiVersion": 1,
+  "kind": "scene",
+  "renderer": "dom",
+  "description": "Thiệp Giáng Sinh bưu thiếp cây thông Air Mail cổ điển — giữ vào con dấu tròn North Pole trên bìa để mở ra lá thư đồng hồ cổ & đèn lồng ấm áp với chữ hiện ra từ từ.",
+  "tags": ["Phong bì", "giáng sinh", "bưu thiếp", "cổ điển", "lá thư", "card 24"],
+  "status": "approved",
+  "thumbnail": "./preview/thumbnail.webp",
+  "fallback": "./preview/fallback.svg",
+  "capabilities": {
+    "composable": true,
+    "interactive": true,
+    "completionEvent": true,
+    "mediaInputs": [],
+    "cameraRig": false,
+    "glow": true
+  },
+  "sharedAssets": [],
+  "licenses": ["MIT"]
+}

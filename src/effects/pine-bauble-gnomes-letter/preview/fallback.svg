@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <rect width="400" height="300" fill="#11231c" />
+  <rect x="44" y="42" width="312" height="216" rx="12" fill="#f0eadb" stroke="#1e4631" stroke-width="4" />
+  <circle cx="188" cy="150" r="36" fill="none" stroke="#1e4631" stroke-width="3" />
+  <text x="200" y="232" text-anchor="middle" fill="#1e4631" font-family="sans-serif" font-size="14">Card 23 — Pine Bauble &amp; Gnomes</text>
+</svg>

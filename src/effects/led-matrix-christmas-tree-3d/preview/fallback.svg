@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" width="600" height="420">
+  <defs>
+    <radialGradient id="stageBg" cx="50%" cy="48%" r="68%">
+      <stop offset="0%" stop-color="#0b1326" />
+      <stop offset="100%" stop-color="#04060c" />
+    </radialGradient>
+    <radialGradient id="starAura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fef08a" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#fde047" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="600" height="420" fill="url(#stageBg)" />
+  <circle cx="300" cy="48" r="32" fill="url(#starAura)" />
+  <text x="300" y="57" text-anchor="middle" font-family="monospace" font-size="28" fill="#fde047">★</text>
+
+  <!-- Tall LED Tree Silhouette -->
+  <polygon points="300,72 252,155 348,155" fill="#22c55e" opacity="0.88" />
+  <polygon points="300,122 232,218 368,218" fill="#16a34a" opacity="0.9" />
+  <polygon points="300,178 208,295 392,295" fill="#15803d" opacity="0.92" />
+
+  <!-- White Spiral Ribbon -->
+  <path d="M266,130 Q304,142 336,135" fill="none" stroke="#f0f9ff" stroke-width="3.2" stroke-linecap="round" />
+  <path d="M244,195 Q306,214 362,198" fill="none" stroke="#e0f2fe" stroke-width="3.6" stroke-linecap="round" />
+  <path d="M218,266 Q306,290 384,270" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" />
+
+  <!-- Trunk -->
+  <rect x="288" y="295" width="24" height="34" fill="#9a4e1c" />
+
+  <!-- 4 Gift Boxes -->
+  <rect x="194" y="303" width="26" height="24" fill="#7c3aed" />
+  <line x1="207" y1="303" x2="207" y2="327" stroke="#fde047" stroke-width="3" />
+  <rect x="234" y="307" width="22" height="20" fill="#f1f5f9" />
+  <line x1="245" y1="307" x2="245" y2="327" stroke="#ef4444" stroke-width="3" />
+  <rect x="344" y="306" width="24" height="21" fill="#f59e0b" />
+  <line x1="356" y1="306" x2="356" y2="327" stroke="#ef4444" stroke-width="3" />
+  <rect x="380" y="303" width="26" height="24" fill="#ef4444" />
+  <line x1="393" y1="303" x2="393" y2="327" stroke="#fde047" stroke-width="3" />
+
+  <text x="300" y="370" text-anchor="middle" font-family="monospace" font-size="18" letter-spacing="5" fill="#f8fafc">MERRY CHRISTMAS</text>
+  <text x="300" y="394" text-anchor="middle" font-family="monospace" font-size="13" letter-spacing="4" fill="#cbd5e1">2026</text>
+</svg>

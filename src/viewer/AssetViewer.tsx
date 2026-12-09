@@ -2,7 +2,7 @@ import React, { Suspense, useRef, useState, useEffect, useCallback } from 'react
 import { Canvas } from '@react-three/fiber';
 import { OrbitControls } from '@react-three/drei';
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
-import { Play, Pause, RotateCcw, RotateCw, Sun, Moon, Grid, Sparkles, AlertCircle } from 'lucide-react';
+import { Play, Pause, RotateCcw, RotateCw, Sun, Moon, Grid, Sparkles, AlertCircle, Maximize2, Minimize2 } from 'lucide-react';
 import { AssetConfig, AssetManifest } from '../gift-library/types';
 import { MotionRig } from '../gift-library/motion/MotionRig';
 import { StudioLighting } from './StudioLighting';
@@ -38,6 +38,55 @@ export const AssetViewer: React.FC<AssetViewerProps> = ({
   const [bgMode, setBgMode] = useState<BackgroundMode>(() => (isUniverse || isRose || isCard11 ? 'dark' : 'light'));
   const [qualityMode, setQualityMode] = useState<QualityMode>('high');
   const [webGlContextLost, setWebGlContextLost] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const usedNativeFsRef = useRef(false);
+
+  const handleToggleFullscreen = useCallback(async () => {
+    const next = !isFullscreen;
+    setIsFullscreen(next);
+    const el = wrapperRef.current;
+    try {
+      if (next && el && el.requestFullscreen && !document.fullscreenElement) {
+        await el.requestFullscreen();
+        usedNativeFsRef.current = true;
+      } else if (!next && document.fullscreenElement) {
+        await document.exitFullscreen();
+        usedNativeFsRef.current = false;
+      }
+    } catch {
+      usedNativeFsRef.current = false;
+    }
+    setTimeout(() => window.dispatchEvent(new Event('resize')), 60);
+  }, [isFullscreen]);
+
+  useEffect(() => {
+    const onFsChange = () => {
+      if (document.fullscreenElement) {
+        usedNativeFsRef.current = true;
+        setIsFullscreen(true);
+      } else if (usedNativeFsRef.current) {
+        usedNativeFsRef.current = false;
+        setIsFullscreen(false);
+      }
+      setTimeout(() => window.dispatchEvent(new Event('resize')), 60);
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && isFullscreen) {
+        setIsFullscreen(false);
+        if (document.fullscreenElement) {
+          document.exitFullscreen().catch(() => {});
+        }
+        setTimeout(() => window.dispatchEvent(new Event('resize')), 60);
+      }
+    };
+    document.addEventListener('fullscreenchange', onFsChange);
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('fullscreenchange', onFsChange);
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [isFullscreen]);
   const [isUniverseOpened, setIsUniverseOpened] = useState(() => {
     if (!isUniverse) return true;
     return config.universe?.showIntro === false;
@@ -178,7 +227,7 @@ export const AssetViewer: React.FC<AssetViewerProps> = ({
   const dpr = qualityMode === 'high' ? Math.min(window.devicePixelRatio || 1, 2) : 1;
 
   return (
-    <div className={`asset-viewer-wrapper bg-mode-${bgMode}`}>
+    <div ref={wrapperRef} className={`asset-viewer-wrapper bg-mode-${bgMode} ${isFullscreen ? 'is-fullscreen' : ''}`}>
       {/* Background container (checkerboard is styled with CSS) */}
       <div
         className="viewer-canvas-container"
@@ -404,6 +453,18 @@ export const AssetViewer: React.FC<AssetViewerProps> = ({
           >
             <Sparkles size={14} />
             <span className="btn-label">{qualityMode === 'high' ? 'HD' : 'Tiết kiệm'}</span>
+          </button>
+
+          {/* Fullscreen Toggle */}
+          <button
+            type="button"
+            className={`toolbar-btn ${isFullscreen ? 'active' : ''}`}
+            onClick={handleToggleFullscreen}
+            title={isFullscreen ? 'Thu gọn (ESC)' : 'Xem toàn màn hình'}
+            aria-label={isFullscreen ? 'Thu gọn' : 'Toàn màn hình'}
+          >
+            {isFullscreen ? <Minimize2 size={14} /> : <Maximize2 size={14} />}
+            <span className="btn-label">{isFullscreen ? 'Thu gọn' : 'Toàn màn hình'}</span>
           </button>
         </div>
       </div>

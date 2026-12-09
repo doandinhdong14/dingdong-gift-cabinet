@@ -1,0 +1,25 @@
+{
+  "manifestVersion": 1,
+  "id": "christmas-magic-greeting-card",
+  "name": "Card 16",
+  "version": "1.0.0",
+  "configVersion": 1,
+  "sdkApiVersion": 1,
+  "kind": "scene",
+  "renderer": "dom",
+  "description": "Thiệp Giáng Sinh phép thuật hoàn chỉnh: đồ trang trí treo lắc lư, đũa thần vẽ cây thông ánh kim, ông già Noel cưỡi tuần lộc bay ngang bầu trời, chạm bưu thiếp mở thiệp 3D lật bìa và xoay ngắm nghiêng.",
+  "tags": ["Phong bì", "giáng sinh", "thiệp 3d", "lật trang", "ông già noel", "card 16"],
+  "status": "approved",
+  "thumbnail": "./preview/thumbnail.webp",
+  "fallback": "./preview/fallback.svg",
+  "capabilities": {
+    "composable": true,
+    "interactive": true,
+    "completionEvent": true,
+    "mediaInputs": [],
+    "cameraRig": false,
+    "glow": true
+  },
+  "sharedAssets": [],
+  "licenses": ["MIT"]
+}

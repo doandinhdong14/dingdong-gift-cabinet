@@ -1,0 +1,502 @@
+.cm16-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 520px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(
+    180deg,
+    var(--cm16-bg-top, #962b22) 0%,
+    var(--cm16-bg-bot, #c9543e) 100%
+  );
+  user-select: none;
+  -webkit-user-select: none;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+/* Subtle diagonal fabric linen texture matching video backdrop */
+.cm16-linen-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0.025) 0px,
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    radial-gradient(ellipse at 50% 45%, rgba(255, 230, 200, 0.12) 0%, rgba(45, 10, 8, 0.25) 100%);
+}
+
+/* Soft falling snow bokeh */
+.cm16-snow-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 4;
+}
+
+.cm16-snow-orb {
+  position: absolute;
+  top: -20px;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.15) 60%, rgba(255, 255, 255, 0) 100%);
+  animation: cm16SnowDrift linear infinite;
+}
+
+@keyframes cm16SnowDrift {
+  0% {
+    transform: translate3d(0, -16px, 0);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.78;
+  }
+  88% {
+    opacity: 0.68;
+  }
+  100% {
+    transform: translate3d(22px, 680px, 0);
+    opacity: 0;
+  }
+}
+
+/* Top-right Music Toggle Button */
+.cm16-music-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 30;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  background: radial-gradient(circle at 35% 30%, #2b6e58 0%, #154334 100%);
+  color: #fde047;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35), 0 0 0 4px rgba(255, 255, 255, 0.14);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.cm16-music-btn:hover {
+  transform: scale(1.06);
+}
+
+.cm16-music-btn.is-playing {
+  animation: cm16MusicPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes cm16MusicPulse {
+  0%, 100% {
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35), 0 0 0 4px rgba(253, 224, 71, 0.25);
+  }
+  50% {
+    box-shadow: 0 6px 24px rgba(253, 224, 71, 0.45), 0 0 0 9px rgba(253, 224, 71, 0.08);
+  }
+}
+
+/* =========================================================
+   TOP NEON CALLIGRAPHY & HANGING ORNAMENTS
+   ========================================================= */
+.cm16-top-header {
+  position: relative;
+  z-index: 8;
+  width: 100%;
+  max-width: 420px;
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
+
+.cm16-hanging-threads {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 240px;
+  height: 44px;
+  display: flex;
+  justify-content: space-around;
+}
+
+.cm16-thread {
+  width: 1.5px;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.cm16-neon-title {
+  margin: 14px 0 0;
+  text-align: center;
+  font-family: 'Brush Script MT', 'Segoe Script', 'Georgia', cursive;
+  font-size: clamp(32px, 5vw, 44px);
+  line-height: 1.05;
+  font-weight: 700;
+  color: #ff4438;
+  text-shadow:
+    0 0 8px rgba(255, 190, 175, 0.9),
+    0 0 18px rgba(239, 68, 68, 0.95),
+    0 2px 4px rgba(80, 10, 10, 0.55);
+  letter-spacing: 0.5px;
+}
+
+.cm16-holly-accent {
+  font-size: 16px;
+  margin-top: -2px;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+/* Hanging swaying ornaments flanking the tree */
+.cm16-ornaments-layer {
+  position: absolute;
+  inset: 0;
+  max-width: 480px;
+  margin: 0 auto;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.cm16-hang-item {
+  position: absolute;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: top center;
+  animation: cm16Pendulum ease-in-out infinite alternate;
+}
+
+.cm16-hang-string {
+  width: 1.5px;
+  background: rgba(255, 255, 255, 0.65);
+}
+
+@keyframes cm16Pendulum {
+  0% {
+    transform: rotate(-3.2deg);
+  }
+  100% {
+    transform: rotate(3.2deg);
+  }
+}
+
+/* =========================================================
+   FLYING SANTA SLEIGH & REINDEER
+   ========================================================= */
+.cm16-santa-flight {
+  position: absolute;
+  top: 102px;
+  left: 0;
+  width: 240px;
+  z-index: 12;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 12px rgba(45, 5, 5, 0.38));
+  animation: cm16SantaFly 7.5s linear infinite;
+}
+
+@keyframes cm16SantaFly {
+  0% {
+    transform: translate3d(115vw, 8px, 0) scale(0.95);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  50% {
+    transform: translate3d(42%, -10px, 0) scale(1);
+    opacity: 1;
+  }
+  92% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(-280px, 6px, 0) scale(0.95);
+    opacity: 0;
+  }
+}
+
+/* =========================================================
+   MAGIC GOLDEN TREE STAGE & POSTCARD CTA
+   ========================================================= */
+.cm16-center-stage {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 390px;
+  margin: auto 0;
+  padding: 6px 12px 16px;
+}
+
+.cm16-tree-stage {
+  position: relative;
+  width: min(76vw, 285px);
+  aspect-ratio: 320 / 278;
+}
+
+.cm16-tree-svg,
+.cm16-tree-particles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.cm16-tree-star {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* "Chạm vào đây!" + Miniature Postcard */
+.cm16-postcard-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: -10px;
+  opacity: 0;
+  transform: translateY(16px) scale(0.9);
+  transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.cm16-postcard-cta.is-ready {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.cm16-tap-script {
+  margin: 0 0 8px;
+  font-family: 'Brush Script MT', 'Segoe Script', cursive;
+  font-size: 24px;
+  font-weight: 600;
+  color: #fde68a;
+  text-shadow: 0 0 12px rgba(251, 191, 36, 0.75), 0 2px 4px rgba(0, 0, 0, 0.45);
+  animation: cm16FloatHint 1.9s ease-in-out infinite;
+}
+
+@keyframes cm16FloatHint {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.cm16-postcard-btn {
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  border-radius: 10px;
+  transition: transform 0.2s ease, filter 0.2s ease;
+  filter: drop-shadow(0 12px 24px rgba(35, 5, 5, 0.45));
+}
+
+.cm16-postcard-btn:hover {
+  transform: translateY(-3px) scale(1.04);
+  filter: drop-shadow(0 16px 28px rgba(253, 224, 71, 0.35));
+}
+
+.cm16-postcard-btn:active {
+  transform: scale(0.97);
+}
+
+.cm16-postcard-svg {
+  width: 146px;
+  height: auto;
+  display: block;
+}
+
+/* =========================================================
+   3D FLIP-OPEN GREETING CARD MODAL
+   ========================================================= */
+.cm16-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  background: rgba(15, 6, 6, 0.72);
+  backdrop-filter: blur(5px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  animation: cm16FadeIn 0.35s ease;
+}
+
+@keyframes cm16FadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.cm16-close-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2.5px solid #dc2626;
+  background: #ffffff;
+  color: #dc2626;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+  transition: transform 0.18s ease;
+  z-index: 50;
+}
+
+.cm16-close-btn:hover {
+  transform: scale(1.08);
+}
+
+.cm16-book-perspective {
+  perspective: 1400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+  cursor: grab;
+}
+
+.cm16-book-perspective:active {
+  cursor: grabbing;
+}
+
+.cm16-book-3d {
+  position: relative;
+  width: min(76vw, 290px);
+  height: min(64vh, 405px);
+  transform-style: preserve-3d;
+  transition: transform 0.12s ease-out;
+}
+
+/* Inside Page (Base Right Sheet) */
+.cm16-book-inside {
+  position: absolute;
+  inset: 0;
+  border-radius: 4px 12px 12px 4px;
+  background-color: var(--cm16-paper, #ede8e0);
+  background-image: radial-gradient(ellipse at 50% 45%, rgba(255, 255, 255, 0.45) 0%, rgba(190, 175, 155, 0.22) 100%);
+  box-shadow:
+    10px 18px 42px rgba(0, 0, 0, 0.55),
+    inset 12px 0 22px rgba(0, 0, 0, 0.12);
+  padding: 34px 22px 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  overflow-y: auto;
+  backface-visibility: hidden;
+}
+
+.cm16-inside-heading {
+  margin: 0 0 18px;
+  text-align: center;
+  font-family: 'Brush Script MT', 'Segoe Script', cursive;
+  font-size: 30px;
+  font-weight: 700;
+  color: #dc2626;
+  text-shadow: 0 0 10px rgba(239, 68, 68, 0.45);
+}
+
+.cm16-inside-text {
+  margin: 0;
+  font-family: 'Cambria', 'Times New Roman', Times, serif;
+  font-size: 16px;
+  line-height: 1.56;
+  color: var(--cm16-ink, #29221e);
+  text-align: left;
+  white-space: pre-line;
+}
+
+/* 3D Hinged Front Cover */
+.cm16-book-cover-leaf {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition: transform 1.05s cubic-bezier(0.25, 0.85, 0.35, 1);
+  z-index: 6;
+}
+
+.cm16-book-cover-leaf.is-open {
+  transform: rotateY(-158deg);
+}
+
+.cm16-cover-front,
+.cm16-cover-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 4px 12px 12px 4px;
+  backface-visibility: hidden;
+  overflow: hidden;
+}
+
+.cm16-cover-front {
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
+}
+
+.cm16-cover-back {
+  transform: rotateY(180deg);
+  background: linear-gradient(135deg, #d6cfc5 0%, #e7e1d7 100%);
+  box-shadow: inset -12px 0 24px rgba(0, 0, 0, 0.14);
+}
+
+.cm16-cover-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.cm16-modal-controls {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 45;
+}
+
+.cm16-pill-btn {
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(8px);
+  color: #fffbeb;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background-color 0.18s ease, transform 0.15s ease;
+}
+
+.cm16-pill-btn:hover {
+  background: rgba(255, 255, 255, 0.26);
+  transform: translateY(-1px);
+}

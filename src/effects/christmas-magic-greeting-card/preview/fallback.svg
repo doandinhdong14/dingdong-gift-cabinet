@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" width="600" height="420">
+  <defs>
+    <linearGradient id="crimsonCardBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#962b22" />
+      <stop offset="100%" stop-color="#c9543e" />
+    </linearGradient>
+  </defs>
+  <rect width="600" height="420" fill="url(#crimsonCardBg)" />
+  <text x="300" y="68" text-anchor="middle" font-family="Georgia, serif" font-size="34" font-weight="bold" fill="#ff5a4f">Merry Christmas</text>
+  <polygon points="300,92 306,104 319,105 309,113 312,126 300,119 288,126 291,113 281,105 294,104" fill="#fde047" />
+  <path d="M 300 128 C 280 156, 250 182, 232 200 Q 252 208, 260 205 C 232 238, 198 268, 180 286 Q 230 298, 286 292 C 296 292, 296 310, 300 310 C 304 310, 304 292, 314 292 Q 370 298, 420 286 C 402 268, 368 238, 340 205 Q 348 208, 368 200 C 350 182, 320 156, 300 128" fill="none" stroke="#fbbf24" stroke-width="3.5" stroke-linejoin="round" />
+  <rect x="242" y="338" width="116" height="62" rx="6" fill="#fbf5e9" stroke="#dc2626" stroke-width="3" />
+  <text x="300" y="372" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="bold" fill="#b91c1c">Merry Christmas</text>
+</svg>

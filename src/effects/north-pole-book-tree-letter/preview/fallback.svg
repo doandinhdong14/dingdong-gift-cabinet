@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <rect width="400" height="300" fill="#1a2820" />
+  <rect x="44" y="42" width="312" height="216" rx="12" fill="#efe7d6" stroke="#b91c1c" stroke-width="4" />
+  <text x="115" y="128" fill="#b91c1c" font-family="Georgia, serif" font-size="24" font-style="italic">Merry Christmas</text>
+  <text x="200" y="210" text-anchor="middle" fill="#2f5d3a" font-family="sans-serif" font-size="14">Card 22 — North Pole Book Tree</text>
+</svg>

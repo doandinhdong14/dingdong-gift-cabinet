@@ -1,0 +1,16 @@
+{
+  "taskId": "task-led-matrix-christmas-tree-3d",
+  "batchId": "batch-001",
+  "slot": "14",
+  "effectId": "led-matrix-christmas-tree-3d",
+  "branch": "effect/batch-001/14",
+  "port": 5224,
+  "baselineCommit": "main",
+  "sdkApiVersion": 1,
+  "allowedPaths": [
+    "src/effects/led-matrix-christmas-tree-3d/**",
+    ".local/led-matrix-christmas-tree-3d/**"
+  ],
+  "kind": "scene",
+  "referenceFiles": []
+}

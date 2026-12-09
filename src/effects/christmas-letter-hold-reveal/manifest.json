@@ -1,0 +1,25 @@
+{
+  "manifestVersion": 1,
+  "id": "christmas-letter-hold-reveal",
+  "name": "Card 15",
+  "version": "1.0.0",
+  "configVersion": 1,
+  "sdkApiVersion": 1,
+  "kind": "scene",
+  "renderer": "dom",
+  "description": "Thiệp bức thư Giáng Sinh phong cách scrapbook cổ điển — nhấn giữ con dấu sáp để mở phong bì, mở ra bức thư viền ren vòng nguyệt quế và chữ lời chúc chạy hiện ra từ từ.",
+  "tags": ["Phong bì", "giáng sinh", "bức thư", "merry christmas", "scrapbook", "card 15"],
+  "status": "approved",
+  "thumbnail": "./preview/thumbnail.webp",
+  "fallback": "./preview/fallback.svg",
+  "capabilities": {
+    "composable": true,
+    "interactive": true,
+    "completionEvent": true,
+    "mediaInputs": [],
+    "cameraRig": false,
+    "glow": true
+  },
+  "sharedAssets": [],
+  "licenses": ["MIT"]
+}

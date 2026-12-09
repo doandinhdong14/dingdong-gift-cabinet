@@ -22,16 +22,27 @@ export const RuntimeProvider: React.FC<RuntimeProviderProps> = ({
     return window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ?? false;
   });
   const [isVisible, setIsVisible] = useState<boolean>(() => document.visibilityState === 'visible');
+  const [viewport, setViewport] = useState<{ width: number; height: number }>(() => ({
+    width: window.innerWidth,
+    height: window.innerHeight,
+  }));
   const [media, setMediaState] = useState<Record<string, string>>({});
   const [eventsLog, setEventsLog] = useState<EffectEvent[]>([]);
 
-  // Listen for tab visibility changes
+  // Listen for tab visibility & viewport resize changes
   useEffect(() => {
     const handleVisibilityChange = () => {
       setIsVisible(document.visibilityState === 'visible');
     };
+    const handleResize = () => {
+      setViewport({ width: window.innerWidth, height: window.innerHeight });
+    };
     document.addEventListener('visibilitychange', handleVisibilityChange);
-    return () => document.removeEventListener('visibilitychange', handleVisibilityChange);
+    window.addEventListener('resize', handleResize);
+    return () => {
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      window.removeEventListener('resize', handleResize);
+    };
   }, []);
 
   const completedRunIdsRef = useRef<Set<string>>(new Set());
@@ -74,11 +85,11 @@ export const RuntimeProvider: React.FC<RuntimeProviderProps> = ({
       reducedMotion,
       isPaused,
       isVisible,
-      viewport: { width: window.innerWidth, height: window.innerHeight },
+      viewport,
       clock: { deltaSeconds: 0, elapsedSeconds: 0 },
       speed,
     }),
-    [instanceId, runId, quality, reducedMotion, isPaused, isVisible, speed]
+    [instanceId, runId, quality, reducedMotion, isPaused, isVisible, viewport, speed]
   );
 
   const contextValue: RuntimeContextValue = useMemo(

@@ -1,0 +1,16 @@
+{
+  "taskId": "task-evergreen-airmail-clockwork-letter",
+  "batchId": "batch-001",
+  "slot": "24",
+  "effectId": "evergreen-airmail-clockwork-letter",
+  "branch": "effect/batch-001/24",
+  "port": 5224,
+  "baselineCommit": "main",
+  "sdkApiVersion": 1,
+  "allowedPaths": [
+    "src/effects/evergreen-airmail-clockwork-letter/**",
+    ".local/evergreen-airmail-clockwork-letter/**"
+  ],
+  "kind": "scene",
+  "referenceFiles": []
+}

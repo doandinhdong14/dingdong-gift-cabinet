@@ -1,0 +1,16 @@
+{
+  "taskId": "task-santa-sleigh-postcard-letter",
+  "batchId": "batch-001",
+  "slot": "21",
+  "effectId": "santa-sleigh-postcard-letter",
+  "branch": "effect/batch-001/21",
+  "port": 5221,
+  "baselineCommit": "main",
+  "sdkApiVersion": 1,
+  "allowedPaths": [
+    "src/effects/santa-sleigh-postcard-letter/**",
+    ".local/santa-sleigh-postcard-letter/**"
+  ],
+  "kind": "scene",
+  "referenceFiles": []
+}

@@ -12,6 +12,7 @@ export interface EffectHostProps<C = any> {
   backgroundMode?: 'light' | 'dark' | 'checker';
   autoRotate?: boolean;
   enableOrbitControls?: boolean;
+  isFullscreen?: boolean;
 }
 
 export const EffectHost: React.FC<EffectHostProps> = ({
@@ -20,6 +21,7 @@ export const EffectHost: React.FC<EffectHostProps> = ({
   backgroundMode = 'light',
   autoRotate = false,
   enableOrbitControls = true,
+  isFullscreen = false,
 }) => {
   const { runtime, media, emit } = useRuntimeContext();
 
@@ -55,14 +57,14 @@ export const EffectHost: React.FC<EffectHostProps> = ({
 
   return (
     <div
-      className="effect-host-root"
+      className={`effect-host-root ${isFullscreen ? 'is-fullscreen' : ''}`}
       style={{
         position: 'relative',
         width: '100%',
         height: '100%',
-        minHeight: '400px',
+        minHeight: isFullscreen ? '100%' : '280px',
         overflow: 'hidden',
-        borderRadius: '12px',
+        borderRadius: isFullscreen ? '0px' : '12px',
         ...bgStyle,
       }}
     >

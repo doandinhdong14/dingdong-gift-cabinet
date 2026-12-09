@@ -1,0 +1,25 @@
+{
+  "manifestVersion": 1,
+  "id": "santa-sleigh-postcard-letter",
+  "name": "Card 21",
+  "version": "1.0.0",
+  "configVersion": 1,
+  "sdkApiVersion": 1,
+  "kind": "scene",
+  "renderer": "dom",
+  "description": "Thiệp Giáng Sinh bưu thiếp Ông Già Noel — giữ vào con dấu tròn nơ đỏ trên bìa để mở ra lá thư từ bàn làm việc của Santa với chữ chạy hiện ra từ từ.",
+  "tags": ["Phong bì", "giáng sinh", "bưu thiếp", "ông già noel", "lá thư", "card 21"],
+  "status": "approved",
+  "thumbnail": "./preview/thumbnail.webp",
+  "fallback": "./preview/fallback.svg",
+  "capabilities": {
+    "composable": true,
+    "interactive": true,
+    "completionEvent": true,
+    "mediaInputs": [],
+    "cameraRig": false,
+    "glow": true
+  },
+  "sharedAssets": [],
+  "licenses": ["MIT"]
+}

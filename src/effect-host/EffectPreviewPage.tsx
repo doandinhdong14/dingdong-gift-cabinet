@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import type { EffectDefinition, Preset } from '../effect-sdk/types';
 import { loadEffectDefinition } from './catalog';
 import { RuntimeProvider } from './RuntimeProvider';
@@ -24,6 +24,8 @@ import {
   Activity,
   Copy,
   Check,
+  Maximize2,
+  Minimize2,
 } from 'lucide-react';
 
 interface EffectPreviewPageProps {
@@ -129,6 +131,56 @@ const EffectPreviewInner: React.FC<EffectPreviewInnerProps> = ({
   const [customPresets, setCustomPresets] = useState<Preset<any>[]>(() => loadCustomPresets(effectId));
   const [newPresetName, setNewPresetName] = useState<string>('');
   const [copiedCode, setCopiedCode] = useState<boolean>(false);
+  const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
+  const stageShellRef = useRef<HTMLDivElement>(null);
+
+  const usedNativeFsRef = useRef<boolean>(false);
+
+  const toggleFullscreen = useCallback(async () => {
+    const next = !isFullscreen;
+    setIsFullscreen(next);
+    const el = stageShellRef.current;
+    try {
+      if (next && el && el.requestFullscreen && !document.fullscreenElement) {
+        await el.requestFullscreen();
+        usedNativeFsRef.current = true;
+      } else if (!next && document.fullscreenElement) {
+        await document.exitFullscreen();
+        usedNativeFsRef.current = false;
+      }
+    } catch {
+      usedNativeFsRef.current = false;
+    }
+    setTimeout(() => window.dispatchEvent(new Event('resize')), 60);
+  }, [isFullscreen]);
+
+  useEffect(() => {
+    const handleFsChange = () => {
+      if (document.fullscreenElement) {
+        usedNativeFsRef.current = true;
+        setIsFullscreen(true);
+      } else if (usedNativeFsRef.current) {
+        usedNativeFsRef.current = false;
+        setIsFullscreen(false);
+      }
+      setTimeout(() => window.dispatchEvent(new Event('resize')), 60);
+    };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && isFullscreen) {
+        setIsFullscreen(false);
+        if (document.fullscreenElement) {
+          document.exitFullscreen().catch(() => {});
+        }
+        setTimeout(() => window.dispatchEvent(new Event('resize')), 60);
+      }
+    };
+    document.addEventListener('fullscreenchange', handleFsChange);
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('fullscreenchange', handleFsChange);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isFullscreen]);
 
   // Apply preset
   const handleApplyPreset = (presetConfig: any) => {
@@ -161,50 +213,22 @@ const EffectPreviewInner: React.FC<EffectPreviewInnerProps> = ({
   };
 
   return (
-    <div
-      className="effect-preview-page"
-      style={{
-        display: 'flex',
-        flexDirection: 'column',
-        gap: '16px',
-        maxWidth: '1440px',
-        margin: '0 auto',
-        padding: '20px',
-      }}
-    >
+    <div className="effect-preview-page">
       {/* Header Bar */}
-      <div
-        style={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          flexWrap: 'wrap',
-          gap: '12px',
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+      <div className="effect-preview-header">
+        <div className="effect-preview-title-group">
           <button
             type="button"
+            className="effect-preview-back-btn"
             onClick={onBackToGallery}
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '6px',
-              padding: '8px 12px',
-              borderRadius: '8px',
-              border: '1px solid #e2e8f0',
-              background: '#fff',
-              cursor: 'pointer',
-              fontSize: '0.875rem',
-            }}
           >
-            <ArrowLeft size={16} /> Bộ sưu tập
+            <ArrowLeft size={16} /> <span>Bộ sưu tập</span>
           </button>
-          <div>
+          <div style={{ minWidth: 0 }}>
             <h2 style={{ margin: 0, fontSize: '1.25rem', fontWeight: 700, color: '#0f172a' }}>
               {definition.manifest.name}
             </h2>
-            <div style={{ display: 'flex', gap: '8px', alignItems: 'center', marginTop: '4px' }}>
+            <div style={{ display: 'flex', gap: '8px', alignItems: 'center', marginTop: '4px', flexWrap: 'wrap' }}>
               <span
                 style={{
                   fontSize: '0.75rem',
@@ -244,7 +268,7 @@ const EffectPreviewInner: React.FC<EffectPreviewInnerProps> = ({
         </div>
 
         {/* Toolbar Controls */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+        <div className="effect-preview-toolbar">
           <button
             type="button"
             onClick={() => setPaused(!runtime.isPaused)}
@@ -373,40 +397,49 @@ const EffectPreviewInner: React.FC<EffectPreviewInnerProps> = ({
               <Grid size={14} />
             </button>
           </div>
+
+          <button
+            type="button"
+            onClick={toggleFullscreen}
+            title={isFullscreen ? 'Thoát toàn màn hình (ESC)' : 'Xem toàn màn hình'}
+            aria-label={isFullscreen ? 'Thu gọn' : 'Toàn màn hình'}
+            className={`effect-fullscreen-btn ${isFullscreen ? 'active' : ''}`}
+          >
+            {isFullscreen ? <Minimize2 size={15} /> : <Maximize2 size={15} />}
+            <span>{isFullscreen ? 'Thu gọn' : 'Toàn màn hình'}</span>
+          </button>
         </div>
       </div>
 
-      {/* Main Studio Area: Canvas on left (65%), Panel on right (35%) */}
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'minmax(0, 1fr) 380px',
-          gap: '20px',
-          minHeight: '600px',
-        }}
-      >
+      {/* Main Studio Area: Responsive Grid */}
+      <div className="effect-studio-grid">
         {/* Stage */}
-        <div style={{ width: '100%', height: '640px' }}>
+        <div
+          ref={stageShellRef}
+          className={`effect-stage-shell ${isFullscreen ? 'is-fullscreen' : ''}`}
+        >
           <EffectHost
             definition={definition}
             config={config}
             backgroundMode={backgroundMode}
             autoRotate={autoRotate}
+            isFullscreen={isFullscreen}
           />
+          {isFullscreen && (
+            <button
+              type="button"
+              className="btn-exit-fullscreen-float"
+              onClick={toggleFullscreen}
+              title="Thoát toàn màn hình (ESC)"
+            >
+              <Minimize2 size={16} />
+              <span>Thu gọn</span>
+            </button>
+          )}
         </div>
 
         {/* Control Sidebar */}
-        <div
-          style={{
-            backgroundColor: '#ffffff',
-            borderRadius: '12px',
-            border: '1px solid #e2e8f0',
-            display: 'flex',
-            flexDirection: 'column',
-            height: '640px',
-            overflow: 'hidden',
-          }}
-        >
+        <div className="effect-controls-sidebar">
           {/* Tabs */}
           <div
             style={{
