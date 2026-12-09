@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs>
+    <radialGradient id="crimsonBg" cx="50%" cy="52%" r="68%">
+      <stop offset="0%" stop-color="#ab101e" />
+      <stop offset="65%" stop-color="#7c0711" />
+      <stop offset="100%" stop-color="#480309" />
+    </radialGradient>
+    <radialGradient id="baubleRed" cx="35%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#ff6a74" />
+      <stop offset="40%" stop-color="#ce1223" />
+      <stop offset="100%" stop-color="#5c030b" />
+    </radialGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#crimsonBg)" />
+  <path d="M0 445 Q160 405 320 432 T640 424 T800 440 L800 500 L0 500 Z" fill="#f3f8ff" />
+  <circle cx="400" cy="410" r="64" fill="url(#baubleRed)" />
+  <circle cx="155" cy="60" r="34" fill="url(#baubleRed)" />
+  <circle cx="645" cy="62" r="34" fill="url(#baubleRed)" />
+  <text x="400" y="218" text-anchor="middle" fill="#ffffff" font-family="Quicksand, sans-serif" font-size="38" font-weight="700" font-style="italic">Giáng sinh an lành</text>
+  <text x="275" y="135" text-anchor="middle" fill="#ffffff" font-family="Quicksand, sans-serif" font-size="24" font-weight="600" font-style="italic">Merry Christmas</text>
+  <text x="545" y="295" text-anchor="middle" fill="#ffffff" font-family="Quicksand, sans-serif" font-size="26" font-weight="600" font-style="italic">Giáng sinh vui vẻ</text>
+</svg>

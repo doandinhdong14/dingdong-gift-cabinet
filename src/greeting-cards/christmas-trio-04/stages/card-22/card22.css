@@ -1,0 +1,503 @@
+.c22-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 480px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  -webkit-user-select: none;
+  background-color: var(--c22-bg, #1a2820);
+  font-family: 'Georgia', 'Cambria', 'Times New Roman', serif;
+}
+
+.c22-backdrop-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 44%, rgba(254, 240, 138, 0.14) 0%, transparent 56%),
+    radial-gradient(ellipse at 50% 50%, transparent 38%, rgba(5, 10, 7, 0.72) 100%);
+  pointer-events: none;
+}
+
+.c22-bokeh-layer,
+.c22-snow-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.c22-bokeh-layer {
+  z-index: 2;
+}
+
+.c22-snow-layer {
+  z-index: 30;
+}
+
+.c22-bokeh {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(254, 240, 138, 0.45) 0%, rgba(254, 240, 138, 0) 70%);
+  animation: c22BokehPulse ease-in-out infinite;
+}
+
+@keyframes c22BokehPulse {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.18);
+  }
+}
+
+.c22-snow-dot {
+  position: absolute;
+  top: -14px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0) 72%);
+  animation: c22SnowFall linear infinite;
+}
+
+@keyframes c22SnowFall {
+  0% {
+    transform: translate3d(0, -10px, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.85;
+  }
+  85% {
+    opacity: 0.78;
+  }
+  100% {
+    transform: translate3d(-20px, 760px, 0);
+    opacity: 0;
+  }
+}
+
+/* =========================================================
+   STAGE 1: POSTCARD COVER (HOLD RED BOW MISTLETOE TO OPEN)
+   ========================================================= */
+.c22-cover-stage {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  perspective: 1200px;
+  transition: opacity 0.55s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.c22-cover-stage.is-opening {
+  opacity: 0;
+  transform: scale(1.06) rotateX(18deg) translateY(-20px);
+  pointer-events: none;
+}
+
+.c22-postcard-frame {
+  position: relative;
+  width: min(92vw, 480px);
+  aspect-ratio: 508 / 359;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow:
+    0 28px 65px rgba(4, 10, 6, 0.68),
+    0 8px 22px rgba(0, 0, 0, 0.35),
+    0 0 0 1px rgba(255, 240, 220, 0.2);
+  transform-style: preserve-3d;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  animation: c22CoverFloat 5s ease-in-out infinite;
+}
+
+.c22-postcard-frame.is-holding {
+  animation: none;
+  box-shadow:
+    0 32px 72px rgba(4, 10, 6, 0.75),
+    0 0 40px color-mix(in srgb, var(--c22-accent, #dc2626) 55%, transparent),
+    0 0 0 2px rgba(254, 240, 138, 0.8);
+}
+
+@keyframes c22CoverFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.c22-cover-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.c22-cover-sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 24%,
+    rgba(255, 250, 232, 0.14) 48%,
+    rgba(255, 250, 232, 0.24) 50%,
+    rgba(255, 250, 232, 0.08) 54%,
+    transparent 74%
+  );
+  transform: translateX(-110%);
+  animation: c22SheenSweep 6.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes c22SheenSweep {
+  0%, 55% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+/* Clean serif labels positioned directly on top of Postcard lines next to from: / to: */
+.c22-from-label,
+.c22-to-label {
+  position: absolute;
+  color: #4b2d22;
+  font-family: 'Georgia', 'Cambria', 'Times New Roman', serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(10px, 2.15vw, 13px);
+  line-height: 1.05;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+
+.c22-from-label {
+  left: 14.5%;
+  width: 30%;
+  bottom: 45.4%;
+}
+
+.c22-to-label {
+  left: 12.2%;
+  width: 32.3%;
+  bottom: 32.1%;
+}
+
+/* Interactive Hold Target directly on the Round North Pole Stamp */
+.c22-hold-hotspot {
+  position: absolute;
+  left: 80.2%;
+  top: 27.2%;
+  transform: translate(-50%, -50%);
+  width: 84px;
+  height: 84px;
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  z-index: 12;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+  outline: none;
+}
+
+.c22-hotspot-aura {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 2px dashed rgba(254, 240, 138, 0.85);
+  background: radial-gradient(circle, rgba(254, 240, 138, 0.18) 0%, transparent 70%);
+  animation: c22AuraPulse 1.85s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.c22-postcard-frame.is-holding .c22-hotspot-aura {
+  border-style: solid;
+  border-color: #fde047;
+  background: radial-gradient(circle, rgba(253, 224, 71, 0.36) 0%, transparent 72%);
+  transform: scale(1.12);
+}
+
+@keyframes c22AuraPulse {
+  0%, 100% {
+    transform: scale(0.95);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.09);
+    opacity: 1;
+  }
+}
+
+.c22-progress-svg {
+  position: absolute;
+  inset: 0;
+  width: 84px;
+  height: 84px;
+  transform: rotate(-90deg);
+  filter: drop-shadow(0 0 8px rgba(253, 224, 71, 0.72));
+  pointer-events: none;
+}
+
+.c22-orbit-dot {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fef08a;
+  box-shadow: 0 0 10px #fde047;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.c22-postcard-frame.is-holding .c22-orbit-dot {
+  opacity: 1;
+  animation: c22Orbit 0.85s linear infinite;
+}
+
+@keyframes c22Orbit {
+  from {
+    transform: rotate(0deg) translateX(40px);
+  }
+  to {
+    transform: rotate(360deg) translateX(40px);
+  }
+}
+
+.c22-hold-hint {
+  margin-top: 20px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: rgba(250, 245, 234, 0.94);
+  color: #7f1d1d;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 10px 26px rgba(4, 10, 6, 0.45);
+  border: 1px solid rgba(253, 224, 71, 0.55);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  animation: c22HintBob 2.2s ease-in-out infinite;
+}
+
+@keyframes c22HintBob {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+/* =========================================================
+   STAGE 2: OPENED WATERCOLOR HOLLY & PINE LETTER
+   ========================================================= */
+.c22-letter-stage {
+  position: relative;
+  z-index: 15;
+  width: min(92vw, 410px);
+  max-height: 92%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: c22LetterUnfold 0.78s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes c22LetterUnfold {
+  0% {
+    opacity: 0;
+    transform: translateY(44px) scale(0.84) rotateX(-16deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotateX(0deg);
+  }
+}
+
+.c22-letter-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 437 / 616;
+  max-height: 86vh;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow:
+    0 28px 65px rgba(4, 10, 6, 0.68),
+    0 0 34px rgba(187, 247, 208, 0.14),
+    0 0 0 1px rgba(255, 248, 232, 0.25);
+}
+
+.c22-letter-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+/* Text zone shaped cleanly around top-left holly & above snowy pines */
+.c22-letter-text-zone {
+  position: absolute;
+  top: 21%;
+  bottom: 24.5%;
+  left: 13%;
+  right: 12.5%;
+  overflow-y: auto;
+  scrollbar-width: none;
+  padding: 4px 6px;
+}
+
+.c22-letter-text-zone::-webkit-scrollbar {
+  display: none;
+}
+
+/* Floated clearance box matching top-left watercolor holly & ornaments */
+.c22-holly-clearance {
+  float: left;
+  width: 28%;
+  height: 27%;
+  pointer-events: none;
+}
+
+.c22-letter-title {
+  margin: 0 0 12px;
+  font-family: 'Georgia', 'Cambria', serif;
+  font-size: clamp(16px, 3vw, 20px);
+  font-weight: 600;
+  font-style: italic;
+  color: var(--c22-ink, #2f271e);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.c22-letter-title.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.c22-letter-body {
+  margin: 0;
+  font-family: 'Georgia', 'Cambria', serif;
+  line-height: 1.58;
+  color: var(--c22-ink, #2f271e);
+  text-align: left;
+  word-break: normal;
+}
+
+.c22-word-wrap {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.c22-space {
+  white-space: pre-wrap;
+}
+
+.c22-char {
+  position: relative;
+  display: inline-block;
+  transition:
+    opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    text-shadow 0.55s ease;
+}
+
+.c22-char.is-hidden {
+  opacity: 0;
+  transform: translateY(5px) scale(0.94);
+}
+
+.c22-char.is-fresh-glow {
+  opacity: 1;
+  transform: translateY(0) scale(1.04);
+  text-shadow: 0 0 10px rgba(217, 119, 6, 0.7), 0 0 4px rgba(253, 224, 71, 0.6);
+}
+
+.c22-char.is-fresh-emerald {
+  opacity: 1;
+  transform: translateY(-1px) scale(1.05);
+  color: #166534;
+  text-shadow: 0 0 12px rgba(74, 222, 128, 0.65), 0 0 5px rgba(255, 255, 255, 0.8);
+}
+
+.c22-char.is-settled {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  text-shadow: none;
+}
+
+.c22-writing-spark {
+  position: absolute;
+  right: -5px;
+  top: 52%;
+  width: 7px;
+  height: 7px;
+  margin-top: -3.5px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, #fef08a 0%, #ea580c 72%, transparent 100%);
+  box-shadow: 0 0 10px rgba(251, 191, 36, 0.95);
+  animation: c22SparkPulse 0.65s ease-in-out infinite;
+}
+
+@keyframes c22SparkPulse {
+  0%, 100% {
+    transform: scale(0.85);
+    opacity: 0.75;
+  }
+  50% {
+    transform: scale(1.35);
+    opacity: 1;
+  }
+}
+
+.c22-corner-actions {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  z-index: 25;
+  display: flex;
+  gap: 6px;
+}
+
+.c22-corner-btn {
+  border: 1px solid rgba(255, 250, 240, 0.6);
+  background: rgba(248, 243, 232, 0.88);
+  backdrop-filter: blur(6px);
+  color: #1e3a29;
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 11px;
+  font-weight: 600;
+  font-family: system-ui, -apple-system, sans-serif;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.c22-corner-btn:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 253, 248, 0.98);
+}

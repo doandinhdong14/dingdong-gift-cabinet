@@ -1,0 +1,29 @@
+{
+  "manifestVersion": 1,
+  "id": "crimson-bauble-wish-universe",
+  "name": "Card 26",
+  "version": "1.0.0",
+  "configVersion": 1,
+  "sdkApiVersion": 1,
+  "kind": "scene",
+  "renderer": "r3f",
+  "description": "Thiệp Giáng Sinh 3D nền đỏ nhung lễ hội — viền thông phủ tuyết với quả châu treo lắc nhẹ, ông già Noel và người tuyết đáng yêu, nhấn Start để chiêm ngưỡng tia sáng vẽ cây thông Noel xoắn ốc vàng, hiệu ứng chữ hạt chấm Merry Christmas và vũ trụ lời chúc 3D xoay tự do 360°.",
+  "tags": ["Trang trí", "giáng sinh", "card 26", "cây thông ánh sáng", "vũ trụ lời chúc", "3d tương tác"],
+  "status": "review",
+  "thumbnail": "./preview/thumbnail.webp",
+  "fallback": "./preview/fallback.svg",
+  "capabilities": {
+    "composable": true,
+    "interactive": true,
+    "completionEvent": true,
+    "mediaInputs": [],
+    "cameraRig": true,
+    "glow": true
+  },
+  "sharedAssets": [
+    "wrapY",
+    "flipUvVertexShader",
+    "createStar3DGeometry"
+  ],
+  "licenses": ["MIT"]
+}

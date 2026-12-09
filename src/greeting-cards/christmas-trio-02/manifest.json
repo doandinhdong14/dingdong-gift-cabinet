@@ -1,0 +1,14 @@
+{
+  "manifestVersion": 1,
+  "id": "christmas-trio-02",
+  "name": "Thiệp 2: Giáng Sinh Quả Châu & Chú Lùn (Card 13 • 23 • 26)",
+  "version": "1.0.0",
+  "portable": true,
+  "sourceCards": ["13", "23", "26"],
+  "photoCards": [],
+  "description": "Thiệp Giáng Sinh 3 chặng đóng gói gọn trong 1 thư mục: Khởi đầu Cây thông ASCII 3D (Card 13) -> Mở Bưu thiếp Quả Châu & Hai Chú Lùn (Card 23) -> Khám phá Vũ trụ Đỏ Nhung & Lời chúc 3D (Card 26). Chỉnh nội dung & màu sắc 1 lần, đồng bộ toàn bộ thiệp (giữ nguyên bản gốc không chèn ảnh).",
+  "tags": ["Thiệp hoàn chỉnh", "1-folder", "giáng sinh", "cây thông 3d", "chú lùn", "vũ trụ đỏ nhung"],
+  "thumbnail": "./preview/thumbnail.webp",
+  "fallback": "./preview/fallback.svg",
+  "licenses": ["MIT"]
+}

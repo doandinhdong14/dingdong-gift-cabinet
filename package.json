@@ -16,7 +16,10 @@
     "effects:scope": "node scripts/effects/scope.mjs",
     "effects:preview": "node scripts/effects/preview.mjs",
     "effects:batch": "node scripts/effects/batch.mjs",
-    "effects:report": "node scripts/effects/report.mjs"
+    "effects:report": "node scripts/effects/report.mjs",
+    "cards:create": "node scripts/cards/create.mjs",
+    "cards:check": "node scripts/cards/check.mjs",
+    "cards:export": "node scripts/cards/export.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^10.0.7",

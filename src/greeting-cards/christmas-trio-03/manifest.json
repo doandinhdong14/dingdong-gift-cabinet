@@ -1,0 +1,14 @@
+{
+  "manifestVersion": 1,
+  "id": "christmas-trio-03",
+  "name": "Thiệp 3: Giáng Sinh Bưu Thiếp Ông Già Noel (Card 13 • 21 • 25)",
+  "version": "1.0.0",
+  "portable": true,
+  "sourceCards": ["13", "21", "25"],
+  "photoCards": ["25"],
+  "description": "Thiệp Giáng Sinh 3 chặng đóng gói gọn trong 1 thư mục: Khởi đầu Cây thông ASCII 3D (Card 13) -> Mở Bưu thiếp Ông Già Noel (Card 21) -> Bay vào Vũ trụ Kỷ niệm & Ảnh tuyết rơi 3D (Card 25). Chỉnh nội dung, ảnh (cho Card 25) & màu sắc 1 lần duy nhất.",
+  "tags": ["Thiệp hoàn chỉnh", "1-folder", "giáng sinh", "bưu thiếp santa", "album 3d"],
+  "thumbnail": "./preview/thumbnail.webp",
+  "fallback": "./preview/fallback.svg",
+  "licenses": ["MIT"]
+}

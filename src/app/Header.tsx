@@ -1,5 +1,5 @@
 import React from 'react';
-import { Gift, Sparkles, Layers, BookOpen, Terminal } from 'lucide-react';
+import { Gift, Sparkles, Layers, BookOpen, Terminal, Package } from 'lucide-react';
 
 export interface HeaderProps {
   currentPath: string;
@@ -30,6 +30,15 @@ export const Header: React.FC<HeaderProps> = ({ currentPath, onNavigate }) => {
           >
             <Layers size={16} />
             <span>Bộ sưu tập</span>
+          </button>
+
+          <button
+            type="button"
+            className={`nav-link ${currentPath.startsWith('/cards') ? 'active' : ''}`}
+            onClick={() => onNavigate('/cards')}
+          >
+            <Package size={16} />
+            <span>Kho Thiệp</span>
           </button>
 
           <button

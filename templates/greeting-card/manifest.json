@@ -1,0 +1,16 @@
+{
+  "manifestVersion": 1,
+  "id": "__CARD_ID__",
+  "name": "__CARD_NAME__",
+  "version": "1.0.0",
+  "configVersion": 1,
+  "sourceCards": __SOURCE_CARDS_JSON__,
+  "description": "__CARD_DESC__",
+  "tags": ["thiệp hoàn chỉnh", "portable"],
+  "status": "draft",
+  "thumbnail": "./preview/thumbnail.webp",
+  "fallback": "./preview/fallback.svg",
+  "portable": true,
+  "peerDependencies": ["react", "react-dom", "three", "@react-three/fiber", "@react-three/drei", "lucide-react"],
+  "licenses": ["MIT"]
+}

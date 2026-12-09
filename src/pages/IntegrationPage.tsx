@@ -84,6 +84,26 @@ export const IntegrationPage: React.FC<IntegrationPageProps> = ({ lastActiveConf
 
   return (
     <div className="integration-page-container">
+      {/* Portable Greeting Card Banner */}
+      <div className="stage-a-banner" style={{ marginBottom: '16px' }}>
+        <div className="banner-left">
+          <span className="banner-tag">THIỆP GHÉP MỚI</span>
+          <p className="banner-text">
+            Đã có <strong>Kho Thiệp Hoàn Chỉnh</strong> (ghép nhiều Card như <strong>Card 13 • 15 • 25</strong>) đóng gói gọn 1 folder, chỉnh chữ &amp; ảnh 1 lần duy nhất.
+          </p>
+        </div>
+        <button
+          type="button"
+          className="btn-open-dev"
+          onClick={() => {
+            window.location.hash = '#/cards/christmas-trio-01';
+          }}
+        >
+          <Sparkles size={15} />
+          <span>Mở Thiệp 13 • 15 • 25</span>
+        </button>
+      </div>
+
       {/* Asset Switcher Row */}
       <div className="integration-tabs-bar" role="tablist" aria-label="Chọn mẫu thiệp thử nghiệm">
         <button

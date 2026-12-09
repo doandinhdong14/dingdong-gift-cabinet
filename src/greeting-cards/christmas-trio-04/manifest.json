@@ -1,0 +1,14 @@
+{
+  "manifestVersion": 1,
+  "id": "christmas-trio-04",
+  "name": "Thiệp 4: Giáng Sinh Cây LED & Sách Mở (Card 14 • 22 • 25)",
+  "version": "1.0.0",
+  "portable": true,
+  "sourceCards": ["14", "22", "25"],
+  "photoCards": ["25"],
+  "description": "Thiệp Giáng Sinh 3 chặng đóng gói gọn trong 1 thư mục: Khởi đầu Cây thông LED Ma trận 3D & Hộp quà rơi (Card 14) -> Mở Bưu thiếp Bắc Cực Cây Thông Sách (Card 22) -> Bay vào Vũ trụ Kỷ niệm & Ảnh tuyết rơi 3D (Card 25). Chỉnh nội dung, ảnh (cho Card 25) & màu sắc 1 lần duy nhất.",
+  "tags": ["Thiệp hoàn chỉnh", "1-folder", "giáng sinh", "led matrix", "cây thông sách", "album 3d"],
+  "thumbnail": "./preview/thumbnail.webp",
+  "fallback": "./preview/fallback.svg",
+  "licenses": ["MIT"]
+}

@@ -1,0 +1,17 @@
+{
+  "manifestVersion": 1,
+  "id": "christmas-trio-01",
+  "name": "Thiệp Giáng Sinh 3 Màn (Card 13 • 15 • 25)",
+  "version": "1.0.0",
+  "configVersion": 1,
+  "sourceCards": ["13", "15", "25"],
+  "photoCards": ["25"],
+  "description": "Thiệp Giáng Sinh hoàn chỉnh giữ nguyên bản sắc của từng Card gốc: Cây thông ASCII 3D (Card 13) → Phong bì sáp đỏ giữ để mở thư scrapbook (Card 15) → Vũ trụ lời chúc & ảnh kỷ niệm trên thung lũng tuyết 3D (Card 25). Chỉnh chữ, ảnh và màu sắc một lần duy nhất trong 1 folder độc lập.",
+  "tags": ["giáng sinh", "card 13", "card 15", "card 25", "thiệp 3 màn", "portable"],
+  "status": "approved",
+  "thumbnail": "./preview/thumbnail.webp",
+  "fallback": "./preview/fallback.svg",
+  "portable": true,
+  "peerDependencies": ["react", "react-dom", "three", "@react-three/fiber", "@react-three/drei", "lucide-react"],
+  "licenses": ["MIT"]
+}

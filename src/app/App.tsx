@@ -4,6 +4,8 @@ import GalleryPage from '../pages/GalleryPage';
 import AssetDetailPage from '../pages/AssetDetailPage';
 import IntegrationPage from '../pages/IntegrationPage';
 import GuidePage from '../pages/GuidePage';
+import GreetingCardsPage from '../pages/GreetingCardsPage';
+import { GreetingCardStudioPage } from '../pages/GreetingCardStudioPage';
 import { EffectPreviewPage } from '../effect-host/EffectPreviewPage';
 import { getPackageEffectById } from '../effect-host/catalog';
 import { getAssetById } from '../gift-library/registry';
@@ -62,6 +64,21 @@ export const App: React.FC = () => {
           onBackToGallery={() => navigate('/')}
         />
       );
+    }
+
+    // 0b. Complete 1-Folder Greeting Cards: /cards & /cards/:id
+    if (currentPath.startsWith('/cards/')) {
+      const cardId = currentPath.replace('/cards/', '');
+      return (
+        <GreetingCardStudioPage
+          cardId={cardId}
+          onBackToList={() => navigate('/cards')}
+        />
+      );
+    }
+
+    if (currentPath === '/cards') {
+      return <GreetingCardsPage onSelectCard={(id) => navigate(`/cards/${id}`)} />;
     }
 
     // 1. Asset detail page: /asset/:id

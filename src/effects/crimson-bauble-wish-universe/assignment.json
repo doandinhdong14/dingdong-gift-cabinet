@@ -1,0 +1,16 @@
+{
+  "taskId": "task-crimson-bauble-wish-universe",
+  "batchId": "batch-001",
+  "slot": "26",
+  "effectId": "crimson-bauble-wish-universe",
+  "branch": "effect/batch-001/26",
+  "port": 5226,
+  "baselineCommit": "main",
+  "sdkApiVersion": 1,
+  "allowedPaths": [
+    "src/effects/crimson-bauble-wish-universe/**",
+    ".local/crimson-bauble-wish-universe/**"
+  ],
+  "kind": "scene",
+  "referenceFiles": []
+}
