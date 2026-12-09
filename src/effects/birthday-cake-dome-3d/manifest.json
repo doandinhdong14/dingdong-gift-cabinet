@@ -1,0 +1,25 @@
+{
+  "manifestVersion": 1,
+  "id": "birthday-cake-dome-3d",
+  "name": "Card 30",
+  "version": "1.0.0",
+  "configVersion": 1,
+  "sdkApiVersion": 1,
+  "kind": "scene",
+  "renderer": "r3f",
+  "description": "Thiệp bánh sinh nhật 3D trong lồng kính pastel — chân đế sứ nâng bánh nhiều tầng phủ kem chảy & cốm màu, nến xoắn bùng lửa lung linh, bóng bay bồng bềnh, pháo giấy 3D & dải ruy-băng nổ tung rực rỡ. Xoay ngắm 360°, chạm nến thổi tắt/thắp lại và bung pháo giấy tương tác.",
+  "tags": ["Trang trí", "sinh nhật", "bánh kem", "card 30", "3d tương tác", "happy birthday"],
+  "status": "review",
+  "thumbnail": "./preview/thumbnail.webp",
+  "fallback": "./preview/fallback.svg",
+  "capabilities": {
+    "composable": true,
+    "interactive": true,
+    "completionEvent": true,
+    "mediaInputs": [],
+    "cameraRig": true,
+    "glow": true
+  },
+  "sharedAssets": ["createStar3DGeometry"],
+  "licenses": ["MIT"]
+}

@@ -1,0 +1,67 @@
+import type { Preset } from '../../effect-sdk';
+import { defaults, type EffectConfig } from './config';
+
+export const presets: Preset<EffectConfig>[] = [
+  {
+    id: 'pastel-dream',
+    name: 'Mơ Màng Pastel (Chuẩn Video)',
+    description: 'Nền kem ngà ấm áp, lồng kính tím oải hương, bánh bông lan vàng mật nhân dâu tây và pháo giấy đa sắc.',
+    isDefault: true,
+    config: { ...defaults },
+  },
+  {
+    id: 'midnight-gold',
+    name: 'Đêm Tiệc Vàng Kim',
+    description: 'Không gian tiệc đêm sang trọng, bánh kem sâm panh, ánh nến rực rỡ và cơn mưa kim tuyến vàng.',
+    config: {
+      ...defaults,
+      backgroundColor: '#0E1224',
+      domeTintColor: '#E8D5A7',
+      standColor: '#D4B886',
+      spongeColor: '#E6AF73',
+      fillingColor: '#F3D4B0',
+      icingColor: '#FFF9EC',
+      headlineColor: '#FDF6E9',
+      accentColor: '#FBBF24',
+      openDomeOnBurst: true,
+      confettiDensity: 420,
+      glowIntensity: 1.55,
+    },
+  },
+  {
+    id: 'strawberry-cream',
+    name: 'Dâu Tây Kem Sữa',
+    description: 'Tông hồng phấn ngọt ngào, kem chảy sắc dâu kem và bóng bay kẹo ngọt tươi tắn.',
+    config: {
+      ...defaults,
+      backgroundColor: '#FFF5F7',
+      domeTintColor: '#FBCFE8',
+      standColor: '#F9D8E6',
+      spongeColor: '#F6B89E',
+      fillingColor: '#FB7185',
+      icingColor: '#FFFDFD',
+      headlineColor: '#4A1D31',
+      accentColor: '#E11D48',
+      confettiDensity: 360,
+      balloonCount: 7,
+    },
+  },
+  {
+    id: 'mint-lavender',
+    name: 'Bạc Hà & Oải Hương',
+    description: 'Sắc xanh bạc hà mát lành kết hợp lồng kính oải hương trong veo và lấp lánh ruy-băng.',
+    config: {
+      ...defaults,
+      backgroundColor: '#F4FBF8',
+      domeTintColor: '#C4B5FD',
+      standColor: '#A7F3D0',
+      spongeColor: '#F3C78E',
+      fillingColor: '#A7F3D0',
+      icingColor: '#FFFFFF',
+      headlineColor: '#1E3A34',
+      accentColor: '#7C3AED',
+      openDomeOnBurst: true,
+      autoRotateSpeed: 0.4,
+    },
+  },
+];

@@ -1,0 +1,36 @@
+{
+  "manifestVersion": 1,
+  "id": "birthday-calendar-wheel-3d",
+  "name": "Card 31",
+  "version": "1.0.0",
+  "configVersion": 1,
+  "sdkApiVersion": 1,
+  "kind": "scene",
+  "renderer": "r3f",
+  "description": "Thiệp Sinh Nhật Vòng Quay Lịch 3D nền rượu vang ánh kim — Trống lịch 3D xoay mượt khóa đúng ngày sinh nhật (17 Tháng 7) trong vầng hào quang vàng hổ phách, nổi bật dòng chữ Happy Birthday phát sáng cùng bóng bay 3D uốn lượn, vòng thiên văn ánh kim, sao lấp lánh 4 cánh và lời chúc xoay 360°.",
+  "tags": [
+    "Trang trí",
+    "sinh nhật",
+    "card 31",
+    "lịch 3d",
+    "vòng quay ngày",
+    "3d tương tác"
+  ],
+  "status": "review",
+  "thumbnail": "./preview/thumbnail.webp",
+  "fallback": "./preview/fallback.svg",
+  "capabilities": {
+    "composable": true,
+    "interactive": true,
+    "completionEvent": true,
+    "mediaInputs": [],
+    "cameraRig": false,
+    "glow": true
+  },
+  "sharedAssets": [
+    "createStar3DGeometry",
+    "calculateFloatOffset",
+    "calculateHeartbeatScale"
+  ],
+  "licenses": ["MIT"]
+}

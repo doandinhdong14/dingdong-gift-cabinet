@@ -1,0 +1,16 @@
+{
+  "taskId": "task-birthday-calendar-wheel-3d",
+  "batchId": "batch-001",
+  "slot": "31",
+  "effectId": "birthday-calendar-wheel-3d",
+  "branch": "effect/batch-001/31",
+  "port": 5231,
+  "baselineCommit": "main",
+  "sdkApiVersion": 1,
+  "allowedPaths": [
+    "src/effects/birthday-calendar-wheel-3d/**",
+    ".local/birthday-calendar-wheel-3d/**"
+  ],
+  "kind": "scene",
+  "referenceFiles": []
+}

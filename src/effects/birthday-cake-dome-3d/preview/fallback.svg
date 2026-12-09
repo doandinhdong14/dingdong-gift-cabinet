@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" width="600" height="420">
+  <defs>
+    <radialGradient id="studioBg" cx="50%" cy="46%" r="65%">
+      <stop offset="0%" stop-color="#FFFDF9" />
+      <stop offset="100%" stop-color="#F7EFE4" />
+    </radialGradient>
+    <linearGradient id="domeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EDE9FE" stop-opacity="0.72" />
+      <stop offset="55%" stop-color="#DDD6FE" stop-opacity="0.38" />
+      <stop offset="100%" stop-color="#C4B5FD" stop-opacity="0.62" />
+    </linearGradient>
+    <radialGradient id="flameGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FDE047" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect width="600" height="420" fill="url(#studioBg)" />
+
+  <!-- Headline -->
+  <text x="300" y="72" text-anchor="middle" font-family="Georgia, serif" font-size="40" font-weight="bold" fill="#2D2436">
+    Happy <tspan font-style="italic" font-weight="normal" fill="#A8798B">Birthday!</tspan>
+  </text>
+
+  <!-- Dome Cloche -->
+  <path d="M175,336 L175,205 A125,125 0 0,1 425,205 L425,336 Z" fill="url(#domeGrad)" stroke="#D4C7F4" stroke-width="2.5" />
+
+  <!-- Balloons -->
+  <ellipse cx="215" cy="215" rx="18" ry="24" fill="#86EFAC" opacity="0.9" />
+  <ellipse cx="386" cy="222" rx="19" ry="25" fill="#FDBA74" opacity="0.9" />
+  <ellipse cx="364" cy="264" rx="13" ry="17" fill="#FDE047" opacity="0.9" />
+  <ellipse cx="242" cy="175" rx="14" ry="18" fill="#93C5FD" opacity="0.85" />
+
+  <!-- Cake Stand -->
+  <ellipse cx="300" cy="336" rx="126" ry="11" fill="#DDD2F5" />
+  <rect x="288" y="302" width="24" height="32" rx="8" fill="#E3DAF7" />
+  <ellipse cx="300" cy="302" rx="95" ry="12" fill="#D4C6F2" />
+
+  <!-- Multi-layer Cake -->
+  <rect x="228" y="256" width="144" height="42" rx="8" fill="#F2B880" />
+  <rect x="227" y="247" width="146" height="12" rx="5" fill="#F5C4C4" />
+  <rect x="230" y="220" width="140" height="30" rx="8" fill="#F4BE88" />
+  <path d="M228,224 Q228,210 242,210 L358,210 Q372,210 372,224 L372,235 Q360,248 350,234 Q338,244 326,232 Q314,250 300,234 Q286,246 274,232 Q262,248 250,234 Q238,244 228,234 Z" fill="#FFFDF9" />
+
+  <!-- Candle & Flame -->
+  <circle cx="300" cy="160" r="26" fill="url(#flameGlow)" />
+  <rect x="294" y="175" width="12" height="36" rx="4" fill="#9A8CF5" />
+  <path d="M300,150 Q308,162 300,172 Q292,162 300,150 Z" fill="#F59E0B" />
+  <path d="M300,156 Q304,164 300,170 Q296,164 300,156 Z" fill="#FEF9C3" />
+
+  <!-- Confetti Speckles -->
+  <g opacity="0.85">
+    <rect x="92" y="130" width="9" height="4" rx="1" transform="rotate(25 92 130)" fill="#3A3342" />
+    <rect x="128" y="210" width="8" height="4" rx="1" transform="rotate(-40 128 210)" fill="#A8798B" />
+    <rect x="112" y="290" width="10" height="4" rx="1" transform="rotate(18 112 290)" fill="#FBBF24" />
+    <rect x="495" y="145" width="9" height="4" rx="1" transform="rotate(-32 495 145)" fill="#93C5FD" />
+    <rect x="468" y="232" width="10" height="4" rx="1" transform="rotate(48 468 232)" fill="#F9A8D4" />
+    <rect x="512" y="298" width="8" height="4" rx="1" transform="rotate(-18 512 298)" fill="#3A3342" />
+    <circle cx="150" cy="160" r="3" fill="#86EFAC" />
+    <circle cx="452" cy="182" r="3" fill="#FBBF24" />
+    <circle cx="136" cy="252" r="2.5" fill="#C4B5FD" />
+    <circle cx="482" cy="272" r="3" fill="#A8798B" />
+  </g>
+</svg>
