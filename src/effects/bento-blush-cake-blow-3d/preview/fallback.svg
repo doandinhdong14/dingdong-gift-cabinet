@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+  <rect width="400" height="300" fill="#1a110e"/>
+  <rect x="85" y="130" width="230" height="105" rx="28" fill="#dfd3be"/>
+  <ellipse cx="200" cy="154" rx="88" ry="52" fill="#f3ead8"/>
+  <ellipse cx="200" cy="156" rx="58" ry="34" fill="#eb9ea8"/>
+  <text x="200" y="152" font-family="Georgia, serif" font-style="italic" font-size="18" fill="#fffdf8" text-anchor="middle">Ngọc Huyền</text>
+  <text x="200" y="174" font-family="Georgia, serif" font-style="italic" font-size="18" fill="#fffdf8" text-anchor="middle">21!</text>
+  <rect x="196" y="76" width="8" height="38" rx="3" fill="#fffdf7"/>
+  <path d="M 200 50 C 194 60 194 70 200 74 C 206 70 206 60 200 50 Z" fill="#ffaa38"/>
+</svg>

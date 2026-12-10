@@ -1,0 +1,504 @@
+.c21-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 480px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  -webkit-user-select: none;
+  background-color: var(--c21-bg, #3a120f);
+  font-family: 'Georgia', 'Cambria', 'Times New Roman', serif;
+}
+
+.c21-backdrop-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(251, 191, 36, 0.16) 0%, transparent 58%),
+    radial-gradient(ellipse at 50% 50%, transparent 35%, rgba(10, 3, 2, 0.68) 100%);
+  pointer-events: none;
+}
+
+/* Twinkling golden stars */
+.c21-stars-layer,
+.c21-snow-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.c21-stars-layer {
+  z-index: 2;
+}
+
+.c21-snow-layer {
+  z-index: 30;
+}
+
+.c21-star {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fef08a 0%, rgba(253, 224, 71, 0) 70%);
+  animation: c21StarTwinkle ease-in-out infinite;
+}
+
+@keyframes c21StarTwinkle {
+  0%, 100% {
+    opacity: 0.2;
+    transform: scale(0.75);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.25);
+  }
+}
+
+.c21-snow-dot {
+  position: absolute;
+  top: -12px;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(255, 252, 245, 0.95) 0%, rgba(255, 252, 245, 0) 72%);
+  animation: c21SnowFall linear infinite;
+}
+
+@keyframes c21SnowFall {
+  0% {
+    transform: translate3d(0, -10px, 0);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.88;
+  }
+  88% {
+    opacity: 0.78;
+  }
+  100% {
+    transform: translate3d(24px, 760px, 0);
+    opacity: 0;
+  }
+}
+
+/* =========================================================
+   STAGE 1: POSTCARD COVER (HOLD RED BOW POSTMARK TO OPEN)
+   ========================================================= */
+.c21-cover-stage {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  perspective: 1200px;
+  transition: opacity 0.55s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.c21-cover-stage.is-opening {
+  opacity: 0;
+  transform: scale(1.08) rotateY(-24deg) translateY(-18px);
+  pointer-events: none;
+}
+
+.c21-postcard-frame {
+  position: relative;
+  width: min(92vw, 480px);
+  aspect-ratio: 512 / 359;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow:
+    0 28px 65px rgba(8, 2, 2, 0.65),
+    0 8px 22px rgba(0, 0, 0, 0.35),
+    0 0 0 1px rgba(255, 236, 200, 0.22);
+  transform-style: preserve-3d;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  animation: c21CoverFloat 4.8s ease-in-out infinite;
+}
+
+.c21-postcard-frame.is-holding {
+  animation: none;
+  box-shadow:
+    0 32px 72px rgba(8, 2, 2, 0.72),
+    0 0 38px color-mix(in srgb, var(--c21-accent, #d97706) 55%, transparent),
+    0 0 0 2px color-mix(in srgb, var(--c21-accent, #d97706) 65%, white);
+}
+
+@keyframes c21CoverFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.c21-cover-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+/* Soft paper sheen sweep across cover */
+.c21-cover-sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 248, 225, 0.14) 48%,
+    rgba(255, 248, 225, 0.24) 50%,
+    rgba(255, 248, 225, 0.08) 54%,
+    transparent 75%
+  );
+  transform: translateX(-110%);
+  animation: c21SheenSweep 6.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes c21SheenSweep {
+  0%, 55% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+/* Clean serif labels positioned directly on top of Postcard lines 1 & 2 */
+.c21-addr-line-1,
+.c21-addr-line-2 {
+  position: absolute;
+  left: 59%;
+  right: 8.5%;
+  pointer-events: none;
+  color: #4a231c;
+  font-family: 'Georgia', 'Cambria', 'Times New Roman', serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(10.5px, 2.25vw, 13.5px);
+  line-height: 1.05;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.c21-addr-line-1 {
+  bottom: 55.2%;
+}
+
+.c21-addr-line-2 {
+  bottom: 45.4%;
+}
+
+/* Interactive Hold Target positioned directly on the Red Bow Round Stamp */
+.c21-hold-hotspot {
+  position: absolute;
+  left: 82.8%;
+  top: 26.2%;
+  transform: translate(-50%, -50%);
+  width: 84px;
+  height: 84px;
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  z-index: 12;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+  outline: none;
+}
+
+.c21-hotspot-pulse {
+  position: absolute;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 2px dashed rgba(251, 191, 36, 0.78);
+  background: radial-gradient(circle, rgba(253, 224, 71, 0.16) 0%, transparent 70%);
+  animation: c21HotspotBeacon 1.9s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.c21-postcard-frame.is-holding .c21-hotspot-pulse {
+  border-style: solid;
+  border-color: #fde047;
+  background: radial-gradient(circle, rgba(253, 224, 71, 0.34) 0%, transparent 72%);
+  transform: scale(1.12);
+}
+
+@keyframes c21HotspotBeacon {
+  0%, 100% {
+    transform: scale(0.95);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+}
+
+.c21-progress-svg {
+  position: absolute;
+  inset: 0;
+  width: 88px;
+  height: 88px;
+  transform: rotate(-90deg);
+  filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.75));
+  pointer-events: none;
+}
+
+.c21-hotspot-spark {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fef08a;
+  box-shadow: 0 0 10px #fbbf24;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.c21-postcard-frame.is-holding .c21-hotspot-spark {
+  opacity: 1;
+  animation: c21OrbitSpark 0.9s linear infinite;
+}
+
+@keyframes c21OrbitSpark {
+  0% {
+    transform: rotate(0deg) translateX(36px) scale(0.8);
+  }
+  50% {
+    transform: rotate(180deg) translateX(32px) scale(1.25);
+  }
+  100% {
+    transform: rotate(360deg) translateX(36px) scale(0.8);
+  }
+}
+
+.c21-hold-hint {
+  margin-top: 20px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: rgba(254, 245, 228, 0.94);
+  color: #7c1d18;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 10px 26px rgba(12, 3, 2, 0.45);
+  border: 1px solid rgba(253, 224, 71, 0.55);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  animation: c21HintBob 2.2s ease-in-out infinite;
+}
+
+@keyframes c21HintBob {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+/* =========================================================
+   STAGE 2: OPENED LETTER ("FROM THE DESK OF SANTA CLAUS")
+   ========================================================= */
+.c21-letter-stage {
+  position: relative;
+  z-index: 15;
+  width: min(92vw, 410px);
+  max-height: 92%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: c21LetterUnfold 0.78s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes c21LetterUnfold {
+  0% {
+    opacity: 0;
+    transform: translateY(44px) scale(0.84) rotateX(18deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotateX(0deg);
+  }
+}
+
+.c21-letter-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 499 / 706;
+  max-height: 86vh;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow:
+    0 28px 65px rgba(8, 2, 2, 0.68),
+    0 0 36px rgba(251, 191, 36, 0.14),
+    0 0 0 1px rgba(255, 243, 222, 0.25);
+}
+
+.c21-letter-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+/* Safe writing area centered on clean parchment between Santa sleigh & signature */
+.c21-letter-text-zone {
+  position: absolute;
+  top: 29.5%;
+  bottom: 26%;
+  left: 11.5%;
+  right: 11.5%;
+  overflow-y: auto;
+  scrollbar-width: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 4px 6px;
+}
+
+.c21-letter-text-zone::-webkit-scrollbar {
+  display: none;
+}
+
+.c21-letter-title {
+  margin: 0 0 10px;
+  font-family: 'Georgia', 'Cambria', serif;
+  font-size: clamp(16px, 3vw, 20px);
+  font-weight: 600;
+  font-style: italic;
+  color: var(--c21-ink, #3a2218);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.c21-letter-title.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.c21-letter-body {
+  margin: 0;
+  font-family: 'Georgia', 'Cambria', serif;
+  line-height: 1.56;
+  color: var(--c21-ink, #3a2218);
+  text-align: left;
+  word-break: normal;
+}
+
+.c21-word-wrap {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.c21-space {
+  white-space: pre-wrap;
+}
+
+.c21-char {
+  position: relative;
+  display: inline-block;
+  transition:
+    opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    text-shadow 0.55s ease;
+}
+
+.c21-char.is-hidden {
+  opacity: 0;
+  transform: translateY(5px) scale(0.94);
+}
+
+.c21-char.is-fresh-glow {
+  opacity: 1;
+  transform: translateY(0) scale(1.04);
+  text-shadow: 0 0 11px rgba(217, 119, 6, 0.72), 0 0 4px rgba(253, 224, 71, 0.65);
+}
+
+.c21-char.is-fresh-spark {
+  opacity: 1;
+  transform: translateY(-1px) scale(1.06);
+  color: #9a3412;
+  text-shadow: 0 0 14px rgba(251, 191, 36, 0.9), 0 0 5px rgba(245, 158, 11, 0.8);
+}
+
+.c21-char.is-settled {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  text-shadow: none;
+}
+
+.c21-writing-spark {
+  position: absolute;
+  right: -5px;
+  top: 52%;
+  width: 7px;
+  height: 7px;
+  margin-top: -3.5px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, #fef08a 0%, #d97706 72%, transparent 100%);
+  box-shadow: 0 0 10px rgba(251, 191, 36, 0.95);
+  animation: c21SparkPulse 0.65s ease-in-out infinite;
+}
+
+@keyframes c21SparkPulse {
+  0%, 100% {
+    transform: scale(0.85);
+    opacity: 0.75;
+  }
+  50% {
+    transform: scale(1.35);
+    opacity: 1;
+  }
+}
+
+/* Corner action controls */
+.c21-corner-actions {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  z-index: 25;
+  display: flex;
+  gap: 6px;
+}
+
+.c21-corner-btn {
+  border: 1px solid rgba(255, 245, 228, 0.55);
+  background: rgba(250, 241, 224, 0.88);
+  backdrop-filter: blur(6px);
+  color: #6b1d1b;
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 11px;
+  font-weight: 600;
+  font-family: system-ui, -apple-system, sans-serif;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.24);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.c21-corner-btn:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 252, 244, 0.98);
+}

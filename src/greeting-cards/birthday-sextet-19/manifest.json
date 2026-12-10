@@ -1,0 +1,47 @@
+{
+  "manifestVersion": 1,
+  "id": "birthday-sextet-19",
+  "name": "Thiệp 19: Bó Hoa Kỷ Niệm & Vũ Trụ Polaroid (Card 5 • 40 • 35 • 36 • 80 • 12)",
+  "version": "1.0.0",
+  "configVersion": 1,
+  "sourceCards": [
+    "5",
+    "40",
+    "35",
+    "36",
+    "80",
+    "12"
+  ],
+  "photoCards": [
+    "5",
+    "80"
+  ],
+  "description": "Thiệp Sinh Nhật 6 màn: Bó hoa kỷ niệm bung ảnh (Card 5) → Thiệp thư lá Boho (Card 40) → Thổi nến 2D (Card 35) → Điều ước sao chổi & pháo hoa (Card 36) → Vũ trụ Polaroid (Card 80) → Trái tim chữ bay Sinh Nhật (Card 12). Ảnh chèn đồng bộ cả Card 5 và Card 80.",
+  "tags": [
+    "Thiệp 6 màn",
+    "1-folder",
+    "sinh nhật",
+    "thiệp 19",
+    "card 5",
+    "card 40",
+    "card 35",
+    "card 36",
+    "card 80",
+    "card 12"
+  ],
+  "status": "approved",
+  "thumbnail": "./preview/fallback.svg",
+  "fallback": "./preview/fallback.svg",
+  "portable": true,
+  "peerDependencies": [
+    "react",
+    "react-dom",
+    "three",
+    "@react-three/fiber",
+    "@react-three/drei",
+    "lucide-react"
+  ],
+  "licenses": [
+    "MIT"
+  ]
+}

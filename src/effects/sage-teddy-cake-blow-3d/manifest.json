@@ -1,0 +1,36 @@
+{
+  "manifestVersion": 1,
+  "id": "sage-teddy-cake-blow-3d",
+  "name": "Card 62",
+  "version": "1.0.0",
+  "configVersion": 1,
+  "sdkApiVersion": 1,
+  "kind": "scene",
+  "renderer": "r3f",
+  "description": "Thiệp bánh kem Gấu Bông Xanh Matcha 3D thổi nến (biến thể Card 35) — chú gấu trắng 3D đội mũ tiệc thắt nơ xanh sage cùng bóng bay trái tim, viền kem lượn sóng, hoa cúc & ngọc trai, bảng chữ kem & tên người + số tuổi trên mặt bánh, que diêm bay châm nến và giữ thổi tắt nến.",
+  "tags": [
+    "Trang trí",
+    "sinh nhật",
+    "gấu bông",
+    "matcha sage",
+    "bánh kem",
+    "thổi nến",
+    "card 62",
+    "3d tương tác"
+  ],
+  "status": "review",
+  "thumbnail": "./preview/thumbnail.webp",
+  "fallback": "./preview/fallback.svg",
+  "capabilities": {
+    "composable": true,
+    "interactive": true,
+    "completionEvent": true,
+    "mediaInputs": [],
+    "cameraRig": true,
+    "glow": true
+  },
+  "sharedAssets": [
+    "createHeartGeometry"
+  ],
+  "licenses": ["MIT"]
+}

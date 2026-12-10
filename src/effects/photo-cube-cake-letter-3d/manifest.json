@@ -1,0 +1,36 @@
+{
+  "manifestVersion": 1,
+  "id": "photo-cube-cake-letter-3d",
+  "name": "Card 70",
+  "version": "1.0.0",
+  "configVersion": 1,
+  "sdkApiVersion": 1,
+  "kind": "scene",
+  "renderer": "r3f",
+  "description": "Thiệp sinh nhật 3D Khối Ảnh Xoay & Bánh Kem Cắt Tầng — Khối lập phương ảnh đôi xoay 3D bung lớp vỏ, biến hóa thành bánh kem sinh nhật 2 tầng phủ ảnh, thổi nến tắt lửa kèm làn gió, vuốt cắt bánh 3 nhát tách lát 3D, mở thư giấy xé viền gõ chữ chúc mừng và nổ pháo tim sao cùng dòng ảnh Polaroid bay 3D.",
+  "tags": [
+    "Trang trí",
+    "sinh nhật",
+    "bánh kem",
+    "khối ảnh 3d",
+    "cắt bánh",
+    "thổi nến",
+    "bức thư",
+    "polaroid",
+    "card 70",
+    "happy birthday"
+  ],
+  "status": "review",
+  "thumbnail": "./preview/thumbnail.webp",
+  "fallback": "./preview/fallback.svg",
+  "capabilities": {
+    "composable": true,
+    "interactive": true,
+    "completionEvent": true,
+    "mediaInputs": ["image"],
+    "cameraRig": true,
+    "glow": true
+  },
+  "sharedAssets": [],
+  "licenses": ["MIT"]
+}

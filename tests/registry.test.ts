@@ -8,10 +8,10 @@ import {
 } from '../src/gift-library/registry';
 
 describe('Gift Library Registry Contract', () => {
-  it('should register heart-01, love-universe-01, rose-reveal-01, and card-11 in product registry', () => {
-    expect(PRODUCT_REGISTRY).toHaveLength(4);
+  it('should register heart-01, love-universe-01, rose-reveal-01, card-11, and card-12 in product registry', () => {
+    expect(PRODUCT_REGISTRY).toHaveLength(5);
     const productAssets = getProductAssets();
-    expect(productAssets).toHaveLength(4);
+    expect(productAssets).toHaveLength(5);
 
     // Heart-01
     const heart = productAssets.find((a) => a.manifest.id === 'heart-01');
@@ -47,6 +47,15 @@ describe('Gift Library Registry Contract', () => {
     expect(card11?.manifest.version).toBe('1.0.0');
     expect(card11?.manifest.category).toBe('Trái tim');
     expect(card11?.manifest.kind).toBe('3d');
+
+    // Card-12
+    const card12 = productAssets.find((a) => a.manifest.id === 'card-12');
+    expect(card12).toBeDefined();
+    expect(card12?.manifest.name).toBe('Card 12');
+    expect(card12?.manifest.status).toBe('approved');
+    expect(card12?.manifest.version).toBe('1.0.0');
+    expect(card12?.manifest.category).toBe('Trang trí');
+    expect(card12?.manifest.kind).toBe('3d');
   });
 
   it('should provide heart-01 with 3 default presets per spec', () => {
@@ -90,18 +99,19 @@ describe('Gift Library Registry Contract', () => {
     expect(getAssetById('love-universe-01')).toBeDefined();
     expect(getAssetById('rose-reveal-01')).toBeDefined();
     expect(getAssetById('card-11')).toBeDefined();
+    expect(getAssetById('card-12')).toBeDefined();
     expect(getAssetById('dev-box-fixture')).toBeDefined();
     expect(getAssetById('non-existent-asset')).toBeUndefined();
   });
 
   it('should accurately compute category counts strictly from real registry', () => {
     const countsWithoutFav = getCategoryCounts([]);
-    expect(countsWithoutFav['Tất cả']).toBe(4);
+    expect(countsWithoutFav['Tất cả']).toBe(5);
     expect(countsWithoutFav['Trái tim']).toBe(2);
     expect(countsWithoutFav['Phong bì']).toBe(0);
     expect(countsWithoutFav['Hộp quà']).toBe(1);
     expect(countsWithoutFav['Máy bay']).toBe(0);
-    expect(countsWithoutFav['Trang trí']).toBe(1);
+    expect(countsWithoutFav['Trang trí']).toBe(2);
     expect(countsWithoutFav['Yêu thích']).toBe(0);
 
     const countsWithFav = getCategoryCounts(['love-universe-01', 'rose-reveal-01', 'card-11']);

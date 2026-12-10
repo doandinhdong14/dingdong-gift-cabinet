@@ -31,11 +31,13 @@ export const AssetViewer: React.FC<AssetViewerProps> = ({
   const isUniverse = manifest.id === 'love-universe-01';
   const isRose = manifest.id === 'rose-reveal-01';
   const isCard11 = manifest.id === 'card-11';
+  const isCard12 = manifest.id === 'card-12';
+  const isDom3DStage = isCard11 || isCard12;
 
   const [LoadedComponent, setLoadedComponent] = useState<React.ComponentType<Record<string, unknown>> | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [isPaused, setIsPaused] = useState(false);
-  const [bgMode, setBgMode] = useState<BackgroundMode>(() => (isUniverse || isRose || isCard11 ? 'dark' : 'light'));
+  const [bgMode, setBgMode] = useState<BackgroundMode>(() => (isUniverse || isRose || isDom3DStage ? 'dark' : 'light'));
   const [qualityMode, setQualityMode] = useState<QualityMode>('high');
   const [webGlContextLost, setWebGlContextLost] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
@@ -265,7 +267,7 @@ export const AssetViewer: React.FC<AssetViewerProps> = ({
           </div>
         ) : (
           <ViewerErrorBoundary fallbackSvgUrl={resolveAssetUrl(manifest.fallback)}>
-            {isCard11 ? (
+            {isDom3DStage ? (
               <div style={{ width: '100%', height: '100%', position: 'relative', overflow: 'hidden' }}>
                 {LoadedComponent && (
                   <LoadedComponent

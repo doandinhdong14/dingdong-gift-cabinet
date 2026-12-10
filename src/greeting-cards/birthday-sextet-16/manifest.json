@@ -1,0 +1,46 @@
+{
+  "manifestVersion": 1,
+  "id": "birthday-sextet-16",
+  "name": "Thiệp 16: Vòng Quay Hồng & Bánh Vũ Trụ Đôi 3D (Card 33 • 43 • 63 • 36 • 80 • 12)",
+  "version": "1.0.0",
+  "configVersion": 1,
+  "sourceCards": [
+    "33",
+    "43",
+    "63",
+    "36",
+    "80",
+    "12"
+  ],
+  "photoCards": [
+    "80"
+  ],
+  "description": "Thiệp Sinh Nhật 6 màn: Vòng quay Sinh Nhật Hồng Lãng Mạn (Card 33) → Thư bánh nơ cổ điển (Card 43) → Bánh kem vũ trụ đôi 3D (Card 63) → Điều ước sao chổi & pháo hoa (Card 36) → Vũ trụ Polaroid (Card 80) → Trái tim chữ bay Sinh Nhật (Card 12).",
+  "tags": [
+    "Thiệp 6 màn",
+    "1-folder",
+    "sinh nhật",
+    "thiệp 16",
+    "card 33",
+    "card 43",
+    "card 63",
+    "card 36",
+    "card 80",
+    "card 12"
+  ],
+  "status": "approved",
+  "thumbnail": "./preview/fallback.svg",
+  "fallback": "./preview/fallback.svg",
+  "portable": true,
+  "peerDependencies": [
+    "react",
+    "react-dom",
+    "three",
+    "@react-three/fiber",
+    "@react-three/drei",
+    "lucide-react"
+  ],
+  "licenses": [
+    "MIT"
+  ]
+}

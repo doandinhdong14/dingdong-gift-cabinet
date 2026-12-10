@@ -1,0 +1,491 @@
+.c24-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 480px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  -webkit-user-select: none;
+  background-color: var(--c24-bg, #24160e);
+  font-family: 'Georgia', 'Cambria', 'Times New Roman', serif;
+}
+
+.c24-backdrop-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(234, 179, 8, 0.14) 0%, transparent 56%),
+    radial-gradient(ellipse at 50% 50%, transparent 34%, rgba(8, 4, 2, 0.76) 100%);
+  pointer-events: none;
+}
+
+.c24-spark-layer,
+.c24-snow-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.c24-spark-layer {
+  z-index: 2;
+}
+
+.c24-snow-layer {
+  z-index: 30;
+}
+
+.c24-gold-mote {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(253, 224, 71, 0.8) 0%, rgba(234, 179, 8, 0) 72%);
+  animation: c24MoteFloat ease-in-out infinite;
+}
+
+@keyframes c24MoteFloat {
+  0%, 100% {
+    opacity: 0.25;
+    transform: translateY(0px) scale(0.8);
+  }
+  50% {
+    opacity: 0.92;
+    transform: translateY(-10px) scale(1.22);
+  }
+}
+
+.c24-snow-dot {
+  position: absolute;
+  top: -12px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 252, 244, 0.92) 0%, rgba(255, 252, 244, 0) 72%);
+  animation: c24SnowFall linear infinite;
+}
+
+@keyframes c24SnowFall {
+  0% {
+    transform: translate3d(0, -10px, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.85;
+  }
+  85% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate3d(-18px, 760px, 0);
+    opacity: 0;
+  }
+}
+
+/* =========================================================
+   STAGE 1: POSTCARD COVER (HOLD CLOCKWORK AIR MAIL STAMP)
+   ========================================================= */
+.c24-cover-stage {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  perspective: 1200px;
+  transition: opacity 0.55s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.c24-cover-stage.is-opening {
+  opacity: 0;
+  transform: scale(1.08) rotateX(-20deg) translateY(-18px);
+  pointer-events: none;
+}
+
+.c24-postcard-frame {
+  position: relative;
+  width: min(92vw, 490px);
+  aspect-ratio: 516 / 320;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow:
+    0 28px 65px rgba(8, 4, 2, 0.72),
+    0 8px 22px rgba(0, 0, 0, 0.35),
+    0 0 0 1px rgba(255, 236, 198, 0.22);
+  transform-style: preserve-3d;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  animation: c24CoverFloat 4.8s ease-in-out infinite;
+}
+
+.c24-postcard-frame.is-holding {
+  animation: none;
+  box-shadow:
+    0 32px 72px rgba(8, 4, 2, 0.78),
+    0 0 42px color-mix(in srgb, var(--c24-accent, #eab308) 55%, transparent),
+    0 0 0 2px rgba(253, 224, 71, 0.85);
+}
+
+@keyframes c24CoverFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.c24-cover-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.c24-cover-sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 24%,
+    rgba(255, 248, 225, 0.14) 48%,
+    rgba(255, 248, 225, 0.24) 50%,
+    rgba(255, 248, 225, 0.08) 54%,
+    transparent 74%
+  );
+  transform: translateX(-110%);
+  animation: c24SheenSweep 6.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes c24SheenSweep {
+  0%, 55% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+/* Clean serif labels positioned directly on top of dotted postcard lines 1 & 2 */
+.c24-addr-line-1,
+.c24-addr-line-2 {
+  position: absolute;
+  left: 56%;
+  right: 8%;
+  pointer-events: none;
+  color: #2c241c;
+  font-family: 'Georgia', 'Cambria', 'Times New Roman', serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(10px, 2.1vw, 12.5px);
+  line-height: 1.05;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.c24-addr-line-1 {
+  bottom: 39.4%;
+}
+
+.c24-addr-line-2 {
+  bottom: 30.7%;
+}
+
+/* Interactive Hold Target directly on the Round North Pole Air Mail Stamp */
+.c24-hold-hotspot {
+  position: absolute;
+  left: 67.5%;
+  top: 42.5%;
+  transform: translate(-50%, -50%);
+  width: 86px;
+  height: 86px;
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  z-index: 12;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+  outline: none;
+}
+
+.c24-gear-ring {
+  position: absolute;
+  width: 68px;
+  height: 68px;
+  pointer-events: none;
+  opacity: 0.85;
+  animation: c24GearSpin 14s linear infinite;
+}
+
+.c24-postcard-frame.is-holding .c24-gear-ring {
+  opacity: 1;
+  animation: c24GearSpin 2.2s linear infinite;
+}
+
+@keyframes c24GearSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.c24-progress-svg {
+  position: absolute;
+  inset: 0;
+  width: 86px;
+  height: 86px;
+  transform: rotate(-90deg);
+  filter: drop-shadow(0 0 10px rgba(234, 179, 8, 0.78));
+  pointer-events: none;
+}
+
+.c24-hold-hint {
+  margin-top: 20px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: rgba(252, 245, 232, 0.94);
+  color: #4a2614;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 10px 26px rgba(8, 4, 2, 0.5);
+  border: 1px solid rgba(234, 179, 8, 0.65);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  animation: c24HintBob 2.2s ease-in-out infinite;
+}
+
+@keyframes c24HintBob {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+/* =========================================================
+   STAGE 2: OPENED ANTIQUE CLOCKWORK & LANTERN LETTER
+   ========================================================= */
+.c24-letter-stage {
+  position: relative;
+  z-index: 15;
+  width: min(92vw, 405px);
+  max-height: 92%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: c24LetterUnfold 0.78s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes c24LetterUnfold {
+  0% {
+    opacity: 0;
+    transform: translateY(44px) scale(0.84) rotateX(-16deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotateX(0deg);
+  }
+}
+
+.c24-letter-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 505 / 754;
+  max-height: 86vh;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow:
+    0 28px 65px rgba(8, 4, 2, 0.74),
+    0 0 38px rgba(234, 179, 8, 0.16),
+    0 0 0 1px rgba(255, 240, 214, 0.25);
+}
+
+.c24-letter-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.c24-antique-halo {
+  position: absolute;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    rgba(254, 240, 138, 0.45) 0%,
+    rgba(217, 119, 6, 0.22) 45%,
+    transparent 74%
+  );
+  mix-blend-mode: screen;
+  animation: c24AntiquePulse ease-in-out infinite;
+}
+
+@keyframes c24AntiquePulse {
+  0%, 100% {
+    opacity: 0.45;
+    transform: translate(-50%, -50%) scale(0.92);
+  }
+  50% {
+    opacity: 0.92;
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+}
+
+/* Safe writing area inside the distressed brass-framed parchment */
+.c24-letter-text-zone {
+  position: absolute;
+  top: 17%;
+  bottom: 22%;
+  left: 14%;
+  right: 14%;
+  overflow-y: auto;
+  scrollbar-width: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 4px 6px;
+}
+
+.c24-letter-text-zone::-webkit-scrollbar {
+  display: none;
+}
+
+.c24-letter-title {
+  margin: 0 0 12px;
+  font-family: 'Georgia', 'Cambria', serif;
+  font-size: clamp(16px, 2.9vw, 19px);
+  font-weight: 600;
+  font-style: italic;
+  color: #6b1d1b;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.c24-letter-title.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.c24-letter-body {
+  margin: 0;
+  font-family: 'Georgia', 'Cambria', serif;
+  line-height: 1.58;
+  color: var(--c24-ink, #2d1c12);
+  text-align: left;
+  word-break: normal;
+}
+
+.c24-word-wrap {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.c24-space {
+  white-space: pre-wrap;
+}
+
+.c24-char {
+  position: relative;
+  display: inline-block;
+  transition:
+    opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    text-shadow 0.55s ease;
+}
+
+.c24-char.is-hidden {
+  opacity: 0;
+  transform: translateY(5px) scale(0.94);
+}
+
+.c24-char.is-fresh-glow {
+  opacity: 1;
+  transform: translateY(0) scale(1.04);
+  text-shadow: 0 0 10px rgba(217, 119, 6, 0.72), 0 0 4px rgba(253, 224, 71, 0.6);
+}
+
+.c24-char.is-fresh-clockwork {
+  opacity: 1;
+  transform: translateY(-1px) scale(1.06);
+  color: #92400e;
+  text-shadow: 0 0 12px rgba(234, 179, 8, 0.9), 0 0 5px rgba(245, 158, 11, 0.75);
+}
+
+.c24-char.is-settled {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  text-shadow: none;
+}
+
+.c24-writing-spark {
+  position: absolute;
+  right: -5px;
+  top: 52%;
+  width: 7px;
+  height: 7px;
+  margin-top: -3.5px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, #fef08a 0%, #d97706 72%, transparent 100%);
+  box-shadow: 0 0 10px rgba(234, 179, 8, 0.95);
+  animation: c24SparkPulse 0.65s ease-in-out infinite;
+}
+
+@keyframes c24SparkPulse {
+  0%, 100% {
+    transform: scale(0.85);
+    opacity: 0.75;
+  }
+  50% {
+    transform: scale(1.35);
+    opacity: 1;
+  }
+}
+
+.c24-corner-actions {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  z-index: 25;
+  display: flex;
+  gap: 6px;
+}
+
+.c24-corner-btn {
+  border: 1px solid rgba(255, 240, 214, 0.6);
+  background: rgba(250, 240, 220, 0.9);
+  backdrop-filter: blur(6px);
+  color: #5c2414;
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 11px;
+  font-weight: 600;
+  font-family: system-ui, -apple-system, sans-serif;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.c24-corner-btn:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 250, 240, 0.98);
+}

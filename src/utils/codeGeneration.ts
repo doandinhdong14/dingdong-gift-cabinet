@@ -43,6 +43,24 @@ export function generateJsxSnippet(manifest: AssetManifest, config: AssetConfig)
   const componentName = getComponentNameFromId(manifest.id);
   const importFolder = manifest.id === 'dev-box-fixture' ? 'dev-fixture' : manifest.id;
 
+  if (manifest.id === 'card-12') {
+    return `import React from 'react';
+import { Card12 } from './gift-library/objects/card-12';
+
+// Cấu hình Card 12 (Thiệp kết thúc Thanks for watching) trích xuất từ DingDong Gift Cabinet
+const assetConfig = ${JSON.stringify(config, null, 2)};
+
+export function CardGreeting12() {
+  return (
+    <div style={{ width: '100%', height: '540px', position: 'relative', borderRadius: '16px', overflow: 'hidden' }}>
+      <Card12 config={assetConfig} />
+    </div>
+  );
+}
+
+export default CardGreeting12;`;
+  }
+
   if (manifest.id === 'card-11') {
     return `import React from 'react';
 import { Card11 } from './gift-library/objects/card-11';
@@ -177,6 +195,26 @@ export default CardGreeting;`;
 export function generateAiInstructions(manifest: AssetManifest, config: AssetConfig): string {
   const componentName = getComponentNameFromId(manifest.id);
   const importFolder = manifest.id === 'dev-box-fixture' ? 'dev-fixture' : manifest.id;
+
+  if (manifest.id === 'card-12') {
+    return `### Chỉ dẫn AI: Ghép Card 12 (Thiệp kết thúc "Thanks for watching" 3D) vào thiệp DingDong Gift
+
+**Tài nguyên:** ${manifest.name} (ID: \`${manifest.id}\`, Phiên bản: \`v${manifest.version}\`)
+**Loại:** ${manifest.kind.toUpperCase()} (${manifest.source})
+
+---
+
+#### 1. Nguyên tắc quan trọng:
+- **TÁI SỬ DỤNG TRỰC TIẾP:** Sử dụng component \`Card12\` từ thư mục \`src/gift-library/objects/card-12/\`.
+- **ĐẶC ĐIỂM CARD 12:** Thiệp kết thúc 3D với 4 nền lễ hội (christmas, birthday, valentine, flirt), hiệu ứng tuyết rơi / confetti / tim bay / cực quang và quỹ đạo chữ bay 3D.
+- Hỗ trợ kéo xoay 360° bằng tay/chuột, phóng to/thu nhỏ và tùy chỉnh nội dung "Thanks for watching".
+
+#### 2. Cấu hình tham số đã tinh chỉnh (AssetConfig JSON):
+\`\`\`json
+${JSON.stringify(config, null, 2)}
+\`\`\`
+`;
+  }
 
   if (manifest.id === 'card-11') {
     return `### Chỉ dẫn AI: Ghép Card 11 (Trái tim ma trận 3D không gian) vào thiệp DingDong Gift

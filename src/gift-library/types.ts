@@ -158,6 +158,34 @@ export interface Card11Config {
   fontSize: number;
 }
 
+export type Card12OccasionTheme = 'christmas' | 'birthday' | 'valentine' | 'flirt';
+export type Card12BackgroundMode = 'dark' | 'light';
+
+export interface Card12Config {
+  occasionTheme: Card12OccasionTheme;
+  backgroundMode?: Card12BackgroundMode;
+  headline: string;
+  subheadline: string;
+  showCenterpiece: boolean;
+  text: string;
+  phrases: string[];
+  itemCount: number;
+  speed: number;
+  heartScale: number;
+  depth3D: number;
+  textColor: string;
+  glowColor: string;
+  glowIntensity: number;
+  secondaryColor?: string;
+  useAlternatingColors: boolean;
+  backgroundAccentIntensity: number;
+  particleDensity: number;
+  autoRotate: boolean;
+  autoRotateSpeed: number;
+  tiltAngleDeg: number;
+  fontSize: number;
+}
+
 export interface AssetConfig {
   schemaVersion: 1;
   assetId: string;
@@ -168,6 +196,7 @@ export interface AssetConfig {
   universe?: UniverseConfig;
   roseReveal?: RoseRevealConfig;
   card11?: Card11Config;
+  card12?: Card12Config;
 }
 
 export interface Preset {

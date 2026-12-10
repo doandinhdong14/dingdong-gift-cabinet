@@ -1,0 +1,486 @@
+/* Card 12: Ending Card ("Thanks for watching")
+ * - Heart matrix structure and animations match Card 11 faithfully
+ * - Supports 2 background modes:
+ *   1. dark ("Tối - Dải Ngân Hà"): deep night sky + subtle milky-way stardust
+ *   2. light ("Sáng - Cute"): airy pastel backdrop + soft cute aesthetic
+ * - Sparse small occasion SVG charms (snowflakes, lollipops, candy canes, etc.)
+ * - Decorated unboxed "Thanks for watching" footer below the heart
+ */
+
+.card12-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 520px;
+  overflow: hidden;
+  background: #08030a;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  user-select: none;
+  touch-action: none;
+  cursor: grab;
+}
+
+.card12-root.card12-mode-light {
+  background: #fff7fa;
+}
+
+.card12-root:active {
+  cursor: grabbing;
+}
+
+/* ================= BACKGROUND LAYERS ================= */
+
+.card12-bg-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.card12-bg-base {
+  position: absolute;
+  inset: 0;
+  transition: background 0.55s ease;
+}
+
+/* --- DARK MODE ("Tối - Dải Ngân Hà") --- */
+.card12-mode-dark.card12-theme-christmas .card12-bg-base {
+  background:
+    radial-gradient(ellipse at 25% 20%, rgba(132, 178, 186, 0.11) 0%, transparent 55%),
+    radial-gradient(ellipse at 75% 85%, rgba(212, 165, 106, 0.08) 0%, transparent 52%),
+    linear-gradient(175deg, #050d10 0%, #09181b 52%, #050a0d 100%);
+}
+
+.card12-mode-dark.card12-theme-birthday .card12-bg-base {
+  background:
+    radial-gradient(ellipse at 50% 80%, rgba(224, 184, 122, 0.10) 0%, transparent 58%),
+    radial-gradient(ellipse at 22% 24%, rgba(164, 120, 168, 0.08) 0%, transparent 52%),
+    linear-gradient(170deg, #070511 0%, #120d21 54%, #090610 100%);
+}
+
+.card12-mode-dark.card12-theme-valentine .card12-bg-base {
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(176, 56, 86, 0.14) 0%, transparent 62%),
+    radial-gradient(ellipse at 82% 80%, rgba(140, 46, 78, 0.09) 0%, transparent 50%),
+    linear-gradient(175deg, #0b0206 0%, #19060e 52%, #080205 100%);
+}
+
+.card12-mode-dark.card12-theme-flirt .card12-bg-base {
+  background:
+    radial-gradient(ellipse at 72% 78%, rgba(218, 148, 136, 0.10) 0%, transparent 54%),
+    radial-gradient(ellipse at 26% 24%, rgba(152, 128, 206, 0.10) 0%, transparent 54%),
+    linear-gradient(170deg, #0a0614 0%, #170f28 54%, #13091a 100%);
+}
+
+/* Subtle diagonal Milky Way galaxy stardust band (Dark Mode only) */
+.card12-galaxy-band {
+  position: absolute;
+  inset: -25%;
+  transform: rotate(-24deg);
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 68% 22% at 50% 48%, rgba(210, 200, 235, 0.065) 0%, rgba(150, 140, 200, 0.025) 50%, transparent 78%);
+  filter: blur(18px);
+}
+
+/* --- LIGHT MODE ("Sáng - Cute Pastel") --- */
+.card12-mode-light.card12-theme-christmas .card12-bg-base {
+  background:
+    radial-gradient(circle at 20% 18%, rgba(168, 222, 218, 0.42) 0%, transparent 48%),
+    radial-gradient(circle at 82% 80%, rgba(250, 212, 206, 0.4) 0%, transparent 50%),
+    linear-gradient(172deg, #F5FAFA 0%, #E7F3F2 54%, #FDF2EE 100%);
+}
+
+.card12-mode-light.card12-theme-birthday .card12-bg-base {
+  background:
+    radial-gradient(circle at 18% 22%, rgba(252, 214, 232, 0.45) 0%, transparent 48%),
+    radial-gradient(circle at 84% 78%, rgba(253, 230, 188, 0.45) 0%, transparent 50%),
+    linear-gradient(172deg, #FFF7FA 0%, #F7ECFA 52%, #FFF3E6 100%);
+}
+
+.card12-mode-light.card12-theme-valentine .card12-bg-base {
+  background:
+    radial-gradient(circle at 50% 42%, rgba(252, 208, 222, 0.42) 0%, transparent 56%),
+    radial-gradient(circle at 18% 82%, rgba(253, 222, 228, 0.45) 0%, transparent 48%),
+    linear-gradient(172deg, #FFF5F7 0%, #FCE7EE 54%, #FFF1F4 100%);
+}
+
+.card12-mode-light.card12-theme-flirt .card12-bg-base {
+  background:
+    radial-gradient(circle at 24% 24%, rgba(226, 208, 250, 0.45) 0%, transparent 50%),
+    radial-gradient(circle at 80% 78%, rgba(254, 218, 204, 0.45) 0%, transparent 50%),
+    linear-gradient(172deg, #F9F5FF 0%, #F1E9FC 54%, #FFF1EC 100%);
+}
+
+/* Soft ambient mist */
+.card12-ambient-mist {
+  position: absolute;
+  inset: -10%;
+  opacity: 0.7;
+  animation: card12-mist-breathe 18s ease-in-out infinite alternate;
+}
+
+.card12-mode-dark.card12-theme-christmas .card12-ambient-mist {
+  background: radial-gradient(circle at 60% 35%, rgba(160, 204, 200, 0.06) 0%, transparent 52%);
+}
+.card12-mode-dark.card12-theme-birthday .card12-ambient-mist {
+  background: radial-gradient(circle at 48% 42%, rgba(229, 196, 140, 0.07) 0%, transparent 52%);
+}
+.card12-mode-dark.card12-theme-valentine .card12-ambient-mist {
+  background: radial-gradient(circle at 50% 46%, rgba(212, 92, 126, 0.08) 0%, transparent 52%);
+}
+.card12-mode-dark.card12-theme-flirt .card12-ambient-mist {
+  background: radial-gradient(circle at 52% 48%, rgba(196, 152, 224, 0.07) 0%, transparent 54%);
+}
+
+.card12-mode-light .card12-ambient-mist {
+  background: radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.55) 0%, transparent 60%);
+}
+
+@keyframes card12-mist-breathe {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(2%, -2%) scale(1.06); }
+}
+
+/* Quiet Starfield (Dark Mode) / Soft Pastel Dots (Light Mode) */
+.card12-star {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 252, 245, 0.85);
+  animation: card12-twinkle var(--dur, 4s) ease-in-out infinite alternate;
+  animation-delay: var(--delay, 0s);
+}
+
+.card12-mode-light .card12-star {
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 0 4px rgba(255, 255, 255, 0.7);
+}
+
+@keyframes card12-twinkle {
+  0% { opacity: 0.16; transform: scale(0.85); }
+  100% { opacity: 0.65; transform: scale(1.15); }
+}
+
+/* Soft Bokeh */
+.card12-bokeh {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(4px);
+  animation: card12-bokeh-float var(--dur, 12s) ease-in-out infinite alternate;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes card12-bokeh-float {
+  0% { transform: translate3d(0, 0, 0) scale(0.96); opacity: 0.18; }
+  100% { transform: translate3d(var(--dx, 10px), var(--dy, -14px), 0) scale(1.06); opacity: 0.36; }
+}
+
+/* Scenic Pine / Snow Horizon for Christmas */
+.card12-pine-horizon {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 110px;
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+/* Subtle Occasion Particles */
+.card12-particle {
+  position: absolute;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.card12-particle-snow {
+  top: -8%;
+  animation: card12-fall-sway var(--dur, 13s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+.card12-particle-confetti {
+  top: -8%;
+  border-radius: 1.5px;
+  animation: card12-confetti-fall var(--dur, 11s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+.card12-particle-rise {
+  bottom: -10%;
+  animation: card12-rise-sway var(--dur, 14s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes card12-fall-sway {
+  0% {
+    transform: translate3d(0, -8vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% { opacity: var(--max-op, 0.52); }
+  88% { opacity: var(--max-op, 0.45); }
+  100% {
+    transform: translate3d(var(--sway, 26px), 114vh, 0) rotate(180deg);
+    opacity: 0;
+  }
+}
+
+@keyframes card12-confetti-fall {
+  0% {
+    transform: translate3d(0, -8vh, 0) rotateX(0deg) rotateZ(0deg);
+    opacity: 0;
+  }
+  12% { opacity: var(--max-op, 0.55); }
+  88% { opacity: var(--max-op, 0.45); }
+  100% {
+    transform: translate3d(var(--sway, 30px), 114vh, 0) rotateX(360deg) rotateZ(220deg);
+    opacity: 0;
+  }
+}
+
+@keyframes card12-rise-sway {
+  0% {
+    transform: translate3d(0, 8vh, 0) scale(0.85) rotate(-8deg);
+    opacity: 0;
+  }
+  15% { opacity: var(--max-op, 0.48); }
+  85% { opacity: var(--max-op, 0.38); }
+  100% {
+    transform: translate3d(var(--sway, 22px), -114vh, 0) scale(1.05) rotate(14deg);
+    opacity: 0;
+  }
+}
+
+/* ================= SPARSE SMALL FLOATING CHARMS (SNOWFLAKES, LOLLIPOPS, ETC.) ================= */
+
+.card12-charm {
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+  animation: card12-charm-bob var(--dur, 6.5s) ease-in-out infinite alternate;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes card12-charm-bob {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(var(--rot, -6deg));
+  }
+  100% {
+    transform: translate3d(0, -8px, 0) rotate(calc(var(--rot, -6deg) + 10deg));
+  }
+}
+
+/* Soft Edge Vignette */
+.card12-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.card12-mode-dark .card12-vignette {
+  background: radial-gradient(circle at 50% 50%, transparent 52%, rgba(2, 1, 5, 0.6) 100%);
+}
+
+.card12-mode-light .card12-vignette {
+  background: radial-gradient(circle at 50% 50%, transparent 60%, rgba(235, 210, 222, 0.25) 100%);
+}
+
+/* ================= 3D PERSPECTIVE STAGE (EXACT CARD 11 HEART) ================= */
+
+.card12-perspective-wrapper {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  perspective: 1000px;
+  perspective-origin: 50% 50%;
+  transform-style: preserve-3d;
+}
+
+.card12-3d-stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* Exact #ui & .love matrix copied from Card 11 */
+.card12-root #ui {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.card12-root #ui .love {
+  position: absolute;
+  top: 39%;
+  left: 50%;
+  margin: -225px 0 0 -225px;
+  --i: 1;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.card12-root #ui .love_word {
+  color: #ea80b0;
+  font-size: 1.4rem;
+  letter-spacing: 2px;
+  white-space: nowrap;
+  transform: translateY(-100%) rotate(-30deg);
+  will-change: transform;
+}
+
+.card12-root #ui .love_horizontal {
+  animation: card12-horizontal 10s infinite alternate ease-in-out;
+  animation-delay: calc(var(--i) * -300ms);
+  transform-style: preserve-3d;
+}
+
+.card12-root #ui .love_vertical {
+  animation: card12-vertical 20s infinite linear;
+  animation-delay: calc(var(--i) * -300ms);
+  transform-style: preserve-3d;
+}
+
+/* ================= DECORATED "THANKS FOR WATCHING" FOOTER BELOW HEART ================= */
+
+.card12-ending-footer {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+  width: min(92%, 500px);
+  text-align: center;
+  pointer-events: none;
+}
+
+.card12-ornament-top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 5px;
+  opacity: 0.78;
+}
+
+.card12-ornament-line {
+  flex: 1;
+  max-width: 96px;
+  height: 1px;
+}
+
+.card12-ornament-line-left {
+  background: linear-gradient(90deg, transparent 0%, currentColor 100%);
+}
+
+.card12-ornament-line-right {
+  background: linear-gradient(90deg, currentColor 0%, transparent 100%);
+}
+
+.card12-title-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.card12-title-spark {
+  opacity: 0.72;
+  flex-shrink: 0;
+  animation: card12-spark-pulse 3.6s ease-in-out infinite alternate;
+}
+
+.card12-ending-title {
+  margin: 0;
+  font-family: 'Georgia', 'Palatino Linotype', 'Book Antiqua', serif;
+  font-style: italic;
+  font-size: clamp(1.38rem, 2.8vw, 1.95rem);
+  font-weight: 400;
+  letter-spacing: 0.055em;
+  line-height: 1.2;
+}
+
+.card12-mode-dark .card12-ending-title {
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
+}
+
+.card12-mode-light .card12-ending-title {
+  text-shadow: 0 2px 10px rgba(255, 255, 255, 0.85);
+}
+
+.card12-swash-svg {
+  display: block;
+  margin: 4px auto 4px;
+  opacity: 0.65;
+}
+
+.card12-ending-sub {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: clamp(0.72rem, 1.25vw, 0.84rem);
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  line-height: 1.4;
+}
+
+.card12-mode-dark .card12-ending-sub {
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.85);
+}
+
+.card12-mode-light .card12-ending-sub {
+  text-shadow: 0 1px 6px rgba(255, 255, 255, 0.75);
+}
+
+@keyframes card12-spark-pulse {
+  0% { opacity: 0.42; transform: scale(0.88) rotate(0deg); }
+  100% { opacity: 0.88; transform: scale(1.08) rotate(12deg); }
+}
+
+/* Paused state */
+.card12-paused .love_horizontal,
+.card12-paused .love_vertical,
+.card12-paused .card12-ambient-mist,
+.card12-paused .card12-star,
+.card12-paused .card12-bokeh,
+.card12-paused .card12-particle,
+.card12-paused .card12-charm,
+.card12-paused .card12-title-spark {
+  animation-play-state: paused !important;
+}
+
+/* Exact Heart Trajectory Keyframes from Card 11 */
+@keyframes card12-horizontal {
+  from { transform: translateX(0); }
+  to { transform: translateX(450px); }
+}
+
+@keyframes card12-vertical {
+  0% { transform: translateY(180px); }
+  10% { transform: translateY(45px); }
+  15% { transform: translateY(4.5px); }
+  18% { transform: translateY(0); }
+  20% { transform: translateY(4.5px); }
+  22% { transform: translateY(34.61538px); }
+  24% { transform: translateY(64.28571px); }
+  25% { transform: translateY(112.5px); }
+  26% { transform: translateY(64.28571px); }
+  28% { transform: translateY(34.61538px); }
+  30% { transform: translateY(4.5px); }
+  32% { transform: translateY(0); }
+  35% { transform: translateY(4.5px); }
+  40% { transform: translateY(45px); }
+  50% { transform: translateY(180px); }
+  71% { transform: translateY(428.57143px); }
+  72.5% { transform: translateY(441.17647px); }
+  75% { transform: translateY(450px); }
+  77.5% { transform: translateY(441.17647px); }
+  79% { transform: translateY(428.57143px); }
+  100% { transform: translateY(180px); }
+}

@@ -1,0 +1,33 @@
+{
+  "manifestVersion": 1,
+  "id": "bento-blush-cake-blow-3d",
+  "name": "Card 61",
+  "version": "1.0.0",
+  "configVersion": 1,
+  "sdkApiVersion": 1,
+  "kind": "scene",
+  "renderer": "r3f",
+  "description": "Thiệp bánh Bento Hàn Quốc 3D thổi nến ngọt ngào (biến thể Card 35) — bánh kem vani ửng hồng nằm trong giấy nến xếp ly & hộp bento mở nắp 3D, viền hoa cúc vàng trắng & tulip mini đắp nổi, viết kem tên người & số tuổi ở tâm bánh, que diêm châm nến & giữ thổi tắt nến.",
+  "tags": [
+    "Trang trí",
+    "sinh nhật",
+    "bánh bento",
+    "bánh kem",
+    "thổi nến",
+    "card 61",
+    "3d tương tác"
+  ],
+  "status": "review",
+  "thumbnail": "./preview/thumbnail.webp",
+  "fallback": "./preview/fallback.svg",
+  "capabilities": {
+    "composable": true,
+    "interactive": true,
+    "completionEvent": true,
+    "mediaInputs": [],
+    "cameraRig": true,
+    "glow": true
+  },
+  "sharedAssets": [],
+  "licenses": ["MIT"]
+}

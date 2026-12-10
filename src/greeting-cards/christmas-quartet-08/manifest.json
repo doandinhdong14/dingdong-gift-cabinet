@@ -1,0 +1,40 @@
+{
+  "manifestVersion": 1,
+  "id": "christmas-quartet-08",
+  "name": "Thiệp 8: Cây Thông Cổ Tích & Bưu Thiếp Santa (Card 50 • 21 • 12 • 13)",
+  "version": "1.0.0",
+  "configVersion": 1,
+  "sourceCards": [
+    "50",
+    "21",
+    "12",
+    "13"
+  ],
+  "photoCards": [],
+  "description": "Thiệp Giáng Sinh 4 màn: Cây thông đồi tuyết cổ tích 3D (Card 50) → Bưu thiếp Ông Già Noel (Card 21) → Trái tim chữ bay Giáng Sinh 3D (Card 12) → Cây thông ASCII 3D (Card 13). Chỉnh nội dung đồng bộ hoặc tùy biến riêng từng card.",
+  "tags": [
+    "Thiệp 4 màn",
+    "1-folder",
+    "giáng sinh",
+    "cổ tích",
+    "card 50",
+    "card 21",
+    "card 12",
+    "card 13"
+  ],
+  "status": "approved",
+  "thumbnail": "./preview/fallback.svg",
+  "fallback": "./preview/fallback.svg",
+  "portable": true,
+  "peerDependencies": [
+    "react",
+    "react-dom",
+    "three",
+    "@react-three/fiber",
+    "@react-three/drei",
+    "lucide-react"
+  ],
+  "licenses": [
+    "MIT"
+  ]
+}

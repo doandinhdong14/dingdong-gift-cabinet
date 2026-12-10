@@ -1,0 +1,406 @@
+.c43-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 460px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  -webkit-user-select: none;
+  background-color: var(--c43-bg, #261419);
+  font-family: 'Palatino Linotype', 'Book Antiqua', 'Times New Roman', serif;
+}
+
+.c43-root.is-paused * {
+  animation-play-state: paused !important;
+}
+
+.c43-backdrop-aurora {
+  position: absolute;
+  inset: -12%;
+  background:
+    radial-gradient(circle at 22% 76%, color-mix(in srgb, var(--c43-accent, #f4a261) 28%, transparent) 0%, transparent 48%),
+    radial-gradient(circle at 78% 24%, rgba(244, 143, 177, 0.24) 0%, transparent 48%),
+    radial-gradient(circle at 50% 48%, rgba(255, 232, 214, 0.12) 0%, transparent 62%),
+    linear-gradient(148deg, color-mix(in srgb, var(--c43-bg, #261419) 92%, #000) 0%, color-mix(in srgb, var(--c43-bg, #261419) 74%, #6d313d) 52%, #150a0d 100%);
+  animation: c43AuroraDrift 14s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes c43AuroraDrift {
+  0% {
+    transform: translate3d(-1.5%, 1%, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(1.5%, -1.2%, 0) scale(1.04);
+  }
+}
+
+.c43-backdrop-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 50%, transparent 44%, rgba(14, 5, 8, 0.62) 100%);
+  pointer-events: none;
+}
+
+.c43-bokeh-layer,
+.c43-petals-layer,
+.c43-firefly-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.c43-bokeh-orb {
+  position: absolute;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  filter: blur(8px);
+  animation: c43BokehFloat ease-in-out infinite;
+}
+
+.c43-bokeh-orb.is-candle {
+  background: radial-gradient(circle, rgba(253, 198, 122, 0.26) 0%, rgba(253, 198, 122, 0) 70%);
+}
+
+.c43-bokeh-orb.is-rose {
+  background: radial-gradient(circle, rgba(244, 143, 177, 0.24) 0%, rgba(244, 143, 177, 0) 70%);
+}
+
+.c43-bokeh-orb.is-cream {
+  background: radial-gradient(circle, rgba(255, 240, 224, 0.18) 0%, rgba(255, 240, 224, 0) 70%);
+}
+
+@keyframes c43BokehFloat {
+  0%, 100% {
+    opacity: 0.42;
+    transform: translate(-50%, -50%) translateY(0px) scale(0.94);
+  }
+  50% {
+    opacity: 0.86;
+    transform: translate(-50%, -50%) translateY(-15px) scale(1.12);
+  }
+}
+
+.c43-petal {
+  position: absolute;
+  top: -16px;
+  border-radius: 78% 18% 78% 18%;
+  animation: c43PetalFall linear infinite;
+}
+
+.c43-petal.is-blush {
+  background: linear-gradient(135deg, rgba(252, 210, 224, 0.85), rgba(244, 143, 177, 0.6));
+}
+
+.c43-petal.is-rose {
+  background: linear-gradient(135deg, rgba(249, 168, 212, 0.8), rgba(225, 92, 134, 0.55));
+}
+
+.c43-petal.is-ivory {
+  background: linear-gradient(135deg, rgba(255, 246, 236, 0.82), rgba(245, 216, 196, 0.58));
+}
+
+@keyframes c43PetalFall {
+  0% {
+    transform: translate3d(0, -12px, 0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.82;
+  }
+  85% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate3d(32px, 760px, 0) rotate(310deg);
+    opacity: 0;
+  }
+}
+
+.c43-firefly {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fef3c7 0%, rgba(251, 191, 36, 0.35) 55%, transparent 80%);
+  box-shadow: 0 0 9px rgba(251, 191, 36, 0.65);
+  animation: c43FireflyGlow ease-in-out infinite;
+}
+
+@keyframes c43FireflyGlow {
+  0%, 100% {
+    opacity: 0.18;
+    transform: translate3d(0, 6px, 0) scale(0.8);
+  }
+  50% {
+    opacity: 0.92;
+    transform: translate3d(-8px, -12px, 0) scale(1.22);
+  }
+}
+
+.c43-stage {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  container-type: size;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 14px 16px 90px;
+  perspective: 1300px;
+}
+
+.c43-card-shell {
+  position: relative;
+  width: min(86vw, 415px);
+  width: min(90cqw, calc((100cqh - 74px) * 682 / 1024), 440px);
+  aspect-ratio: 682 / 1024;
+  transform-style: preserve-3d;
+  opacity: 0;
+  translate: 0 26px;
+  scale: 0.94;
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    translate 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    scale 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.22s ease-out;
+}
+
+.c43-card-shell.is-entered {
+  opacity: 1;
+  translate: 0 0;
+  scale: 1;
+}
+
+.c43-card-halo {
+  position: absolute;
+  inset: -14px;
+  border-radius: 26px;
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    rgba(244, 143, 177, 0.28) 0%,
+    color-mix(in srgb, var(--c43-accent, #f4a261) 24%, transparent) 48%,
+    transparent 74%
+  );
+  filter: blur(18px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.c43-card-frame {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  container-type: inline-size;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow:
+    0 26px 56px rgba(14, 5, 8, 0.68),
+    0 8px 22px rgba(0, 0, 0, 0.36),
+    0 0 0 1px rgba(255, 236, 224, 0.38);
+}
+
+.c43-card-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.c43-card-sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    118deg,
+    transparent 26%,
+    rgba(255, 245, 238, 0.14) 47%,
+    rgba(255, 248, 240, 0.24) 50%,
+    rgba(255, 245, 238, 0.08) 54%,
+    transparent 74%
+  );
+  transform: translateX(-115%);
+  animation: c43SheenSweep 7.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes c43SheenSweep {
+  0%, 58% {
+    transform: translateX(-115%);
+  }
+  100% {
+    transform: translateX(125%);
+  }
+}
+
+/* Writing zone safely below "Happy BIRTHDAY" heart line and above cake candle & balloons */
+.c43-text-zone {
+  position: absolute;
+  top: 32%;
+  bottom: 27%;
+  left: 12.5%;
+  right: 12.5%;
+  overflow-y: auto;
+  scrollbar-width: none;
+  padding: 4px 6px;
+  display: flex;
+  flex-direction: column;
+}
+
+.c43-text-zone::-webkit-scrollbar {
+  display: none;
+}
+
+.c43-greeting-title {
+  margin: 0 0 8px;
+  font-family: 'Palatino Linotype', 'Book Antiqua', 'Times New Roman', serif;
+  font-size: clamp(13px, 4.1cqw, 18px);
+  font-weight: 600;
+  font-style: italic;
+  color: var(--c43-title, #7b3343);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.c43-greeting-title.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.c43-letter-body {
+  margin: 0;
+  font-family: 'Palatino Linotype', 'Book Antiqua', 'Times New Roman', serif;
+  line-height: 1.64;
+  color: var(--c43-ink, #3f2622);
+  text-align: left;
+  word-break: normal;
+}
+
+.c43-word-wrap {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.c43-space {
+  white-space: pre-wrap;
+}
+
+.c43-char {
+  position: relative;
+  display: inline-block;
+  transition:
+    opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    text-shadow 0.55s ease;
+}
+
+.c43-char.is-hidden {
+  opacity: 0;
+  transform: translateY(5px) scale(0.94);
+}
+
+.c43-char.is-fresh-glow {
+  opacity: 1;
+  transform: translateY(-0.5px) scale(1.04);
+  color: #9f1239;
+  text-shadow:
+    0 0 10px rgba(244, 162, 97, 0.68),
+    0 0 4px rgba(251, 207, 232, 0.72);
+}
+
+.c43-char.is-fresh-spark {
+  opacity: 1;
+  transform: translateY(-1px) scale(1.07);
+  color: #be185d;
+  text-shadow:
+    0 0 12px rgba(244, 143, 177, 0.9),
+    0 0 5px rgba(253, 224, 71, 0.7);
+}
+
+.c43-char.is-settled {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  text-shadow: none;
+}
+
+.c43-writing-spark {
+  position: absolute;
+  right: -5px;
+  top: 52%;
+  width: 7px;
+  height: 7px;
+  margin-top: -3.5px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, #fef3c7 0%, var(--c43-accent, #f4a261) 72%, transparent 100%);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--c43-accent, #f4a261) 92%, #fff);
+  animation: c43SparkPulse 0.65s ease-in-out infinite;
+}
+
+@keyframes c43SparkPulse {
+  0%, 100% {
+    transform: scale(0.85);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.35);
+    opacity: 1;
+  }
+}
+
+.c43-signature {
+  margin-top: 10px;
+  text-align: right;
+  font-family: 'Palatino Linotype', 'Book Antiqua', 'Times New Roman', serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(12px, 3.4cqw, 14.5px);
+  color: var(--c43-title, #7b3343);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.c43-signature.is-visible {
+  opacity: 0.94;
+  transform: translateY(0);
+}
+
+.c43-stage-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  z-index: 12;
+}
+
+.c43-action-btn {
+  border: 1px solid rgba(255, 228, 220, 0.4);
+  background: rgba(40, 18, 24, 0.74);
+  backdrop-filter: blur(8px);
+  color: #fff3f0;
+  border-radius: 999px;
+  padding: 6px 13px;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: system-ui, -apple-system, sans-serif;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.34);
+  transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.c43-action-btn:hover {
+  transform: translateY(-1px);
+  background: rgba(68, 28, 38, 0.9);
+  border-color: rgba(255, 228, 220, 0.68);
+}

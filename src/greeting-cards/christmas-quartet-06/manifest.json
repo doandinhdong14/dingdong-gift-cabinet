@@ -1,0 +1,40 @@
+{
+  "manifestVersion": 1,
+  "id": "christmas-quartet-06",
+  "name": "Thiệp 6: Giáng Sinh Tuyết Trắng & Phép Thuật (Card 12 • 16 • 34 • 14)",
+  "version": "1.0.0",
+  "configVersion": 1,
+  "sourceCards": [
+    "12",
+    "16",
+    "34",
+    "14"
+  ],
+  "photoCards": [],
+  "description": "Thiệp Giáng Sinh 4 màn: Trái tim chữ bay 3D bản Giáng Sinh Tuyết Trắng (Card 12) → Đũa thần & thiệp 3D lật bìa (Card 16) → Cây thông ghép tên người 3D (Card 34) → Cây thông LED ma trận 3D (Card 14). Chỉnh chung hoặc sửa chi tiết từng card.",
+  "tags": [
+    "Thiệp 4 màn",
+    "1-folder",
+    "giáng sinh",
+    "tuyết trắng",
+    "card 12",
+    "card 16",
+    "card 34",
+    "card 14"
+  ],
+  "status": "approved",
+  "thumbnail": "./preview/fallback.svg",
+  "fallback": "./preview/fallback.svg",
+  "portable": true,
+  "peerDependencies": [
+    "react",
+    "react-dom",
+    "three",
+    "@react-three/fiber",
+    "@react-three/drei",
+    "lucide-react"
+  ],
+  "licenses": [
+    "MIT"
+  ]
+}

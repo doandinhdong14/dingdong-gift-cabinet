@@ -1,0 +1,35 @@
+{
+  "manifestVersion": 1,
+  "id": "tulip-garden-cake-blow-3d",
+  "name": "Card 60",
+  "version": "1.0.0",
+  "configVersion": 1,
+  "sdkApiVersion": 1,
+  "kind": "scene",
+  "renderer": "r3f",
+  "description": "Thiệp bánh kem hoa Tulip 3D thổi nến lãng mạn (biến thể Card 35) — bánh kem hồng phấn phủ hoa tulip & lá xô thơm đắp nổi 3D, ngọc trai & tim hồng quanh thành bánh, chữ kem tên người & số tuổi trên mặt bánh, que diêm bay châm lửa, giữ thổi tắt nến kèm vòng tiến độ vàng & mưa cánh hoa.",
+  "tags": [
+    "Trang trí",
+    "sinh nhật",
+    "bánh kem",
+    "hoa tulip",
+    "thổi nến",
+    "card 60",
+    "3d tương tác"
+  ],
+  "status": "review",
+  "thumbnail": "./preview/thumbnail.webp",
+  "fallback": "./preview/fallback.svg",
+  "capabilities": {
+    "composable": true,
+    "interactive": true,
+    "completionEvent": true,
+    "mediaInputs": [],
+    "cameraRig": true,
+    "glow": true
+  },
+  "sharedAssets": [
+    "createHeartGeometry"
+  ],
+  "licenses": ["MIT"]
+}

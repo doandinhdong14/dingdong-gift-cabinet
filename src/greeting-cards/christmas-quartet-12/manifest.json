@@ -1,0 +1,40 @@
+{
+  "manifestVersion": 1,
+  "id": "christmas-quartet-12",
+  "name": "Thiệp 12: Vòng Quay Giáng Sinh & Vũ Trụ Đỏ Nhung (Card 33 • 13 • 24 • 26)",
+  "version": "1.0.0",
+  "configVersion": 1,
+  "sourceCards": [
+    "33",
+    "13",
+    "24",
+    "26"
+  ],
+  "photoCards": [],
+  "description": "Thiệp Giáng Sinh 4 màn: Vòng quay ngày lễ Giáng Sinh (Card 33) → Cây thông ASCII 3D (Card 13) → Bưu thiếp đồng hồ cổ (Card 24) → Vũ trụ Đỏ Nhung & quả châu lời chúc 3D (Card 26). Chỉnh đồng bộ hoặc sửa chi tiết từng card.",
+  "tags": [
+    "Thiệp 4 màn",
+    "1-folder",
+    "giáng sinh",
+    "đỏ nhung",
+    "card 33",
+    "card 13",
+    "card 24",
+    "card 26"
+  ],
+  "status": "approved",
+  "thumbnail": "./preview/fallback.svg",
+  "fallback": "./preview/fallback.svg",
+  "portable": true,
+  "peerDependencies": [
+    "react",
+    "react-dom",
+    "three",
+    "@react-three/fiber",
+    "@react-three/drei",
+    "lucide-react"
+  ],
+  "licenses": [
+    "MIT"
+  ]
+}

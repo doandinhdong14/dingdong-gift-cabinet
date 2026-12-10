@@ -2,6 +2,24 @@ import type { EffectControls } from '../../effect-sdk';
 import type { EffectConfig } from './config';
 
 export const controls: EffectControls<EffectConfig> = {
+  theme: {
+    type: 'select',
+    label: 'Nền & Phong cách thiệp',
+    description: 'Đổi toàn bộ không gian, khung thiệp và ánh sáng theo 4 chủ đề',
+    options: [
+      { label: 'Đen ngân hà (Celestial Galaxy)', value: 'galaxy-dark' },
+      { label: 'Trắng dễ thương (Cute Pastel)', value: 'cute-white' },
+      { label: 'Hồng lãng mạn (Romantic Blush)', value: 'romantic-pink' },
+      { label: 'Tím mộng mơ (Dreamy Lavender)', value: 'dreamy-purple' },
+    ],
+  },
+  chapterLabel: {
+    type: 'text',
+    label: 'Nhãn đánh dấu mở đầu',
+    maxLength: 28,
+    placeholder: 'MỞ ĐẦU',
+    description: 'Hiển thị ở dải ruy-băng trên đầu thiệp (để trống nếu muốn ẩn)',
+  },
   targetDay: {
     type: 'number',
     label: 'Ngày hiển thị',
@@ -22,7 +40,7 @@ export const controls: EffectControls<EffectConfig> = {
     label: 'Câu chúc nghệ thuật',
     maxLength: 48,
     placeholder: 'Happy Birthday',
-    description: 'VD: Happy Birthday, Merry Christmas, Happy New Year, Chúc Mừng Sinh Nhật...',
+    description: 'VD: Happy Birthday, Merry Christmas, Happy New Year, Happy Valentine...',
   },
   fontStyle: {
     type: 'select',
@@ -36,24 +54,29 @@ export const controls: EffectControls<EffectConfig> = {
   },
   occasion: {
     type: 'select',
-    label: 'Họa tiết nét vẽ đi kèm',
+    label: 'Họa tiết chủ đề dịp lễ',
     description: 'Tự động đổi theo câu chúc hoặc chọn thủ công',
     options: [
       { label: 'Tự động theo câu chúc', value: 'auto' },
-      { label: 'Sinh nhật (Bóng bay nét mảnh)', value: 'birthday' },
-      { label: 'Giáng Sinh (Cây thông & Bông tuyết)', value: 'christmas' },
-      { label: 'Năm mới (Sao & Tia pháo nhỏ)', value: 'new-year' },
+      { label: 'Sinh nhật (Bóng bay & Pháo hoa)', value: 'birthday' },
+      { label: 'Giáng Sinh (Cây thông & Tuyết rơi)', value: 'christmas' },
+      { label: 'Năm mới (Sao & Tia pháo sáng)', value: 'new-year' },
       { label: 'Valentine (Trái tim đôi)', value: 'valentine' },
-      { label: 'Tối giản (Sao 4 cánh)', value: 'celebration' },
+      { label: 'Kỷ niệm (Trăng & Sao lấp lánh)', value: 'celebration' },
     ],
   },
   subWishText: {
     type: 'text',
     label: 'Lời nhắn nhỏ bên dưới (tùy chọn)',
     maxLength: 140,
-    placeholder: 'Để trống nếu muốn giữ thiệp tinh gọn như mẫu',
+    placeholder: 'VD: Chương mở đầu cho một hành trình thật rực rỡ...',
   },
 
+  useCustomColors: {
+    type: 'toggle',
+    label: 'Bật tùy chỉnh màu riêng',
+    description: 'Tắt để dùng bảng màu chuẩn của nền đang chọn; bật để tự phối màu bên dưới',
+  },
   backdropHighlightColor: {
     type: 'color',
     label: 'Màu nền giữa',
@@ -64,7 +87,7 @@ export const controls: EffectControls<EffectConfig> = {
   },
   spotlightColor: {
     type: 'color',
-    label: 'Màu quầng sáng nhẹ sau ngày',
+    label: 'Màu quầng sáng sau ngày',
   },
   goldColor: {
     type: 'color',
@@ -104,7 +127,6 @@ export const controls: EffectControls<EffectConfig> = {
     min: 0,
     max: 1.0,
     step: 0.05,
-    description: 'Giảm xuống thấp để nền thật êm mắt',
   },
   showMotifArt: {
     type: 'toggle',
@@ -112,11 +134,11 @@ export const controls: EffectControls<EffectConfig> = {
   },
   showSparkles: {
     type: 'toggle',
-    label: 'Sao nhỏ lấp lánh nhẹ',
+    label: 'Sao & hạt lấp lánh quanh thiệp',
   },
   sparkleCount: {
     type: 'number',
-    label: 'Số ngôi sao nhỏ',
+    label: 'Số hạt lấp lánh',
     min: 0,
     max: 20,
     step: 1,

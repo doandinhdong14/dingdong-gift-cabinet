@@ -1,21 +1,22 @@
 {
   "manifestVersion": 1,
   "id": "celebration-date-wheel-3d",
-  "name": "Card 33",
-  "version": "1.1.0",
+  "name": "Card 33 - Mở đầu",
+  "version": "1.2.0",
   "configVersion": 1,
   "sdkApiVersion": 1,
   "kind": "scene",
   "renderer": "dom",
-  "description": "Thiệp vòng quay ngày tối giản nghệ thuật đa dịp lễ (Sinh nhật, Giáng Sinh, Năm mới, Valentine) — cuộn ngày mượt mà trên nền dịu mắt, đổi màu tự do, đổi ngày tháng và câu chúc thư pháp tinh tế.",
+  "description": "Thiệp mở đầu vòng quay ngày phong cách lưu bút 4 nền (Đen ngân hà, Trắng dễ thương, Hồng lãng mạn, Tím mộng mơ) — hỗ trợ đa dịp lễ (Sinh nhật, Giáng Sinh, Valentine, Năm mới), cuộn ngày mượt mà, chữ thư pháp và họa tiết tùy biến.",
   "tags": [
     "Trang trí",
     "card 33",
+    "mở đầu",
     "lịch",
     "sinh nhật",
     "giáng sinh",
-    "chữ nghệ thuật",
-    "tối giản"
+    "valentine",
+    "năm mới"
   ],
   "status": "review",
   "thumbnail": "./preview/thumbnail.webp",
@@ -26,7 +27,7 @@
     "completionEvent": true,
     "mediaInputs": [],
     "cameraRig": false,
-    "glow": false
+    "glow": true
   },
   "sharedAssets": [],
   "licenses": ["MIT"]

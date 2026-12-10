@@ -53,6 +53,9 @@ function buildGeneratedCardDataTs(
   if (typeof config.senderName === 'string') {
     optionalLines.push(`  senderName: ${safeStr(config.senderName, '')},`);
   }
+  if (typeof config.age === 'number') {
+    optionalLines.push(`  age: ${config.age},`);
+  }
   if (typeof config.floatingWishes === 'string') {
     optionalLines.push(`  floatingWishes: ${safeStr(config.floatingWishes, '')},`);
   }
@@ -319,6 +322,7 @@ const GreetingCardStudioInner: React.FC<GreetingCardStudioInnerProps> = ({
       ...(typeof config.greetingTitle === 'string' ? { greetingTitle: config.greetingTitle } : {}),
       ...(typeof config.recipientName === 'string' ? { recipientName: config.recipientName } : {}),
       ...(typeof config.senderName === 'string' ? { senderName: config.senderName } : {}),
+      ...(typeof config.age === 'number' ? { age: config.age } : {}),
       letterMessage: config.letterMessage,
       ...(typeof config.floatingWishes === 'string' ? { floatingWishes: config.floatingWishes } : {}),
       ...(hasPhotoCards ? { photos: currentPhotos } : {}),

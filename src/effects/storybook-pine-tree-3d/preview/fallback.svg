@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" width="600" height="420">
+  <defs>
+    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#94acb3" />
+      <stop offset="68%" stop-color="#a8bdc2" />
+      <stop offset="100%" stop-color="#bccdd1" />
+    </linearGradient>
+    <radialGradient id="starAura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff4b8" stop-opacity="0.95" />
+      <stop offset="45%" stop-color="#ffe785" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#ffe785" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="snowGrad" cx="50%" cy="15%" r="80%">
+      <stop offset="0%" stop-color="#f5f3ec" />
+      <stop offset="100%" stop-color="#dbe2e1" />
+    </radialGradient>
+  </defs>
+
+  <rect width="600" height="420" fill="url(#skyGrad)" />
+
+  <!-- Falling soft white snow dots -->
+  <g fill="#f7f9fa" opacity="0.88">
+    <circle cx="88" cy="54" r="3" />
+    <circle cx="145" cy="96" r="2.2" />
+    <circle cx="210" cy="48" r="3.6" />
+    <circle cx="385" cy="62" r="2.8" />
+    <circle cx="468" cy="44" r="3.4" />
+    <circle cx="525" cy="105" r="2.5" />
+    <circle cx="115" cy="182" r="3.2" />
+    <circle cx="176" cy="240" r="2" />
+    <circle cx="430" cy="164" r="3" />
+    <circle cx="496" cy="235" r="4" />
+    <circle cx="72" cy="292" r="2.6" />
+    <circle cx="545" cy="306" r="2.8" />
+    <circle cx="160" cy="316" r="3.5" />
+    <circle cx="424" cy="308" r="2.5" />
+  </g>
+
+  <!-- Rolling snow hill -->
+  <path d="M0,362 Q300,322 600,362 L600,420 L0,420 Z" fill="url(#snowGrad)" />
+  <ellipse cx="300" cy="350" rx="56" ry="7" fill="#c7d2d1" opacity="0.55" />
+
+  <!-- Trunk -->
+  <path d="M294,322 L306,322 L309,352 L291,352 Z" fill="#473328" />
+
+  <!-- Layered storybook pine boughs -->
+  <g fill="#2c4f3e">
+    <path d="M300,104 Q282,138 256,154 Q286,154 300,148 Q314,154 344,154 Q318,138 300,104 Z" />
+    <path d="M300,136 Q268,176 236,198 Q278,198 300,188 Q322,198 364,198 Q332,176 300,136 Z" />
+    <path d="M300,172 Q256,220 218,242 Q266,244 300,232 Q334,244 382,242 Q344,220 300,172 Z" />
+    <path d="M300,210 Q245,264 202,288 Q256,290 300,276 Q344,290 398,288 Q355,264 300,210 Z" />
+    <path d="M300,248 Q232,306 184,328 Q248,334 300,318 Q352,334 416,328 Q368,306 300,248 Z" />
+  </g>
+
+  <!-- Fairy light strands -->
+  <g fill="none" stroke="#e8cd78" stroke-width="1.3" opacity="0.88">
+    <path d="M276,144 Q300,158 326,150" />
+    <path d="M254,186 Q298,208 346,192" />
+    <path d="M234,230 Q302,258 366,236" />
+    <path d="M214,282 Q302,316 386,288" />
+  </g>
+
+  <!-- Glowing warm bulbs -->
+  <g fill="#fff2a6">
+    <circle cx="282" cy="148" r="2.6" />
+    <circle cx="300" cy="153" r="2.8" />
+    <circle cx="319" cy="151" r="2.5" />
+    <circle cx="264" cy="191" r="2.8" />
+    <circle cx="292" cy="199" r="3" />
+    <circle cx="322" cy="198" r="2.8" />
+    <circle cx="342" cy="192" r="2.5" />
+    <circle cx="248" cy="236" r="3" />
+    <circle cx="280" cy="246" r="3.2" />
+    <circle cx="316" cy="247" r="3" />
+    <circle cx="348" cy="241" r="2.8" />
+    <circle cx="228" cy="288" r="3.2" />
+    <circle cx="266" cy="298" r="3.4" />
+    <circle cx="306" cy="302" r="3.2" />
+    <circle cx="344" cy="298" r="3.3" />
+    <circle cx="374" cy="291" r="3" />
+  </g>
+
+  <!-- Star topper & soft golden aura -->
+  <circle cx="300" cy="96" r="34" fill="url(#starAura)" />
+  <polygon
+    points="300,76 306,89 320,90 309,99 313,113 300,105 287,113 291,99 280,90 294,89"
+    fill="#ffe985"
+  />
+</svg>

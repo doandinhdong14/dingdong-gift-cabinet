@@ -35,7 +35,7 @@ export function validateAssetConfig(raw: unknown): ValidationResult<AssetConfig>
   const obj = raw as Record<string, unknown>;
 
   // Check allowed keys at root
-  const allowedRootKeys = ['schemaVersion', 'assetId', 'assetVersion', 'appearance', 'transform', 'motion', 'universe', 'roseReveal', 'card11'];
+  const allowedRootKeys = ['schemaVersion', 'assetId', 'assetVersion', 'appearance', 'transform', 'motion', 'universe', 'roseReveal', 'card11', 'card12'];
   for (const k of Object.keys(obj)) {
     if (!allowedRootKeys.includes(k)) {
       errors.push(`Trường không được hỗ trợ trong cấu hình: '${k}'`);
@@ -500,6 +500,111 @@ export function validateAssetConfig(raw: unknown): ValidationResult<AssetConfig>
       }
       if ('fontSize' in c && (!isFiniteNumber(c.fontSize) || !inRange(c.fontSize, 0.2, 5.0))) {
         errors.push('card11.fontSize phải là số hữu hạn từ 0.2 đến 5.0.');
+      }
+    }
+  }
+
+  // card12 validation
+  if ('card12' in obj) {
+    if (!obj.card12 || typeof obj.card12 !== 'object' || Array.isArray(obj.card12)) {
+      errors.push('card12 phải là một đối tượng cấu hình.');
+    } else {
+      const c = obj.card12 as Record<string, unknown>;
+      const allowedCard12Keys = [
+        'occasionTheme',
+        'backgroundMode',
+        'headline',
+        'subheadline',
+        'showCenterpiece',
+        'text',
+        'phrases',
+        'itemCount',
+        'speed',
+        'heartScale',
+        'depth3D',
+        'textColor',
+        'glowColor',
+        'glowIntensity',
+        'secondaryColor',
+        'useAlternatingColors',
+        'backgroundAccentIntensity',
+        'particleDensity',
+        'autoRotate',
+        'autoRotateSpeed',
+        'tiltAngleDeg',
+        'fontSize',
+      ];
+      for (const ck of Object.keys(c)) {
+        if (!allowedCard12Keys.includes(ck)) {
+          errors.push(`Trường không được hỗ trợ trong card12: '${ck}'`);
+        }
+      }
+
+      if ('occasionTheme' in c && !['christmas', 'birthday', 'valentine', 'flirt'].includes(c.occasionTheme as string)) {
+        errors.push('card12.occasionTheme phải là christmas, birthday, valentine hoặc flirt.');
+      }
+      if ('backgroundMode' in c && !['dark', 'light'].includes(c.backgroundMode as string)) {
+        errors.push('card12.backgroundMode phải là "dark" hoặc "light".');
+      }
+      if ('headline' in c && typeof c.headline !== 'string') {
+        errors.push('card12.headline phải là chuỗi văn bản.');
+      }
+      if ('subheadline' in c && typeof c.subheadline !== 'string') {
+        errors.push('card12.subheadline phải là chuỗi văn bản.');
+      }
+      if ('showCenterpiece' in c && typeof c.showCenterpiece !== 'boolean') {
+        errors.push('card12.showCenterpiece phải là boolean.');
+      }
+      if ('text' in c && typeof c.text !== 'string') {
+        errors.push('card12.text phải là chuỗi văn bản.');
+      }
+      if ('phrases' in c && (!Array.isArray(c.phrases) || !c.phrases.every((p) => typeof p === 'string'))) {
+        errors.push('card12.phrases phải là mảng các chuỗi văn bản.');
+      }
+      if ('itemCount' in c && (!isFiniteNumber(c.itemCount) || !inRange(c.itemCount, 5, 300))) {
+        errors.push('card12.itemCount phải là số hữu hạn từ 5 đến 300.');
+      }
+      if ('speed' in c && (!isFiniteNumber(c.speed) || !inRange(c.speed, 0.05, 10.0))) {
+        errors.push('card12.speed phải là số hữu hạn từ 0.05 đến 10.0.');
+      }
+      if ('heartScale' in c && (!isFiniteNumber(c.heartScale) || !inRange(c.heartScale, 0.2, 5.0))) {
+        errors.push('card12.heartScale phải là số hữu hạn từ 0.2 đến 5.0.');
+      }
+      if ('depth3D' in c && (!isFiniteNumber(c.depth3D) || !inRange(c.depth3D, 0.0, 5.0))) {
+        errors.push('card12.depth3D phải là số hữu hạn từ 0.0 đến 5.0.');
+      }
+      if ('textColor' in c && (typeof c.textColor !== 'string' || !HEX_COLOR_REGEX.test(c.textColor))) {
+        errors.push('card12.textColor phải là mã màu HEX hợp lệ.');
+      }
+      if ('glowColor' in c && (typeof c.glowColor !== 'string' || !HEX_COLOR_REGEX.test(c.glowColor))) {
+        errors.push('card12.glowColor phải là mã màu HEX hợp lệ.');
+      }
+      if ('secondaryColor' in c && c.secondaryColor && (typeof c.secondaryColor !== 'string' || !HEX_COLOR_REGEX.test(c.secondaryColor))) {
+        errors.push('card12.secondaryColor phải là mã màu HEX hợp lệ.');
+      }
+      if ('glowIntensity' in c && (!isFiniteNumber(c.glowIntensity) || !inRange(c.glowIntensity, 0.0, 5.0))) {
+        errors.push('card12.glowIntensity phải là số hữu hạn từ 0.0 đến 5.0.');
+      }
+      if ('useAlternatingColors' in c && typeof c.useAlternatingColors !== 'boolean') {
+        errors.push('card12.useAlternatingColors phải là boolean.');
+      }
+      if ('backgroundAccentIntensity' in c && (!isFiniteNumber(c.backgroundAccentIntensity) || !inRange(c.backgroundAccentIntensity, 0.0, 3.0))) {
+        errors.push('card12.backgroundAccentIntensity phải là số hữu hạn từ 0.0 đến 3.0.');
+      }
+      if ('particleDensity' in c && (!isFiniteNumber(c.particleDensity) || !inRange(c.particleDensity, 0.0, 3.0))) {
+        errors.push('card12.particleDensity phải là số hữu hạn từ 0.0 đến 3.0.');
+      }
+      if ('autoRotate' in c && typeof c.autoRotate !== 'boolean') {
+        errors.push('card12.autoRotate phải là boolean.');
+      }
+      if ('autoRotateSpeed' in c && (!isFiniteNumber(c.autoRotateSpeed) || !inRange(c.autoRotateSpeed, -10.0, 10.0))) {
+        errors.push('card12.autoRotateSpeed phải là số hữu hạn từ -10.0 đến 10.0.');
+      }
+      if ('tiltAngleDeg' in c && (!isFiniteNumber(c.tiltAngleDeg) || !inRange(c.tiltAngleDeg, -180, 180))) {
+        errors.push('card12.tiltAngleDeg phải là số hữu hạn từ -180 đến 180 độ.');
+      }
+      if ('fontSize' in c && (!isFiniteNumber(c.fontSize) || !inRange(c.fontSize, 0.2, 5.0))) {
+        errors.push('card12.fontSize phải là số hữu hạn từ 0.2 đến 5.0.');
       }
     }
   }

@@ -1,4 +1,7 @@
 import { createConfigCodec, type ConfigCodec } from '../../effect-sdk';
+import { CARD_THEMES, VALID_CARD_THEMES, type CardThemeId } from './themes';
+
+export type { CardThemeId } from './themes';
 
 export type OccasionMode =
   | 'auto'
@@ -17,6 +20,10 @@ export type ArtisticFontStyle =
   | 'charm';
 
 export interface EffectConfig {
+  // Phong cách nền & Nhãn mở đầu
+  theme: CardThemeId;
+  chapterLabel: string;
+
   // Ngày & Nhãn tháng
   targetDay: number;
   monthLabel: string;
@@ -27,7 +34,8 @@ export interface EffectConfig {
   subWishText: string;
   fontStyle: ArtisticFontStyle;
 
-  // Bảng màu dịu mắt tùy chỉnh
+  // Bảng màu tùy chỉnh (tùy chọn ghi đè bảng màu theo nền)
+  useCustomColors: boolean;
   backdropHighlightColor: string;
   backdropColor: string;
   spotlightColor: string;
@@ -35,7 +43,7 @@ export interface EffectConfig {
   accentColor: string;
   mutedNumeralColor: string;
 
-  // Chuyển động & Chi tiết tối giản
+  // Chuyển động & Chi tiết trang trí
   autoStart: boolean;
   spinDuration: number;
   spinSteps: number;
@@ -46,7 +54,12 @@ export interface EffectConfig {
   seed: number;
 }
 
+const defaultTheme = CARD_THEMES['galaxy-dark'];
+
 export const defaults: EffectConfig = {
+  theme: 'galaxy-dark',
+  chapterLabel: 'MỞ ĐẦU',
+
   targetDay: 17,
   monthLabel: 'Tháng 7',
 
@@ -55,20 +68,21 @@ export const defaults: EffectConfig = {
   subWishText: '',
   fontStyle: 'calligraphy',
 
-  backdropHighlightColor: '#2c0f19',
-  backdropColor: '#16050b',
-  spotlightColor: '#c98842',
-  goldColor: '#f2d388',
-  accentColor: '#e7b5c4',
-  mutedNumeralColor: '#c7b8ad',
+  useCustomColors: false,
+  backdropHighlightColor: defaultTheme.backdropHighlightColor,
+  backdropColor: defaultTheme.backdropColor,
+  spotlightColor: defaultTheme.spotlightColor,
+  goldColor: defaultTheme.goldColor,
+  accentColor: defaultTheme.accentColor,
+  mutedNumeralColor: defaultTheme.mutedNumeralColor,
 
   autoStart: true,
   spinDuration: 2.2,
   spinSteps: 16,
-  glowStrength: 0.45,
+  glowStrength: 0.5,
   showMotifArt: true,
   showSparkles: true,
-  sparkleCount: 8,
+  sparkleCount: 10,
   seed: 33,
 };
 
@@ -135,12 +149,19 @@ export const configCodec: ConfigCodec<EffectConfig> = createConfigCodec<EffectCo
     }
 
     const obj = input as Record<string, unknown>;
+    const rawTheme = obj.theme as CardThemeId;
     const rawOccasion = obj.occasion as OccasionMode;
     const rawFontStyle = obj.fontStyle as ArtisticFontStyle;
 
     return {
       success: true,
       data: {
+        theme: VALID_CARD_THEMES.includes(rawTheme) ? rawTheme : defaults.theme,
+        chapterLabel:
+          typeof obj.chapterLabel === 'string'
+            ? obj.chapterLabel.trim().slice(0, 28)
+            : defaults.chapterLabel,
+
         targetDay: Math.round(finiteNumber(obj.targetDay, defaults.targetDay, 1, 31)),
         monthLabel: cleanText(obj.monthLabel, defaults.monthLabel, 28),
 
@@ -152,6 +173,10 @@ export const configCodec: ConfigCodec<EffectConfig> = createConfigCodec<EffectCo
             : defaults.subWishText,
         fontStyle: VALID_FONT_STYLES.includes(rawFontStyle) ? rawFontStyle : defaults.fontStyle,
 
+        useCustomColors:
+          typeof obj.useCustomColors === 'boolean'
+            ? obj.useCustomColors
+            : defaults.useCustomColors,
         backdropHighlightColor: isHexColor(obj.backdropHighlightColor)
           ? obj.backdropHighlightColor
           : defaults.backdropHighlightColor,

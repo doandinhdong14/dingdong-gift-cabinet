@@ -1,0 +1,37 @@
+{
+  "manifestVersion": 1,
+  "id": "love-polaroid-wish-universe",
+  "name": "Card 80",
+  "version": "1.0.0",
+  "configVersion": 1,
+  "sdkApiVersion": 1,
+  "kind": "scene",
+  "renderer": "r3f",
+  "description": "Vũ trụ lời chúc tình yêu 3D phát quang hồng neon trên nền trời sao đen sâu thẳm — hàng trăm câu chúc tiếng Việt kèm icon phát sáng, khung ảnh Polaroid có trái tim hồng lơ lửng, trái tim đỏ cam 3D xoay tròn và tương tác chạm giữ để gom yêu thương.",
+  "tags": [
+    "Trang trí",
+    "tình yêu",
+    "card 80",
+    "vũ trụ lời chúc",
+    "polaroid",
+    "trái tim",
+    "3d tương tác"
+  ],
+  "status": "review",
+  "thumbnail": "./preview/thumbnail.webp",
+  "fallback": "./preview/fallback.svg",
+  "capabilities": {
+    "composable": true,
+    "interactive": true,
+    "completionEvent": true,
+    "mediaInputs": ["image"],
+    "cameraRig": true,
+    "glow": true
+  },
+  "sharedAssets": [
+    "wrapY",
+    "flipUvVertexShader",
+    "getHeartGeometry"
+  ],
+  "licenses": ["MIT"]
+}

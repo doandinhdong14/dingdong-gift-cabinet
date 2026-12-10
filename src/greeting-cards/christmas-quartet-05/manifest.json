@@ -1,0 +1,39 @@
+{
+  "manifestVersion": 1,
+  "id": "christmas-quartet-05",
+  "name": "Thiệp 5: Lịch Đếm Ngược & Cây Thông Tên Riêng (Card 9 • 15 • 34 • 14)",
+  "version": "1.0.0",
+  "configVersion": 1,
+  "sourceCards": [
+    "9",
+    "15",
+    "34",
+    "14"
+  ],
+  "photoCards": [],
+  "description": "Thiệp Giáng Sinh 4 màn trọn vẹn: Lịch xé đếm ngược trái tim (Card 9) → Phong bì sáp đỏ scrapbook (Card 15) → Cây thông ghép tên người 3D (Card 34) → Cây thông LED ma trận 3D (Card 14). Chỉnh chung 1 lần hoặc tinh chỉnh chi tiết từng card.",
+  "tags": [
+    "Thiệp 4 màn",
+    "1-folder",
+    "giáng sinh",
+    "card 9",
+    "card 15",
+    "card 34",
+    "card 14"
+  ],
+  "status": "approved",
+  "thumbnail": "./preview/fallback.svg",
+  "fallback": "./preview/fallback.svg",
+  "portable": true,
+  "peerDependencies": [
+    "react",
+    "react-dom",
+    "three",
+    "@react-three/fiber",
+    "@react-three/drei",
+    "lucide-react"
+  ],
+  "licenses": [
+    "MIT"
+  ]
+}

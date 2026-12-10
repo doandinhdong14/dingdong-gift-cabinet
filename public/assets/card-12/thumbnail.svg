@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="100%" height="100%">
+  <defs>
+    <radialGradient id="c12-bg" cx="50%" cy="42%" r="72%">
+      <stop offset="0%" stop-color="#220914"/>
+      <stop offset="55%" stop-color="#11040A"/>
+      <stop offset="100%" stop-color="#070205"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#c12-bg)"/>
+  <circle cx="96" cy="52" r="1.2" fill="#FFF" opacity="0.45"/>
+  <circle cx="312" cy="48" r="1.4" fill="#FFF" opacity="0.35"/>
+  <circle cx="72" cy="182" r="1" fill="#FFF" opacity="0.3"/>
+  <circle cx="330" cy="194" r="1.2" fill="#FFF" opacity="0.4"/>
+  <!-- Heart positioned above -->
+  <path d="M 200,66 C 224,24 282,34 282,88 C 282,134 200,190 200,190 C 200,190 118,134 118,88 C 118,34 176,24 200,66 Z"
+        fill="none" stroke="#EA80B0" stroke-width="2" stroke-dasharray="4 4" opacity="0.78"/>
+  <text x="200" y="114" text-anchor="middle" fill="#EA80B0" opacity="0.88" font-family="system-ui, sans-serif" font-size="11" letter-spacing="1.5">
+    Minh Anh
+  </text>
+  <!-- Decorated Thanks for watching below the heart -->
+  <line x1="95" y1="224" x2="178" y2="224" stroke="#EA80B0" stroke-opacity="0.45" stroke-width="0.9"/>
+  <circle cx="200" cy="224" r="2.2" fill="#EA80B0" fill-opacity="0.75"/>
+  <line x1="222" y1="224" x2="305" y2="224" stroke="#EA80B0" stroke-opacity="0.45" stroke-width="0.9"/>
+  <text x="200" y="248" text-anchor="middle" fill="#FFF5F8" font-family="Georgia, serif" font-style="italic" font-size="17">
+    ✦ Thanks for watching ✦
+  </text>
+  <text x="200" y="268" text-anchor="middle" fill="#EA80B0" opacity="0.76" font-family="system-ui, sans-serif" font-size="9" letter-spacing="1.1">
+    Christmas · Birthday · Valentine · Flirt
+  </text>
+</svg>

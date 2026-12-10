@@ -1,0 +1,16 @@
+{
+  "taskId": "task-storybook-pine-tree-3d",
+  "batchId": "batch-001",
+  "slot": "01",
+  "effectId": "storybook-pine-tree-3d",
+  "branch": "effect/batch-001/01",
+  "port": 5250,
+  "baselineCommit": "main",
+  "sdkApiVersion": 1,
+  "allowedPaths": [
+    "src/effects/storybook-pine-tree-3d/**",
+    ".local/storybook-pine-tree-3d/**"
+  ],
+  "kind": "scene",
+  "referenceFiles": []
+}

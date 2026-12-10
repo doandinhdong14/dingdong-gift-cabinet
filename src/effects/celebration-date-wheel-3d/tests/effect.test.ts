@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import manifest from '../manifest.json';
 import { configCodec, defaults, resolveOccasion } from '../config';
+import { CARD_THEMES, VALID_CARD_THEMES } from '../themes';
 import { presets } from '../presets';
 import { validateManifest } from '../../../effect-sdk';
 import {
@@ -11,13 +12,13 @@ import {
   wrapDay,
 } from '../utils/wheelMath';
 
-describe('Card 33: celebration-date-wheel-3d (2D minimal)', () => {
-  it('validates manifest schema strictly with dom renderer', () => {
+describe('Card 33 - Mở đầu: celebration-date-wheel-3d', () => {
+  it('validates manifest schema strictly with dom renderer and opening label', () => {
     const result = validateManifest(manifest);
     expect(result.success).toBe(true);
     if (result.success) {
       expect(result.data.id).toBe('celebration-date-wheel-3d');
-      expect(result.data.name).toBe('Card 33');
+      expect(result.data.name).toBe('Card 33 - Mở đầu');
       expect(result.data.status).toBe('review');
       expect(result.data.renderer).toBe('dom');
       expect(result.data.capabilities.interactive).toBe(true);
@@ -29,15 +30,20 @@ describe('Card 33: celebration-date-wheel-3d (2D minimal)', () => {
     const ok = configCodec.parse(defaults);
     expect(ok.success).toBe(true);
     if (ok.success) {
+      expect(ok.data.theme).toBe('galaxy-dark');
+      expect(ok.data.chapterLabel).toBe('MỞ ĐẦU');
       expect(ok.data.targetDay).toBe(17);
       expect(ok.data.monthLabel).toBe('Tháng 7');
       expect(ok.data.headlineText).toBe('Happy Birthday');
       expect(ok.data.fontStyle).toBe('calligraphy');
       expect(ok.data.occasion).toBe('auto');
-      expect(ok.data.sparkleCount).toBe(8);
+      expect(ok.data.useCustomColors).toBe(false);
+      expect(ok.data.sparkleCount).toBe(10);
     }
 
     const clamped = configCodec.parse({
+      theme: 'non-existent-theme',
+      chapterLabel: '  Chương 1  ',
       targetDay: 99,
       spinDuration: 0.1,
       spinSteps: 200,
@@ -51,6 +57,8 @@ describe('Card 33: celebration-date-wheel-3d (2D minimal)', () => {
     });
     expect(clamped.success).toBe(true);
     if (clamped.success) {
+      expect(clamped.data.theme).toBe(defaults.theme);
+      expect(clamped.data.chapterLabel).toBe('Chương 1');
       expect(clamped.data.targetDay).toBe(31);
       expect(clamped.data.spinDuration).toBe(0.8);
       expect(clamped.data.spinSteps).toBe(40);
@@ -64,13 +72,45 @@ describe('Card 33: celebration-date-wheel-3d (2D minimal)', () => {
     }
   });
 
-  it('validates all multi-occasion presets against configCodec', () => {
-    expect(presets.length).toBeGreaterThanOrEqual(5);
+  it('defines all four themed palettes (cute-white, galaxy-dark, romantic-pink, dreamy-purple)', () => {
+    expect(VALID_CARD_THEMES).toEqual([
+      'cute-white',
+      'galaxy-dark',
+      'romantic-pink',
+      'dreamy-purple',
+    ]);
+    for (const themeId of VALID_CARD_THEMES) {
+      const palette = CARD_THEMES[themeId];
+      expect(palette).toBeDefined();
+      expect(palette.backdropColor).toMatch(/^#[0-9a-fA-F]{6}$/);
+      expect(palette.goldColor).toMatch(/^#[0-9a-fA-F]{6}$/);
+    }
+  });
+
+  it('validates all multi-theme and multi-occasion presets against configCodec', () => {
+    expect(presets.length).toBeGreaterThanOrEqual(8);
+    const themesCovered = new Set<string>();
+    const occasionsCovered = new Set<string>();
+
     for (const preset of presets) {
       const parsed = configCodec.parse(preset.config);
       expect(parsed.success).toBe(true);
       expect(preset.name.trim().length).toBeGreaterThan(0);
+      if (parsed.success) {
+        themesCovered.add(parsed.data.theme);
+        occasionsCovered.add(
+          resolveOccasion(parsed.data.occasion, parsed.data.headlineText, parsed.data.monthLabel)
+        );
+      }
     }
+
+    expect(themesCovered).toEqual(
+      new Set(['cute-white', 'galaxy-dark', 'romantic-pink', 'dreamy-purple'])
+    );
+    expect(occasionsCovered.has('birthday')).toBe(true);
+    expect(occasionsCovered.has('christmas')).toBe(true);
+    expect(occasionsCovered.has('valentine')).toBe(true);
+    expect(occasionsCovered.has('new-year')).toBe(true);
   });
 
   it('resolves occasions automatically from greeting text or explicit selection', () => {

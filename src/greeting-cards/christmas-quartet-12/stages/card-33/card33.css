@@ -1,0 +1,681 @@
+.card33-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  padding: 18px;
+  box-sizing: border-box;
+  transition: background 0.55s ease;
+}
+
+/* =========================================================
+   THEME BACKDROP AMBIENT LAYERS
+   ========================================================= */
+.card33-backdrop-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Galaxy Dark */
+.card33-nebula-cloud {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(55px);
+  opacity: 0.45;
+}
+.card33-nebula-cloud.nebula-a {
+  width: 65%;
+  height: 65%;
+  top: -18%;
+  left: -12%;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.36) 0%, rgba(139, 92, 246, 0.12) 55%, transparent 75%);
+}
+.card33-nebula-cloud.nebula-b {
+  width: 60%;
+  height: 60%;
+  bottom: -20%;
+  right: -10%;
+  background: radial-gradient(circle, rgba(217, 164, 78, 0.24) 0%, rgba(168, 85, 247, 0.14) 52%, transparent 74%);
+}
+
+.card33-celestial-orbit {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(560px, 92vw);
+  height: min(560px, 92vw);
+  border-radius: 50%;
+  border: 1px dashed rgba(246, 220, 150, 0.16);
+  transform: translate(-50%, -50%);
+  animation: card33SlowOrbit 54s linear infinite;
+}
+.card33-celestial-orbit.orbit-inner {
+  width: min(440px, 76vw);
+  height: min(440px, 76vw);
+  animation-direction: reverse;
+  animation-duration: 40s;
+}
+
+.card33-galaxy-star {
+  position: absolute;
+  border-radius: 50%;
+  animation-name: card33Twinkle;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.card33-shooting-star {
+  position: absolute;
+  top: 16%;
+  left: -12%;
+  width: 110px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255, 250, 224, 0.92));
+  border-radius: 999px;
+  transform: rotate(22deg);
+  opacity: 0;
+  animation: card33Shoot 7.5s ease-in-out infinite;
+}
+
+/* Cute White */
+.card33-pastel-cloud {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(28px);
+}
+.card33-pastel-cloud.cloud-a {
+  width: 340px;
+  height: 160px;
+  top: -30px;
+  left: -40px;
+  background: radial-gradient(circle, rgba(255, 198, 219, 0.55) 0%, transparent 72%);
+}
+.card33-pastel-cloud.cloud-b {
+  width: 360px;
+  height: 170px;
+  bottom: -40px;
+  right: -40px;
+  background: radial-gradient(circle, rgba(214, 206, 255, 0.55) 0%, transparent 72%);
+}
+.card33-pastel-cloud.cloud-c {
+  width: 280px;
+  height: 140px;
+  top: 18%;
+  right: -50px;
+  background: radial-gradient(circle, rgba(255, 233, 184, 0.58) 0%, transparent 72%);
+}
+
+.card33-cute-halo-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(520px, 90vw);
+  height: min(520px, 90vw);
+  border-radius: 50%;
+  border: 2px dotted rgba(244, 155, 184, 0.35);
+  transform: translate(-50%, -50%);
+}
+
+.card33-float-mote {
+  position: absolute;
+  animation: card33Bob 5.5s ease-in-out infinite;
+}
+
+/* Romantic Pink */
+.card33-silk-wave {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(42px);
+}
+.card33-silk-wave.wave-1 {
+  width: 78%;
+  height: 58%;
+  top: -14%;
+  left: -10%;
+}
+.card33-silk-wave.wave-2 {
+  width: 72%;
+  height: 56%;
+  bottom: -16%;
+  right: -12%;
+}
+
+.card33-bokeh-orb {
+  position: absolute;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  animation: card33Bob 6.8s ease-in-out infinite;
+}
+
+.card33-petal-drift {
+  position: absolute;
+  animation: card33PetalFall 8.5s ease-in-out infinite;
+}
+
+/* Dreamy Purple */
+.card33-aurora-ribbon {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(50px);
+  animation: card33AuroraDrift 11s ease-in-out infinite alternate;
+}
+.card33-aurora-ribbon.aurora-a {
+  width: 85%;
+  height: 44%;
+  top: -10%;
+  left: -12%;
+  background: linear-gradient(120deg, rgba(192, 132, 252, 0.42), rgba(244, 114, 182, 0.28), transparent 80%);
+}
+.card33-aurora-ribbon.aurora-b {
+  width: 82%;
+  height: 46%;
+  bottom: -14%;
+  right: -12%;
+  background: linear-gradient(300deg, rgba(129, 140, 248, 0.38), rgba(216, 180, 254, 0.3), transparent 80%);
+  animation-delay: -4s;
+}
+
+.card33-firefly {
+  position: absolute;
+  border-radius: 50%;
+  animation-name: card33Twinkle;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+/* =========================================================
+   SOFT HALO & SPARKLES
+   ========================================================= */
+.card33-soft-halo {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: min(460px, 88vw);
+  height: min(460px, 88vw);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  pointer-events: none;
+  transition: opacity 0.8s ease;
+  filter: blur(22px);
+}
+
+.card33-sparkles-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.card33-sparkle-star {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  animation-name: card33Twinkle;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+/* =========================================================
+   CENTERPIECE KEEPSAKE CARD
+   ========================================================= */
+.card33-keepsake-card {
+  position: relative;
+  z-index: 2;
+  width: min(470px, 92vw);
+  padding: 24px 28px 22px;
+  border-radius: 28px;
+  border: 1.5px solid rgba(246, 220, 150, 0.28);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.45s ease,
+    border-color 0.45s ease,
+    box-shadow 0.45s ease;
+}
+
+.card33-keepsake-card.theme-cute-white {
+  border-radius: 32px;
+  border-style: solid;
+}
+
+.card33-card-inner-frame {
+  position: absolute;
+  inset: 9px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  pointer-events: none;
+}
+
+.card33-keepsake-card.theme-cute-white .card33-card-inner-frame {
+  border-radius: 24px;
+  border-style: dashed;
+  border-width: 1.5px;
+}
+
+.card33-washi-tape {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-1.5deg);
+  width: 96px;
+  height: 20px;
+  border-radius: 4px;
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 198, 219, 0.72),
+    rgba(255, 198, 219, 0.72) 6px,
+    rgba(255, 232, 200, 0.72) 6px,
+    rgba(255, 232, 200, 0.72) 12px
+  );
+  box-shadow: 0 2px 6px rgba(217, 108, 146, 0.15);
+  pointer-events: none;
+}
+
+.card33-corner {
+  position: absolute;
+  font-size: 11px;
+  line-height: 1;
+  opacity: 0.65;
+  pointer-events: none;
+}
+.card33-corner.tl { top: 15px; left: 16px; }
+.card33-corner.tr { top: 15px; right: 16px; }
+.card33-corner.bl { bottom: 15px; left: 16px; }
+.card33-corner.br { bottom: 15px; right: 16px; }
+
+.card33-chapter-badge {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 14px;
+  border-radius: 999px;
+  border: 1px solid;
+  font-family: 'Quicksand', 'Be Vietnam Pro', system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.card33-badge-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  opacity: 0.85;
+}
+
+/* =========================================================
+   HEADER & MOTIF MEDALLION
+   ========================================================= */
+.card33-header-wrap {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 92px;
+  margin-bottom: 16px;
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card33-headline-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  min-width: 0;
+}
+
+.card33-headline-text {
+  margin: 0;
+  padding: 2px 6px;
+  line-height: 1.18;
+  letter-spacing: 0.01em;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  white-space: nowrap;
+}
+
+.card33-headline-line2 {
+  margin-top: 2px;
+}
+
+.card33-swash {
+  width: 155px;
+  height: 14px;
+  margin-top: 4px;
+  opacity: 0.75;
+}
+
+.card33-motif-medallion {
+  flex-shrink: 0;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  border: 1px solid;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  box-sizing: border-box;
+}
+
+.card33-motif-svg {
+  width: 54px;
+  height: 60px;
+  overflow: visible;
+}
+
+/* =========================================================
+   WHEEL CAPSULE & FOCUS LENS
+   ========================================================= */
+.card33-wheel-capsule {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 212px;
+  border-radius: 22px;
+  border: 1px solid;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-sizing: border-box;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.25) 0%,
+    #000 22%,
+    #000 78%,
+    rgba(0, 0, 0, 0.25) 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.25) 0%,
+    #000 22%,
+    #000 78%,
+    rgba(0, 0, 0, 0.25) 100%
+  );
+  transition: transform 0.2s ease, border-color 0.35s ease;
+}
+
+.card33-wheel-capsule:active {
+  transform: scale(0.992);
+}
+
+.card33-focus-band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 76px;
+  transform: translateY(-50%);
+  border-top: 1px solid transparent;
+  border-bottom: 1px solid transparent;
+  pointer-events: none;
+  transition: border-color 0.5s ease;
+}
+
+.card33-wheel-track {
+  position: relative;
+  width: 120px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card33-day-slot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+  font-weight: 700;
+  line-height: 1;
+  will-change: transform, opacity;
+  transition: color 0.35s ease;
+}
+
+.card33-day-slot.is-focus {
+  font-size: 64px;
+}
+
+.card33-day-slot.is-side {
+  font-size: 38px;
+}
+
+.card33-arrow-left {
+  position: absolute;
+  right: calc(50% + 56px);
+  top: 50%;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+  transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card33-month-right {
+  position: absolute;
+  left: calc(50% + 52px);
+  top: 50%;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 1.15;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* =========================================================
+   FOOTER WISH & FLOURISH
+   ========================================================= */
+.card33-subwish {
+  position: relative;
+  z-index: 1;
+  margin: 14px 0 2px;
+  font-family: 'Cormorant Garamond', 'Quicksand', Georgia, serif;
+  font-style: italic;
+  font-size: 17px;
+  text-align: center;
+  letter-spacing: 0.01em;
+  max-width: 390px;
+  line-height: 1.4;
+  transition: opacity 0.7s ease;
+}
+
+.card33-footer-flourish {
+  position: relative;
+  z-index: 1;
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  opacity: 0.55;
+}
+
+.card33-flourish-line {
+  width: 44px;
+  height: 1px;
+  opacity: 0.5;
+}
+
+.card33-flourish-gem {
+  font-size: 12px;
+  line-height: 1;
+}
+
+/* =========================================================
+   REPLAY BUTTON
+   ========================================================= */
+.card33-replay-btn {
+  position: absolute;
+  bottom: 72px;
+  right: 14px;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(8px);
+  font-family: 'Quicksand', 'Be Vietnam Pro', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  opacity: 0.78;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.card33-replay-btn:hover {
+  opacity: 1;
+  transform: translateY(-1px);
+}
+
+/* =========================================================
+   ANIMATIONS
+   ========================================================= */
+@keyframes card33Twinkle {
+  0%,
+  100% {
+    opacity: 0.22;
+    transform: translate(-50%, -50%) scale(0.8);
+  }
+  50% {
+    opacity: 0.85;
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+}
+
+@keyframes card33SlowOrbit {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes card33Shoot {
+  0%,
+  72% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(22deg);
+  }
+  78% {
+    opacity: 0.85;
+  }
+  92% {
+    opacity: 0;
+    transform: translate(115vw, 44vh) rotate(22deg);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes card33Bob {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) translateY(0px);
+  }
+  50% {
+    transform: translate(-50%, -50%) translateY(-10px);
+  }
+}
+
+@keyframes card33PetalFall {
+  0% {
+    transform: translateY(-18px) rotate(0deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.75;
+  }
+  80% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(95px) translateX(28px) rotate(55deg);
+    opacity: 0;
+  }
+}
+
+@keyframes card33AuroraDrift {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate(4%, 6%) scale(1.08);
+    opacity: 0.92;
+  }
+}
+
+/* =========================================================
+   RESPONSIVE ADJUSTMENTS
+   ========================================================= */
+@media (max-width: 520px) {
+  .card33-stage {
+    padding: 12px;
+  }
+  .card33-keepsake-card {
+    padding: 20px 18px 18px;
+    border-radius: 22px;
+  }
+  .card33-header-wrap {
+    gap: 10px;
+    min-height: 78px;
+    margin-bottom: 12px;
+  }
+  .card33-headline-text {
+    font-size: 32px !important;
+  }
+  .card33-motif-medallion {
+    width: 56px;
+    height: 56px;
+  }
+  .card33-motif-svg {
+    width: 44px;
+    height: 48px;
+  }
+  .card33-wheel-capsule {
+    height: 176px;
+  }
+  .card33-day-slot.is-focus {
+    font-size: 52px;
+  }
+  .card33-day-slot.is-side {
+    font-size: 32px;
+  }
+  .card33-arrow-left {
+    right: calc(50% + 44px);
+  }
+  .card33-month-right {
+    left: calc(50% + 42px);
+    font-size: 18px;
+    padding: 3px 10px;
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "manifestVersion": 1,
+  "id": "storybook-pine-tree-3d",
+  "name": "Card 50",
+  "version": "1.0.0",
+  "configVersion": 1,
+  "sdkApiVersion": 1,
+  "kind": "scene",
+  "renderer": "r3f",
+  "description": "Cây thông Noel 3D phong cách tranh minh họa mùa đông dịu dàng — tán lá thông nhiều tầng uốn lượn mềm mại, dây đèn vàng ấm quấn quanh cây lấp lánh, ngôi sao phát sáng trên đỉnh ngọn, đồi tuyết trắng kem và bầu trời xanh xám dịu với tuyết rơi êm đềm. Xoay ngắm 360° và chạm vào cây để thắp sáng ấm áp.",
+  "tags": [
+    "Trang trí",
+    "cây thông noel",
+    "giáng sinh",
+    "card 50",
+    "3d tương tác",
+    "tuyết rơi"
+  ],
+  "status": "review",
+  "thumbnail": "./preview/thumbnail.webp",
+  "fallback": "./preview/fallback.svg",
+  "capabilities": {
+    "composable": true,
+    "interactive": true,
+    "completionEvent": true,
+    "mediaInputs": [],
+    "cameraRig": true,
+    "glow": true
+  },
+  "sharedAssets": [],
+  "licenses": ["MIT"]
+}

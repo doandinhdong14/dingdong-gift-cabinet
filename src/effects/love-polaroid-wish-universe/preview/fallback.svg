@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420">
+  <defs>
+    <radialGradient id="c80bg" cx="42%" cy="48%" r="75%">
+      <stop offset="0%" stop-color="#190410"/>
+      <stop offset="65%" stop-color="#050004"/>
+      <stop offset="100%" stop-color="#000000"/>
+    </radialGradient>
+    <filter id="neonPink" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="4.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="640" height="420" fill="url(#c80bg)"/>
+  <!-- Pinpoint stars -->
+  <g fill="#ffeaf4" opacity="0.85">
+    <circle cx="52" cy="48" r="1.2"/>
+    <circle cx="144" cy="36" r="0.9"/>
+    <circle cx="290" cy="70" r="1.1"/>
+    <circle cx="510" cy="44" r="1.3"/>
+    <circle cx="592" cy="96" r="1.0"/>
+    <circle cx="94" cy="180" r="0.9"/>
+    <circle cx="430" cy="155" r="1.1"/>
+    <circle cx="566" cy="240" r="1.2"/>
+    <circle cx="118" cy="340" r="1.0"/>
+    <circle cx="380" cy="322" r="0.9"/>
+    <circle cx="528" cy="364" r="1.2"/>
+  </g>
+  <!-- Neon Pink Glowing Wishes -->
+  <g font-family="sans-serif" fill="#fff6fa" filter="url(#neonPink)">
+    <text x="54" y="96" font-size="28" font-weight="500" transform="rotate(6 54 96)">Em là tất cả của anh ♥</text>
+    <text x="78" y="218" font-size="25" font-weight="500" transform="rotate(3 78 218)">Anh thương em ♥</text>
+    <text x="160" y="308" font-size="24" font-weight="500" transform="rotate(-5 160 308)">Có em là có hạnh phúc 🌸</text>
+    <text x="348" y="132" font-size="18" font-weight="500" opacity="0.88" transform="rotate(7 348 132)">Em là định mệnh của anh</text>
+    <text x="380" y="264" font-size="15" font-weight="500" opacity="0.8" transform="rotate(-7 380 264)">Trái tim anh thuộc về em</text>
+  </g>
+  <!-- Tilted Polaroid Cards with Bottom Pink Heart -->
+  <g transform="translate(465 110) rotate(9)">
+    <rect x="-48" y="-58" width="96" height="118" rx="3" fill="#faf6f2"/>
+    <rect x="-41" y="-51" width="82" height="82" fill="#d4a59a"/>
+    <path d="M0 49 C-6 44 -7 38 -3 38 C-1 38 0 40 0 41 C0 40 1 38 3 38 C7 38 6 44 0 49 Z" fill="#e0638d"/>
+  </g>
+  <g transform="translate(178 148) rotate(-10) scale(0.68)">
+    <rect x="-48" y="-58" width="96" height="118" rx="3" fill="#faf6f2"/>
+    <rect x="-41" y="-51" width="82" height="82" fill="#8e8a84"/>
+    <path d="M0 49 C-6 44 -7 38 -3 38 C-1 38 0 40 0 41 C0 40 1 38 3 38 C7 38 6 44 0 49 Z" fill="#e0638d"/>
+  </g>
+  <!-- Red-Orange 3D Hearts -->
+  <g fill="#ff2e08">
+    <path d="M585 45 C567 30 562 10 578 8 C584 7 585 13 585 17 C585 13 586 7 592 8 C608 10 603 30 585 45 Z" transform="scale(1.4) translate(-165 -5)"/>
+    <path d="M295 186 C284 176 281 164 291 163 C294 162 295 166 295 168 C295 166 296 162 299 163 C309 164 306 176 295 186 Z"/>
+    <path d="M250 282 C238 271 235 258 246 256 C249 255 250 260 250 262 C250 260 251 255 254 256 C265 258 262 271 250 282 Z"/>
+  </g>
+  <!-- Bottom Hold Prompt -->
+  <g transform="translate(320 375)">
+    <circle cx="0" cy="-12" r="13" fill="rgba(20,5,14,0.6)" stroke="rgba(255,200,224,0.45)" stroke-width="1.2"/>
+    <path d="M0 -7 C-4.5 -11 -5.5 -15.5 -2.2 -16 C-0.6 -16 0 -14.2 0 -13.2 C0 -14.2 0.6 -16 2.2 -16 C5.5 -15.5 4.5 -11 0 -7 Z" fill="#ff85bd"/>
+    <text x="0" y="16" text-anchor="middle" fill="rgba(255,238,246,0.78)" font-family="sans-serif" font-size="11">chạm &amp; giữ để gom yêu thương (2D Fallback)</text>
+  </g>
+</svg>

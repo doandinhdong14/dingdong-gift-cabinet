@@ -1,0 +1,407 @@
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import * as THREE from 'three';
+import { useThree } from '@react-three/fiber';
+import { useEffectFrame, type EffectProps } from '../../effect-sdk';
+import { defaults, type CardLanguage, type EffectConfig } from './config';
+import { SAGE_CAKE_TOP_Y, SageTeddyCake3D } from './components/SageTeddyCake3D';
+import { CandleAndMatch3D } from './components/CandleAndMatch3D';
+import { AtmosphereAndHud3D } from './components/AtmosphereAndHud3D';
+
+type CandlePhase = 'lighting' | 'lit' | 'holding' | 'extinguished';
+
+interface OrbitControlsHandle {
+  target: THREE.Vector3;
+  enabled: boolean;
+  enableDamping: boolean;
+  dampingFactor: number;
+  rotateSpeed: number;
+  zoomSpeed: number;
+  enablePan: boolean;
+  minDistance: number;
+  maxDistance: number;
+  minPolarAngle: number;
+  maxPolarAngle: number;
+  update: () => void;
+}
+
+const COPY_I18N = {
+  vi: {
+    mainTitle: 'Chú gấu nhỏ giữ một điều ước cho cậu...',
+    subTitle: 'Giữ màn hình để thổi tắt nến và nhận lời chúc 🧸',
+    extinguishedText: 'Ngọn nến đã tắt... Một tuổi mới thật an yên!',
+  },
+  en: {
+    mainTitle: 'Little teddy brought a wish for you...',
+    subTitle: 'Hold anywhere on screen to blow out the candle 🧸',
+    extinguishedText: 'The candle is out... Have a lovely year ahead!',
+  },
+} as const;
+
+export const Scene: React.FC<EffectProps<EffectConfig>> = ({ config, runtime, emit }) => {
+  const { controls, camera, viewport, gl } = useThree();
+
+  const [lang, setLang] = useState<CardLanguage>(config.language);
+  const turntableRef = useRef<THREE.Group>(null);
+  const bgColorRef = useRef<THREE.Color>(null);
+  const ambientRef = useRef<THREE.AmbientLight>(null);
+  const keyLightRef = useRef<THREE.DirectionalLight>(null);
+  const rimLightRef = useRef<THREE.DirectionalLight>(null);
+
+  const phaseRef = useRef<CandlePhase>(config.autoLightMatch ? 'lighting' : 'lit');
+  const matchProgressRef = useRef<number>(config.autoLightMatch ? 0 : 1);
+  const litAmountRef = useRef<number>(config.autoLightMatch ? 0 : 1);
+  const holdProgressRef = useRef<number>(0);
+  const smokeAgeRef = useRef<number>(0);
+  const burstAgeRef = useRef<number>(-1);
+  const completedRunRef = useRef<string>('');
+  const isPointerDraggingRef = useRef<boolean>(false);
+  const suppressHoldRef = useRef<boolean>(false);
+
+  useEffect(() => {
+    setLang(config.language);
+  }, [config.language]);
+
+  const resetSequence = useCallback(() => {
+    completedRunRef.current = '';
+    holdProgressRef.current = 0;
+    smokeAgeRef.current = 0;
+    burstAgeRef.current = -1;
+    if (config.autoLightMatch) {
+      phaseRef.current = 'lighting';
+      matchProgressRef.current = 0;
+      litAmountRef.current = 0;
+    } else {
+      phaseRef.current = 'lit';
+      matchProgressRef.current = 1;
+      litAmountRef.current = 1;
+    }
+  }, [config.autoLightMatch]);
+
+  useEffect(() => {
+    resetSequence();
+  }, [runtime.runId, config.autoLightMatch, resetSequence]);
+
+  useEffect(() => {
+    const oc = controls as unknown as OrbitControlsHandle | undefined;
+    if (oc) {
+      oc.target.set(0, 0.25, 0);
+      oc.enableDamping = true;
+      oc.dampingFactor = 0.06;
+      oc.rotateSpeed = 0.85;
+      oc.zoomSpeed = 0.9;
+      oc.enablePan = false;
+      oc.minDistance = 3.2;
+      oc.maxDistance = 9.5;
+      oc.minPolarAngle = 0.2;
+      oc.maxPolarAngle = Math.PI * 0.56;
+      oc.update();
+    }
+
+    const dom = gl.domElement;
+    if (!dom) return;
+    dom.style.touchAction = 'none';
+
+    let holdTimer: number | null = null;
+    let holdCandidate = false;
+    let downX = 0;
+    let downY = 0;
+
+    const clearHoldTimer = () => {
+      if (holdTimer !== null) {
+        window.clearTimeout(holdTimer);
+        holdTimer = null;
+      }
+    };
+
+    const onDown = (e: PointerEvent) => {
+      isPointerDraggingRef.current = true;
+      downX = e.clientX;
+      downY = e.clientY;
+      if (suppressHoldRef.current) {
+        suppressHoldRef.current = false;
+        return;
+      }
+      if (phaseRef.current === 'lit') {
+        holdCandidate = true;
+        clearHoldTimer();
+        holdTimer = window.setTimeout(() => {
+          if (holdCandidate && phaseRef.current === 'lit') {
+            if (oc) oc.enabled = false;
+            phaseRef.current = 'holding';
+          }
+        }, 120);
+      }
+    };
+
+    const onMove = (e: PointerEvent) => {
+      if (holdCandidate && phaseRef.current === 'lit') {
+        if (Math.hypot(e.clientX - downX, e.clientY - downY) > 10) {
+          holdCandidate = false;
+          clearHoldTimer();
+        }
+      }
+    };
+
+    const onUp = () => {
+      isPointerDraggingRef.current = false;
+      holdCandidate = false;
+      suppressHoldRef.current = false;
+      clearHoldTimer();
+      if (oc) oc.enabled = true;
+      if (phaseRef.current === 'holding') {
+        phaseRef.current = 'lit';
+      }
+    };
+
+    dom.addEventListener('pointerdown', onDown);
+    window.addEventListener('pointermove', onMove);
+    window.addEventListener('pointerup', onUp);
+    window.addEventListener('pointercancel', onUp);
+    return () => {
+      clearHoldTimer();
+      dom.removeEventListener('pointerdown', onDown);
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerup', onUp);
+      window.removeEventListener('pointercancel', onUp);
+    };
+  }, [controls, gl]);
+
+  useEffect(() => {
+    const aspect = viewport.width / Math.max(0.1, viewport.height);
+    if (!isPointerDraggingRef.current) {
+      const targetDist = aspect < 0.78 ? 7.3 : aspect < 1.1 ? 6.4 : 5.95;
+      const curDist = camera.position.length();
+      if (Math.abs(curDist - targetDist) > 0.35) {
+        const dir = camera.position.clone().normalize();
+        if (dir.lengthSq() < 0.01) dir.set(0, 0.42, 0.91).normalize();
+        camera.position.copy(dir.multiplyScalar(targetDist));
+        camera.updateProjectionMatrix();
+      }
+    }
+  }, [viewport.width, viewport.height, camera]);
+
+  const startHolding = useCallback(() => {
+    if (phaseRef.current !== 'lit') return;
+    const oc = controls as unknown as OrbitControlsHandle | undefined;
+    if (oc) oc.enabled = false;
+    phaseRef.current = 'holding';
+  }, [controls]);
+
+  const stopHolding = useCallback(() => {
+    const oc = controls as unknown as OrbitControlsHandle | undefined;
+    if (oc) oc.enabled = true;
+    if (phaseRef.current === 'holding') {
+      phaseRef.current = 'lit';
+    }
+  }, [controls]);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.key === ' ' || e.key === 'Enter') && phaseRef.current === 'lit') {
+        e.preventDefault();
+        startHolding();
+      }
+    };
+    const onKeyUp = (e: KeyboardEvent) => {
+      if ((e.key === ' ' || e.key === 'Enter') && phaseRef.current === 'holding') {
+        stopHolding();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('keyup', onKeyUp);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('keyup', onKeyUp);
+    };
+  }, [startHolding, stopHolding]);
+
+  const styleLighting = useMemo(() => {
+    switch (config.visualStyle) {
+      case 'ivory-studio':
+        return { ambient: 1.05, key: 1.15, rim: 0.72, keyColor: '#fffbf2', rimColor: '#d9ebd4' };
+      case 'pistachio-party':
+        return { ambient: 0.52, key: 0.9, rim: 0.8, keyColor: '#f3ffe8', rimColor: '#99e2c1' };
+      case 'moss-gold':
+        return { ambient: 0.46, key: 0.85, rim: 0.8, keyColor: '#ffefd0', rimColor: '#b7d49c' };
+      case 'matcha-midnight':
+      default:
+        return { ambient: 0.48, key: 0.8, rim: 0.65, keyColor: '#fff6e8', rimColor: '#bfd4af' };
+    }
+  }, [config.visualStyle]);
+
+  const baseBgColor = useMemo(() => new THREE.Color(config.backgroundColor), [config.backgroundColor]);
+  const darkBgColor = useMemo(() => new THREE.Color('#030503'), []);
+  const scratchColor = useMemo(() => new THREE.Color(), []);
+
+  useEffectFrame(runtime, ({ deltaSeconds }) => {
+    const phase = phaseRef.current;
+
+    if (phase === 'lighting') {
+      const dur = Math.max(0.4, config.matchDuration);
+      const next = Math.min(1, matchProgressRef.current + deltaSeconds / dur);
+      matchProgressRef.current = next;
+      if (next >= 0.66) {
+        litAmountRef.current = Math.min(1, (next - 0.66) / 0.22);
+      }
+      if (next >= 1) {
+        phaseRef.current = 'lit';
+        litAmountRef.current = 1;
+        emit({ type: 'interaction', name: 'candle-lit' });
+      }
+    }
+
+    if (phase === 'holding') {
+      const holdDur = Math.max(0.5, config.holdDuration);
+      const nextHold = Math.min(1, holdProgressRef.current + deltaSeconds / holdDur);
+      holdProgressRef.current = nextHold;
+      litAmountRef.current = Math.max(0.14, 1 - nextHold * 0.82);
+
+      if (nextHold >= 1) {
+        phaseRef.current = 'extinguished';
+        litAmountRef.current = 0;
+        smokeAgeRef.current = 0;
+        burstAgeRef.current = 0;
+        const oc = controls as unknown as OrbitControlsHandle | undefined;
+        if (oc) oc.enabled = true;
+
+        emit({ type: 'interaction', name: 'candle-extinguished' });
+        if (completedRunRef.current !== runtime.runId) {
+          completedRunRef.current = runtime.runId;
+          emit({ type: 'complete', runId: runtime.runId });
+        }
+      }
+    }
+
+    if (phase === 'lit' && holdProgressRef.current > 0) {
+      const nextHold = Math.max(0, holdProgressRef.current - deltaSeconds / 0.34);
+      holdProgressRef.current = nextHold;
+      litAmountRef.current = Math.max(0.14, 1 - nextHold * 0.82);
+    }
+
+    if (phase === 'extinguished') {
+      smokeAgeRef.current += deltaSeconds;
+      if (burstAgeRef.current >= 0) {
+        burstAgeRef.current += deltaSeconds;
+      }
+    }
+
+    const isExt = phaseRef.current === 'extinguished';
+    const dimFactor = isExt
+      ? Math.max(0.02, 0.09 - smokeAgeRef.current * 0.06)
+      : Math.max(0.04, (0.62 + litAmountRef.current * 0.38) * (1 - holdProgressRef.current * 0.92));
+
+    if (bgColorRef.current) {
+      const bgMix = isExt ? 0.92 : holdProgressRef.current * 0.88;
+      scratchColor.copy(baseBgColor).lerp(darkBgColor, bgMix);
+      bgColorRef.current.copy(scratchColor);
+    }
+    if (ambientRef.current) ambientRef.current.intensity = styleLighting.ambient * dimFactor;
+    if (keyLightRef.current) keyLightRef.current.intensity = styleLighting.key * dimFactor;
+    if (rimLightRef.current) rimLightRef.current.intensity = styleLighting.rim * dimFactor;
+
+    if (
+      turntableRef.current &&
+      !runtime.reducedMotion &&
+      config.autoRotateSpeed > 0 &&
+      phaseRef.current !== 'holding' &&
+      !isPointerDraggingRef.current
+    ) {
+      turntableRef.current.rotation.y += deltaSeconds * config.autoRotateSpeed;
+    }
+  });
+
+  const displayTitle =
+    lang === 'en' && config.mainTitle === defaults.mainTitle
+      ? COPY_I18N.en.mainTitle
+      : lang === 'vi' && config.mainTitle === COPY_I18N.en.mainTitle
+      ? COPY_I18N.vi.mainTitle
+      : config.mainTitle;
+
+  const displaySubtitle =
+    lang === 'en' && config.subTitle === defaults.subTitle
+      ? COPY_I18N.en.subTitle
+      : lang === 'vi' && config.subTitle === COPY_I18N.en.subTitle
+      ? COPY_I18N.vi.subTitle
+      : config.subTitle;
+
+  const displayExtinguished =
+    lang === 'en' && config.extinguishedText === defaults.extinguishedText
+      ? COPY_I18N.en.extinguishedText
+      : lang === 'vi' && config.extinguishedText === COPY_I18N.en.extinguishedText
+      ? COPY_I18N.vi.extinguishedText
+      : config.extinguishedText;
+
+  return (
+    <group>
+      <color ref={bgColorRef} attach="background" args={[config.backgroundColor]} />
+
+      <ambientLight ref={ambientRef} intensity={styleLighting.ambient} />
+      <directionalLight
+        ref={keyLightRef}
+        position={[3.4, 5.8, 4.5]}
+        color={styleLighting.keyColor}
+        intensity={styleLighting.key}
+        castShadow
+      />
+      <directionalLight
+        ref={rimLightRef}
+        position={[-4.0, 3.2, -3.5]}
+        color={styleLighting.rimColor}
+        intensity={styleLighting.rim}
+      />
+
+      <group ref={turntableRef}>
+        <SageTeddyCake3D
+          runtime={runtime}
+          creamColor={config.creamColor}
+          sageColor={config.sageColor}
+          bearColor={config.bearColor}
+          recipientName={config.recipientName}
+          age={config.age}
+          plaqueText={config.plaqueText}
+        />
+
+        <CandleAndMatch3D
+          runtime={runtime}
+          position={[-0.38, SAGE_CAKE_TOP_Y, -0.44]}
+          candleScale={0.96}
+          goldAccentColor={config.goldAccentColor}
+          flameColor={config.flameColor}
+          glowIntensity={config.glowIntensity}
+          litAmountRef={litAmountRef}
+          matchProgressRef={matchProgressRef}
+          holdProgressRef={holdProgressRef}
+          smokeAgeRef={smokeAgeRef}
+          phaseRef={phaseRef}
+          onCandlePointerDown={startHolding}
+        />
+      </group>
+
+      <AtmosphereAndHud3D
+        runtime={runtime}
+        showBunting={config.showBunting}
+        showSparkles={config.showSparkles}
+        showFloatingLeaves={config.showFloatingLeaves}
+        burstOnExtinguish={config.burstOnExtinguish}
+        showLanguageToggle={config.showLanguageToggle}
+        lang={lang}
+        mainTitle={displayTitle}
+        subTitle={displaySubtitle}
+        extinguishedText={displayExtinguished}
+        recipientName={config.recipientName}
+        age={config.age}
+        textColor={config.textColor}
+        goldAccentColor={config.goldAccentColor}
+        sageColor={config.sageColor}
+        phaseRef={phaseRef}
+        holdProgressRef={holdProgressRef}
+        litAmountRef={litAmountRef}
+        smokeAgeRef={smokeAgeRef}
+        burstAgeRef={burstAgeRef}
+        suppressHoldRef={suppressHoldRef}
+        onToggleLanguage={() => setLang((p) => (p === 'vi' ? 'en' : 'vi'))}
+        onRelight={resetSequence}
+      />
+    </group>
+  );
+};

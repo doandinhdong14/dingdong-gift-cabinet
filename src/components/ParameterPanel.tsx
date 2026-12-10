@@ -4,6 +4,7 @@ import { AssetConfig } from '../gift-library/types';
 import { UniverseParameterPanel } from './UniverseParameterPanel';
 import { RoseParameterPanel } from '../gift-library/objects/rose-reveal-01/RoseParameterPanel';
 import { Card11ParameterPanel } from '../gift-library/objects/card-11/Card11ParameterPanel';
+import { Card12ParameterPanel } from '../gift-library/objects/card-12/Card12ParameterPanel';
 
 export interface ParameterPanelProps {
   config: AssetConfig;
@@ -110,6 +111,8 @@ export const ParameterPanel: React.FC<ParameterPanelProps> = ({
           <RoseParameterPanel config={config} onChange={onChange} />
         ) : config.assetId === 'card-11' ? (
           <Card11ParameterPanel config={config} onChange={onChange} />
+        ) : config.assetId === 'card-12' ? (
+          <Card12ParameterPanel config={config} onChange={onChange} />
         ) : (
           <>
             {/* SECTION 1: Appearance */}

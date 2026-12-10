@@ -168,7 +168,7 @@ export const UnifiedPhotoManager: React.FC<UnifiedPhotoManagerProps> = ({
 
       {photos.length === 0 ? (
         <div className="unified-photo-empty">
-          Chưa chèn ảnh riêng — <strong>{photoCardsLabel}</strong> đang dùng bộ ảnh mùa đông mặc định.
+          Chưa chèn ảnh riêng — <strong>{photoCardsLabel}</strong> đang dùng bộ ảnh minh họa mặc định.
         </div>
       ) : (
         <div className="unified-photo-grid">

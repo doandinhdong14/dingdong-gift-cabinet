@@ -1,0 +1,16 @@
+{
+  "taskId": "task-photo-cube-cake-letter-3d",
+  "batchId": "batch-001",
+  "slot": "01",
+  "effectId": "photo-cube-cake-letter-3d",
+  "branch": "effect/batch-001/01",
+  "port": 5211,
+  "baselineCommit": "main",
+  "sdkApiVersion": 1,
+  "allowedPaths": [
+    "src/effects/photo-cube-cake-letter-3d/**",
+    ".local/photo-cube-cake-letter-3d/**"
+  ],
+  "kind": "scene",
+  "referenceFiles": []
+}

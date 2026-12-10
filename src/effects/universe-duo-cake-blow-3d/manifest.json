@@ -1,0 +1,37 @@
+{
+  "manifestVersion": 1,
+  "id": "universe-duo-cake-blow-3d",
+  "name": "Card 63",
+  "version": "1.0.0",
+  "configVersion": 1,
+  "sdkApiVersion": 1,
+  "kind": "scene",
+  "renderer": "r3f",
+  "description": "Thiệp bánh kem Vũ Trụ Gấu & Mèo 3D thổi nến (biến thể Card 35) — bánh kem xanh trời & trắng kem trên đế vuông, cặp gấu nâu & mèo trắng 3D ngồi cạnh nhau, hành tinh sao Thổ 3D, ngôi sao & hạt ngọc trai xoay quanh quỹ đạo, chữ kem tên người & số tuổi ở tâm mặt trăng vàng, que diêm bay châm nến & giữ thổi tắt nến bung bụi sao.",
+  "tags": [
+    "Trang trí",
+    "sinh nhật",
+    "vũ trụ",
+    "sao thổ",
+    "gấu mèo",
+    "bánh kem",
+    "thổi nến",
+    "card 63",
+    "3d tương tác"
+  ],
+  "status": "review",
+  "thumbnail": "./preview/thumbnail.webp",
+  "fallback": "./preview/fallback.svg",
+  "capabilities": {
+    "composable": true,
+    "interactive": true,
+    "completionEvent": true,
+    "mediaInputs": [],
+    "cameraRig": true,
+    "glow": true
+  },
+  "sharedAssets": [
+    "createStar3DGeometry"
+  ],
+  "licenses": ["MIT"]
+}

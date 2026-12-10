@@ -66,7 +66,11 @@ for (const [manifestPath, moduleExport] of Object.entries(manifestModules)) {
   const manifest: GreetingCardManifest = { ...rawManifest };
   const thumbnailKey = `../greeting-cards/${folderName}/preview/thumbnail.webp`;
   const fallbackKey = `../greeting-cards/${folderName}/preview/fallback.svg`;
-  if (previewAssets[thumbnailKey]) manifest.thumbnail = previewAssets[thumbnailKey];
+  if (previewAssets[thumbnailKey]) {
+    manifest.thumbnail = previewAssets[thumbnailKey];
+  } else if (previewAssets[fallbackKey]) {
+    manifest.thumbnail = previewAssets[fallbackKey];
+  }
   if (previewAssets[fallbackKey]) manifest.fallback = previewAssets[fallbackKey];
 
   discoveredCards.set(manifest.id, {
@@ -84,7 +88,12 @@ for (const [manifestPath, moduleExport] of Object.entries(manifestModules)) {
 }
 
 export function getGreetingCards(): GreetingCardCatalogEntry[] {
-  return Array.from(discoveredCards.values());
+  return Array.from(discoveredCards.values()).sort((a, b) => {
+    const numA = parseInt(a.id.match(/(\d+)$/)?.[1] ?? '999', 10);
+    const numB = parseInt(b.id.match(/(\d+)$/)?.[1] ?? '999', 10);
+    if (numA !== numB) return numA - numB;
+    return a.id.localeCompare(b.id);
+  });
 }
 
 export function getGreetingCardById(id: string): GreetingCardCatalogEntry | undefined {

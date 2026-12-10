@@ -1,0 +1,65 @@
+import type { Preset } from '../../effect-sdk';
+import { defaults, type EffectConfig } from './config';
+
+export const presets: Preset<EffectConfig>[] = [
+  {
+    id: 'bento-candlelight-cozy',
+    name: 'Đêm Tiệm Bánh Bento (Mặc định)',
+    description: 'Bánh bento kem vani ửng hồng trong hộp giấy nến dưới ánh nến ấm áp lãng mạn.',
+    isDefault: true,
+    config: { ...defaults },
+  },
+  {
+    id: 'morning-bakery-cream',
+    name: 'Tiệm Bánh Sáng Hàn Quốc',
+    description: 'Ánh sáng studio ban mai thanh nhẹ giống hệt phong cách ảnh bento mẫu.',
+    config: {
+      ...defaults,
+      visualStyle: 'morning-bakery',
+      backgroundColor: '#f5efe6',
+      cakeBaseColor: '#f4ebd9',
+      blushCenterColor: '#eba0aa',
+      boxColor: '#e2d6c3',
+      icingColor: '#fffdf7',
+      goldAccentColor: '#d4a656',
+      textColor: '#5c4138',
+      glowIntensity: 1.0,
+    },
+  },
+  {
+    id: 'peach-soda-sunset',
+    name: 'Hoàng Hôn Đào Ngọt',
+    description: 'Tông đào cam hoàng hôn ấm rực với má hồng san hô và hạt sáng mật ong.',
+    config: {
+      ...defaults,
+      visualStyle: 'peach-sunset',
+      backgroundColor: '#24120e',
+      cakeBaseColor: '#f6eadb',
+      blushCenterColor: '#f18c7e',
+      boxColor: '#e5d4be',
+      goldAccentColor: '#f2be66',
+      flameColor: '#ffb140',
+      textColor: '#fff1e3',
+      glowIntensity: 1.4,
+    },
+  },
+  {
+    id: 'english-bento-wish',
+    name: 'Korean Bento Wish (English)',
+    description: 'Phiên bản tiếng Anh phong cách Latte Dâu dịu ngọt.',
+    config: {
+      ...defaults,
+      visualStyle: 'berry-latte',
+      language: 'en',
+      recipientName: 'Ngọc Huyền',
+      age: 21,
+      mainTitle: 'A tiny bento cake made just for you...',
+      subTitle: 'Hold the candle to make a wish & blow it out 🌼',
+      extinguishedText: 'Your birthday wish is on its way...',
+      backgroundColor: '#1f1016',
+      cakeBaseColor: '#f5eae0',
+      blushCenterColor: '#e5889c',
+      textColor: '#fceff2',
+    },
+  },
+];

@@ -9,6 +9,8 @@ import { roseReveal01Manifest } from './objects/rose-reveal-01/manifest';
 import { roseReveal01DefaultConfig, roseReveal01Presets } from './objects/rose-reveal-01/presets';
 import { card11Manifest } from './objects/card-11/manifest';
 import { card11DefaultConfig, card11Presets } from './objects/card-11/presets';
+import { card12Manifest } from './objects/card-12/manifest';
+import { card12DefaultConfig, card12Presets } from './objects/card-12/presets';
 
 /**
  * Standard categories defined in spec
@@ -64,6 +66,12 @@ export const PRODUCT_REGISTRY: RegistryEntry[] = [
     loadComponent: () => import('./objects/card-11/Card11'),
     defaultConfig: card11DefaultConfig,
     defaultPresets: card11Presets,
+  },
+  {
+    manifest: card12Manifest,
+    loadComponent: () => import('./objects/card-12/Card12'),
+    defaultConfig: card12DefaultConfig,
+    defaultPresets: card12Presets,
   },
 ];
 

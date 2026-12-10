@@ -1,0 +1,42 @@
+{
+  "manifestVersion": 1,
+  "id": "christmas-quartet-07",
+  "name": "Thiệp 7: Vòng Quay Giáng Sinh & Cây Thông Ảnh Bay (Card 33 • 24 • 13 • 12)",
+  "version": "1.0.0",
+  "configVersion": 1,
+  "sourceCards": [
+    "33",
+    "24",
+    "13",
+    "12"
+  ],
+  "photoCards": [
+    "13"
+  ],
+  "description": "Thiệp Giáng Sinh 4 màn: Vòng quay ngày lễ Giáng Sinh (Card 33) → Bưu thiếp đồng hồ cổ (Card 24) → Cây thông ASCII 3D kèm ảnh kỷ niệm bay xung quanh (Card 13) → Trái tim chữ bay Giáng Sinh 3D (Card 12). Hỗ trợ chèn ảnh & chỉnh chi tiết từng card.",
+  "tags": [
+    "Thiệp 4 màn",
+    "1-folder",
+    "giáng sinh",
+    "ảnh bay",
+    "card 33",
+    "card 24",
+    "card 13",
+    "card 12"
+  ],
+  "status": "approved",
+  "thumbnail": "./preview/fallback.svg",
+  "fallback": "./preview/fallback.svg",
+  "portable": true,
+  "peerDependencies": [
+    "react",
+    "react-dom",
+    "three",
+    "@react-three/fiber",
+    "@react-three/drei",
+    "lucide-react"
+  ],
+  "licenses": [
+    "MIT"
+  ]
+}
