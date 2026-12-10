@@ -1,0 +1,25 @@
+{
+  "manifestVersion": 1,
+  "id": "blush-gold-birthday-card",
+  "name": "Card 41",
+  "version": "1.0.0",
+  "configVersion": 1,
+  "sdkApiVersion": 1,
+  "kind": "scene",
+  "renderer": "dom",
+  "description": "Thiệp sinh nhật hồng phấn & bóng bay vàng champagne đặt trên nền bokeh nhung hồng lấp lánh với chữ lời chúc chạy ra từ từ.",
+  "tags": ["Trang trí", "sinh nhật", "bức thư", "hồng phấn", "happy birthday", "card 41"],
+  "status": "review",
+  "thumbnail": "./preview/thumbnail.webp",
+  "fallback": "./preview/fallback.svg",
+  "capabilities": {
+    "composable": true,
+    "interactive": true,
+    "completionEvent": true,
+    "mediaInputs": [],
+    "cameraRig": false,
+    "glow": true
+  },
+  "sharedAssets": [],
+  "licenses": ["MIT"]
+}

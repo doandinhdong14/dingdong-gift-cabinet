@@ -1,0 +1,16 @@
+{
+  "taskId": "task-blush-gold-birthday-card",
+  "batchId": "batch-001",
+  "slot": "41",
+  "effectId": "blush-gold-birthday-card",
+  "branch": "effect/batch-001/41",
+  "port": 5241,
+  "baselineCommit": "main",
+  "sdkApiVersion": 1,
+  "allowedPaths": [
+    "src/effects/blush-gold-birthday-card/**",
+    ".local/blush-gold-birthday-card/**"
+  ],
+  "kind": "scene",
+  "referenceFiles": []
+}

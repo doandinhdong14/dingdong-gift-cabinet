@@ -1,0 +1,25 @@
+{
+  "manifestVersion": 1,
+  "id": "birthday-wish-comet-fireworks",
+  "name": "Card 36",
+  "version": "1.0.0",
+  "configVersion": 1,
+  "sdkApiVersion": 1,
+  "kind": "scene",
+  "renderer": "dom",
+  "description": "Thiệp 2D chọn điều ước sinh nhật trên 4 thẻ giấy hoa đào thắt nơ — sau khi chọn, thẻ phát sáng rực rỡ hóa thành sao chổi bay vút lên bầu trời đêm đầy sao và nổ tung thành pháo hoa đa tầng.",
+  "tags": ["Trang trí", "sinh nhật", "điều ước", "sao chổi", "pháo hoa", "card 36", "2d tương tác"],
+  "status": "review",
+  "thumbnail": "./preview/thumbnail.webp",
+  "fallback": "./preview/fallback.svg",
+  "capabilities": {
+    "composable": true,
+    "interactive": true,
+    "completionEvent": true,
+    "mediaInputs": [],
+    "cameraRig": false,
+    "glow": true
+  },
+  "sharedAssets": [],
+  "licenses": ["MIT"]
+}

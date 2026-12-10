@@ -1,0 +1,33 @@
+{
+  "manifestVersion": 1,
+  "id": "celebration-date-wheel-3d",
+  "name": "Card 33",
+  "version": "1.1.0",
+  "configVersion": 1,
+  "sdkApiVersion": 1,
+  "kind": "scene",
+  "renderer": "dom",
+  "description": "Thiệp vòng quay ngày tối giản nghệ thuật đa dịp lễ (Sinh nhật, Giáng Sinh, Năm mới, Valentine) — cuộn ngày mượt mà trên nền dịu mắt, đổi màu tự do, đổi ngày tháng và câu chúc thư pháp tinh tế.",
+  "tags": [
+    "Trang trí",
+    "card 33",
+    "lịch",
+    "sinh nhật",
+    "giáng sinh",
+    "chữ nghệ thuật",
+    "tối giản"
+  ],
+  "status": "review",
+  "thumbnail": "./preview/thumbnail.webp",
+  "fallback": "./preview/fallback.svg",
+  "capabilities": {
+    "composable": true,
+    "interactive": true,
+    "completionEvent": true,
+    "mediaInputs": [],
+    "cameraRig": false,
+    "glow": false
+  },
+  "sharedAssets": [],
+  "licenses": ["MIT"]
+}

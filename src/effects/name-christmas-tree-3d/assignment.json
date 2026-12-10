@@ -1,0 +1,16 @@
+{
+  "taskId": "task-name-christmas-tree-3d",
+  "batchId": "custom-001",
+  "slot": "34",
+  "effectId": "name-christmas-tree-3d",
+  "branch": "main",
+  "port": 5234,
+  "baselineCommit": "HEAD",
+  "sdkApiVersion": 1,
+  "allowedPaths": [
+    "src/effects/name-christmas-tree-3d/**",
+    ".local/name-christmas-tree-3d/**"
+  ],
+  "kind": "scene",
+  "referenceFiles": []
+}

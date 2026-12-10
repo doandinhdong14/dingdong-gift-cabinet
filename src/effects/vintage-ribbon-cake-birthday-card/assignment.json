@@ -1,0 +1,16 @@
+{
+  "taskId": "task-vintage-ribbon-cake-birthday-card",
+  "batchId": "batch-001",
+  "slot": "43",
+  "effectId": "vintage-ribbon-cake-birthday-card",
+  "branch": "effect/batch-001/43",
+  "port": 5243,
+  "baselineCommit": "main",
+  "sdkApiVersion": 1,
+  "allowedPaths": [
+    "src/effects/vintage-ribbon-cake-birthday-card/**",
+    ".local/vintage-ribbon-cake-birthday-card/**"
+  ],
+  "kind": "scene",
+  "referenceFiles": []
+}

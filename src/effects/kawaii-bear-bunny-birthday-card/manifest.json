@@ -1,0 +1,25 @@
+{
+  "manifestVersion": 1,
+  "id": "kawaii-bear-bunny-birthday-card",
+  "name": "Card 42",
+  "version": "1.0.0",
+  "configVersion": 1,
+  "sdkApiVersion": 1,
+  "kind": "scene",
+  "renderer": "dom",
+  "description": "Thiệp sinh nhật gấu con đội mũ tiệc & thỏ ôm bánh kem đặt trên nền sao đêm caramel ngọt ngào với chữ lời chúc chạy ra từ từ.",
+  "tags": ["Trang trí", "sinh nhật", "bức thư", "dễ thương", "happy birthday", "card 42"],
+  "status": "review",
+  "thumbnail": "./preview/thumbnail.webp",
+  "fallback": "./preview/fallback.svg",
+  "capabilities": {
+    "composable": true,
+    "interactive": true,
+    "completionEvent": true,
+    "mediaInputs": [],
+    "cameraRig": false,
+    "glow": true
+  },
+  "sharedAssets": [],
+  "licenses": ["MIT"]
+}

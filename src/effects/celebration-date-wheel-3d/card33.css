@@ -1,0 +1,239 @@
+.card33-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+}
+
+.card33-soft-halo {
+  position: absolute;
+  left: 50%;
+  top: 56%;
+  width: min(380px, 78vw);
+  height: min(380px, 78vw);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  pointer-events: none;
+  transition: opacity 0.8s ease;
+  filter: blur(18px);
+}
+
+.card33-sparkles-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.card33-sparkle-star {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  animation-name: card33Twinkle;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+@keyframes card33Twinkle {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: translate(-50%, -50%) scale(0.82);
+  }
+  50% {
+    opacity: 0.78;
+    transform: translate(-50%, -50%) scale(1.06);
+  }
+}
+
+.card33-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 560px;
+  padding: 20px 24px;
+  box-sizing: border-box;
+}
+
+.card33-header-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 120px;
+  margin-bottom: 18px;
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card33-headline-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.card33-headline-text {
+  margin: 0;
+  line-height: 1.04;
+  letter-spacing: 0.01em;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  white-space: nowrap;
+}
+
+.card33-headline-line2 {
+  margin-top: 2px;
+  transform: translateX(10px);
+}
+
+.card33-swash {
+  width: 170px;
+  height: 16px;
+  margin-top: 4px;
+  opacity: 0.65;
+}
+
+.card33-motif-wrap {
+  margin-left: 14px;
+  margin-top: -10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card33-motif-svg {
+  width: 68px;
+  height: 76px;
+  overflow: visible;
+}
+
+.card33-wheel-section {
+  position: relative;
+  width: 100%;
+  height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.card33-wheel-track {
+  position: relative;
+  width: 130px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card33-day-slot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+  font-weight: 700;
+  line-height: 1;
+  will-change: transform, opacity;
+  transition: color 0.35s ease;
+}
+
+.card33-day-slot.is-focus {
+  font-size: 76px;
+}
+
+.card33-day-slot.is-side {
+  font-size: 46px;
+}
+
+.card33-arrow-left {
+  position: absolute;
+  right: calc(50% + 56px);
+  top: 50%;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+  transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card33-month-right {
+  position: absolute;
+  left: calc(50% + 56px);
+  top: calc(50% + 4px);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 28px;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card33-subwish {
+  margin-top: 16px;
+  font-family: 'Cormorant Garamond', 'Quicksand', Georgia, serif;
+  font-style: italic;
+  font-size: 18px;
+  text-align: center;
+  letter-spacing: 0.01em;
+  max-width: 420px;
+  line-height: 1.45;
+  transition: opacity 0.7s ease;
+}
+
+.card33-replay-btn {
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(15, 6, 10, 0.45);
+  backdrop-filter: blur(6px);
+  font-family: 'Quicksand', 'Be Vietnam Pro', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  opacity: 0.65;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.card33-replay-btn:hover {
+  opacity: 1;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 520px) {
+  .card33-wheel-section {
+    height: 240px;
+  }
+  .card33-day-slot.is-focus {
+    font-size: 62px;
+  }
+  .card33-day-slot.is-side {
+    font-size: 38px;
+  }
+  .card33-arrow-left {
+    right: calc(50% + 46px);
+  }
+  .card33-month-right {
+    left: calc(50% + 46px);
+    font-size: 22px;
+  }
+  .card33-motif-svg {
+    width: 52px;
+    height: 60px;
+  }
+}

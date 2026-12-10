@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <rect width="400" height="300" fill="#2a1d17" />
+  <rect x="135" y="24" width="130" height="232" rx="12" fill="#fbf3e4" stroke="#fbbf24" stroke-width="2" />
+  <text x="200" y="76" text-anchor="middle" fill="#7c462b" font-family="Georgia, serif" font-style="italic" font-size="14">Happy Birthday</text>
+  <text x="200" y="280" text-anchor="middle" fill="#fde047" font-family="sans-serif" font-size="13">Card 42 — Bear &amp; Bunny</text>
+</svg>

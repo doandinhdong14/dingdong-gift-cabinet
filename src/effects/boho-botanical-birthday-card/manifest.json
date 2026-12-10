@@ -1,0 +1,25 @@
+{
+  "manifestVersion": 1,
+  "id": "boho-botanical-birthday-card",
+  "name": "Card 40",
+  "version": "1.0.0",
+  "configVersion": 1,
+  "sdkApiVersion": 1,
+  "kind": "scene",
+  "renderer": "dom",
+  "description": "Thiệp sinh nhật phong cách Boho lá nhiệt đới & bóng bay nét vẽ đặt trên nền hoàng hôn hổ phách lung linh với chữ lời chúc chạy ra từ từ.",
+  "tags": ["Trang trí", "sinh nhật", "bức thư", "boho", "happy birthday", "card 40"],
+  "status": "review",
+  "thumbnail": "./preview/thumbnail.webp",
+  "fallback": "./preview/fallback.svg",
+  "capabilities": {
+    "composable": true,
+    "interactive": true,
+    "completionEvent": true,
+    "mediaInputs": [],
+    "cameraRig": false,
+    "glow": true
+  },
+  "sharedAssets": [],
+  "licenses": ["MIT"]
+}

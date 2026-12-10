@@ -1,0 +1,25 @@
+{
+  "manifestVersion": 1,
+  "id": "birthday-candle-blow-2d",
+  "name": "Card 35",
+  "version": "1.0.0",
+  "configVersion": 1,
+  "sdkApiVersion": 1,
+  "kind": "scene",
+  "renderer": "dom",
+  "description": "Thiệp 2D thổi nến bánh sinh nhật lãng mạn — dây cờ tam giác lắc lư, bánh kem hai tầng hoa hồng & kem chảy trên đế sứ, que diêm tự động bay vào châm nến, nhấn giữ ngọn nến hiện vòng tiến độ vàng làm lửa nhỏ dần, không gian tối dần và tắt nến thành lời nhắn.",
+  "tags": ["Trang trí", "sinh nhật", "bánh kem", "thổi nến", "card 35", "2d tương tác"],
+  "status": "review",
+  "thumbnail": "./preview/thumbnail.webp",
+  "fallback": "./preview/fallback.svg",
+  "capabilities": {
+    "composable": true,
+    "interactive": true,
+    "completionEvent": true,
+    "mediaInputs": [],
+    "cameraRig": false,
+    "glow": true
+  },
+  "sharedAssets": [],
+  "licenses": ["MIT"]
+}

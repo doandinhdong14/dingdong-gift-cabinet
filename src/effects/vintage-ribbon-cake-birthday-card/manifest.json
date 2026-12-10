@@ -1,0 +1,25 @@
+{
+  "manifestVersion": 1,
+  "id": "vintage-ribbon-cake-birthday-card",
+  "name": "Card 43",
+  "version": "1.0.0",
+  "configVersion": 1,
+  "sdkApiVersion": 1,
+  "kind": "scene",
+  "renderer": "dom",
+  "description": "Thiệp sinh nhật giấy kraft xé viền, ruy băng hồng & bánh kem hoa hồng đặt trên nền ánh nến cánh hoa bay lãng mạn với chữ lời chúc chạy ra từ từ.",
+  "tags": ["Trang trí", "sinh nhật", "bức thư", "vintage", "happy birthday", "card 43"],
+  "status": "review",
+  "thumbnail": "./preview/thumbnail.webp",
+  "fallback": "./preview/fallback.svg",
+  "capabilities": {
+    "composable": true,
+    "interactive": true,
+    "completionEvent": true,
+    "mediaInputs": [],
+    "cameraRig": false,
+    "glow": true
+  },
+  "sharedAssets": [],
+  "licenses": ["MIT"]
+}

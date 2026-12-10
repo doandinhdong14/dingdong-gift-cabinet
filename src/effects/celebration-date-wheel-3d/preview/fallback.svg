@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320">
+  <defs>
+    <radialGradient id="bg33" cx="50%" cy="48%" r="70%">
+      <stop offset="0%" stop-color="#2c0f19"/>
+      <stop offset="100%" stop-color="#16050b"/>
+    </radialGradient>
+    <radialGradient id="spot33" cx="50%" cy="58%" r="34%">
+      <stop offset="0%" stop-color="#c98842" stop-opacity="0.28"/>
+      <stop offset="55%" stop-color="#c98842" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#c98842" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="480" height="320" fill="url(#bg33)"/>
+  <rect width="480" height="320" fill="url(#spot33)"/>
+
+  <!-- Artistic two-line title -->
+  <text x="220" y="72" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-weight="700" font-size="32" fill="#f2d388">Happy</text>
+  <text x="232" y="108" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-weight="700" font-size="32" fill="#f2d388">Birthday</text>
+  <path d="M148 120 Q226 113 304 119" fill="none" stroke="#f2d388" stroke-width="1.2" stroke-opacity="0.6"/>
+
+  <!-- Minimalist line-art balloons -->
+  <ellipse cx="326" cy="64" rx="12" ry="16" fill="#f2d388" fill-opacity="0.06" stroke="#f2d388" stroke-width="1.4" transform="rotate(-10 326 64)"/>
+  <path d="M326 80 Q322 94 328 106" fill="none" stroke="#f2d388" stroke-width="1.15"/>
+  <ellipse cx="350" cy="76" rx="11" ry="14" fill="#e7b5c4" fill-opacity="0.06" stroke="#e7b5c4" stroke-width="1.35" transform="rotate(14 350 76)"/>
+  <path d="M348 90 Q352 102 344 113" fill="none" stroke="#e7b5c4" stroke-width="1.15"/>
+
+  <!-- Clean 2D date wheel stack -->
+  <text x="240" y="152" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="22" fill="#c7b8ad" fill-opacity="0.55">16</text>
+  <text x="184" y="198" text-anchor="middle" font-family="Georgia, serif" font-weight="600" font-size="22" fill="#f2d388">→</text>
+  <text x="236" y="204" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="52" fill="#f2d388">17</text>
+  <text x="306" y="199" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-weight="600" font-size="20" fill="#f2d388">Tháng 7</text>
+  <text x="240" y="246" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="22" fill="#c7b8ad" fill-opacity="0.5">18</text>
+
+  <!-- Quiet 4-point sparkles -->
+  <path d="M114 148 L116 153 L121 155 L116 157 L114 162 L112 157 L107 155 L112 153 Z" fill="#f2d388" fill-opacity="0.75"/>
+  <path d="M388 188 L390 192 L394 194 L390 196 L388 200 L386 196 L382 194 L386 192 Z" fill="#e7b5c4" fill-opacity="0.7"/>
+</svg>

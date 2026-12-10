@@ -1,0 +1,16 @@
+{
+  "taskId": "task-birthday-wish-comet-fireworks",
+  "batchId": "batch-001",
+  "slot": "01",
+  "effectId": "birthday-wish-comet-fireworks",
+  "branch": "effect/batch-001/01",
+  "port": 5211,
+  "baselineCommit": "main",
+  "sdkApiVersion": 1,
+  "allowedPaths": [
+    "src/effects/birthday-wish-comet-fireworks/**",
+    ".local/birthday-wish-comet-fireworks/**"
+  ],
+  "kind": "scene",
+  "referenceFiles": []
+}

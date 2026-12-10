@@ -1,0 +1,16 @@
+{
+  "taskId": "task-boho-botanical-birthday-card",
+  "batchId": "batch-001",
+  "slot": "40",
+  "effectId": "boho-botanical-birthday-card",
+  "branch": "effect/batch-001/40",
+  "port": 5240,
+  "baselineCommit": "main",
+  "sdkApiVersion": 1,
+  "allowedPaths": [
+    "src/effects/boho-botanical-birthday-card/**",
+    ".local/boho-botanical-birthday-card/**"
+  ],
+  "kind": "scene",
+  "referenceFiles": []
+}

@@ -1,0 +1,32 @@
+{
+  "manifestVersion": 1,
+  "id": "name-christmas-tree-3d",
+  "name": "Card 34",
+  "version": "1.0.0",
+  "configVersion": 1,
+  "sdkApiVersion": 1,
+  "kind": "scene",
+  "renderer": "r3f",
+  "description": "Cây thông Noel 3D ghép từ tên người tự nhập — từng tầng tán lá và dải xoắn đỏ quanh cây đều dệt từ chính tên bạn gõ vào, giữ nét cây thông 3D rõ ràng, đèn trang trí lấp lánh, ngôi sao & hộp quà 3D, điều chỉnh thông số linh hoạt và xoay ngắm 360°.",
+  "tags": [
+    "Trang trí",
+    "cây thông noel",
+    "giáng sinh",
+    "tên 3d",
+    "card 34",
+    "3d tương tác"
+  ],
+  "status": "review",
+  "thumbnail": "./preview/thumbnail.webp",
+  "fallback": "./preview/fallback.svg",
+  "capabilities": {
+    "composable": true,
+    "interactive": true,
+    "completionEvent": true,
+    "mediaInputs": [],
+    "cameraRig": true,
+    "glow": true
+  },
+  "sharedAssets": ["createStar3DGeometry"],
+  "licenses": ["MIT"]
+}
